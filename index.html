@@ -75,11 +75,10 @@
 
     .sim-stage-auto .viewport-frame {
       max-width: 100%;
-      min-height: 100vh;
     }
     .sim-stage-1440 .viewport-frame {
       max-width: 1440px;
-      height: calc(100vh - 76px);
+      height: 88vh;
       overflow-y: auto;
       overflow-x: hidden;
       border-radius: 12px;
@@ -87,7 +86,7 @@
     }
     .sim-stage-1280 .viewport-frame {
       max-width: 1280px;
-      height: calc(100vh - 76px);
+      height: 88vh;
       overflow-y: auto;
       overflow-x: hidden;
       border-radius: 12px;
@@ -95,7 +94,7 @@
     }
     .sim-stage-820 .viewport-frame {
       max-width: 820px;
-      height: calc(100vh - 82px);
+      height: 88vh;
       overflow-y: auto;
       overflow-x: hidden;
       border: 10px solid #1E293B;
@@ -104,7 +103,7 @@
     }
     .sim-stage-390 .viewport-frame {
       max-width: 390px;
-      height: calc(100vh - 78px);
+      height: 88vh;
       max-height: 860px;
       min-height: 640px;
       overflow-y: auto;
@@ -380,97 +379,6 @@
 <body class="antialiased selection:bg-orange-100 selection:text-orange-900">
 
   <!-- ========================================================================
-       1. GÓRNY PASEK SYMULATORA PROTOTYPU RWD (Zwijany)
-       ======================================================================== -->
-  <div id="protoSimBar" class="sticky top-0 z-[120] bg-[#0F172A] text-white border-b border-slate-800 shadow-md">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <!-- Przełącznik makiet sklepów + Rejestr wersji i autorstwa -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Układ Allegro Standard
-        </span>
-        <button
-          type="button"
-          onclick="openVersionRegistryModal()"
-          id="simVersionRegistryBtn"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-white font-semibold transition cursor-pointer shadow-2xs"
-          title="Otwórz Rejestr Wersji Plików Git, Dziennik Zmian Funkcjonalnych i Plan Działań (Autor: Piotr Perkowski)"
-        >
-          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.2.0</span>
-          <span class="text-amber-200 font-bold">Piotr Perkowski</span>
-          <span class="text-slate-400">•</span>
-          <span class="text-white underline decoration-amber-400/80 underline-offset-2">📋 Rejestr zmian i plan ▾</span>
-        </button>
-        <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700">
-          <button onclick="switchStore('megamedia')" id="simStoreMM" class="px-3 py-1.5 rounded-md font-semibold transition bg-[#F58220] text-white">
-            megamedia.pl <span class="hidden sm:inline font-normal opacity-90">(Dom i AGD)</span>
-          </button>
-          <button onclick="switchStore('megamajster')" id="simStoreMJ" class="px-3 py-1.5 rounded-md font-semibold transition text-slate-300 hover:text-white">
-            megamajster.pl <span class="hidden sm:inline font-normal opacity-80">(Narzędzia i Ogród)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Presety szerokości urządzeń RWD -->
-      <div class="hidden md:flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
-        <span class="text-[11px] text-slate-400 px-1.5">Urządzenie:</span>
-        <button onclick="setViewport('auto')" data-vp="auto" class="vp-preset px-2.5 py-1 rounded font-semibold bg-[#F58220] text-white transition">Pełne okno (Auto RWD)</button>
-        <button onclick="setViewport('1440')" data-vp="1440" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Desktop 1440px</button>
-        <button onclick="setViewport('1280')" data-vp="1280" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Laptop 1280px</button>
-        <button onclick="setViewport('820')" data-vp="820" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Tablet 820px</button>
-        <button onclick="setViewport('390')" data-vp="390" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Smartfon 390px</button>
-      </div>
-
-      <!-- Link do bazy zamówień DEMO + Wskaźnik szerokości w px + przycisk ukrycia -->
-      <div class="flex items-center gap-2 ml-auto md:ml-0">
-        <button
-          type="button"
-          onclick="openSqlTablesPreviewModal()"
-          id="simSqlPreviewBtn"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold transition shadow-2xs"
-          title="Otwórz jasny podgląd na żywo tabel numerycznych 01–07 (pula 100 tabel SQL w Supabase)"
-        >
-          <span>📊 Podgląd bazy SQL</span>
-          <span id="simSqlTotalBadge" class="px-1.5 py-0.2 rounded-full bg-slate-900/80 text-sky-200 font-mono text-[10px]">SQL</span>
-        </button>
-        <a
-          href="#zamowienia-demo"
-          onclick="event.preventDefault(); openDemoOrdersView();"
-          id="simDemoOrdersLink"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition shadow-2xs"
-          title="Otwórz podgląd testowej bazy zamówień DEMO (bezpośredni link: #zamowienia-demo)"
-        >
-          <span>🗄️ Zamówienia DEMO</span>
-          <span id="simDemoOrdersBadge" class="px-1.5 py-0.2 rounded-full bg-slate-900/80 text-emerald-300 font-mono text-[10px]">0</span>
-        </a>
-        <button
-          type="button"
-          onclick="toggleBottomSandboxVisibility()"
-          id="simToggleSandboxBtn"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition border border-slate-700"
-          title="Ukryj lub pokaż dolny panel testowy i pasek bazy danych na stronie sklepu"
-        >
-          <span id="simToggleSandboxLabel">🙈 Ukryj panel bazy</span>
-        </button>
-        <span id="livePxReadout" class="hidden lg:inline-block font-mono text-[11px] text-slate-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-800">
-          1440px
-        </span>
-        <button onclick="toggleSimToolbar(false)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1">
-          <span>Ukryj pasek testowy</span>
-          <span>▲</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Pływająca pastylka przywracająca pasek symulatora -->
-  <button id="restoreSimBarBtn" onclick="toggleSimToolbar(true)" class="hidden fixed bottom-20 right-4 z-[130] bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-xl border border-slate-700 items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-[#F58220]"></span>
-    <span>Pokaż pasek RWD</span>
-  </button>
-
-  <!-- ========================================================================
        SCENA I RAMA URZĄDZENIA (@container storeview)
        Wszystkie menu, popovery i koszyk są osadzone czysto w tym kontenerze
        ======================================================================== -->
@@ -520,13 +428,7 @@
             <button onclick="openBulkSkuModal()" class="cv-tablet-up items-center gap-1 px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white font-semibold transition">
               <span>Szybkie zamówienie SKU (B2B)</span>
             </button>
-            <button type="button" onclick="openSqlTablesPreviewModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 border border-sky-300 hover:bg-sky-100 text-sky-900 font-bold transition" title="Podgląd na żywo tabel numerycznych 01–07 w Supabase">
-              <span>📊 Podgląd SQL</span>
-            </button>
-            <a href="#zamowienia-demo" onclick="event.preventDefault(); openDemoOrdersView();" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-800 font-bold transition">
-              <span>🗄️ Baza DEMO</span>
-              <span id="ecoDemoOrdersCount" class="font-mono">0</span>
-            </a>
+
           </div>
         </div>
       </div>
@@ -1019,17 +921,160 @@
              ================================================================== -->
         <div id="viewCheckout" class="hidden space-y-4 sm:space-y-5"></div>
 
-        <!-- ==================================================================
-             WIDOK 5: TESTOWA BAZA ZAMÓWIEŃ DEMO (#zamowienia-demo)
-             Podgląd wszystkich złożonych zamówień, zmiana statusu realizacji,
-             podgląd wysłanego e-maila do klienta i kopii na biuro@megamedia.pl
-             ================================================================== -->
-        <div id="viewDemoOrders" class="hidden space-y-4 sm:space-y-5"></div>
-
         <!-- Baner przejścia między siostrzanymi sklepami ekosystemu -->
         <section id="sisterPromoBanner" class="allegro-card p-5 sm:p-6 overflow-hidden"></section>
 
-        <!-- ==================================================================
+        <!-- Stopka informacyjna sklepu (czysta warstwa kliencka bez elementów technicznych) -->
+        <footer class="allegro-card px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div>
+            <strong class="text-slate-800">Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: <strong class="text-slate-700">71 780 77 77</strong> • biuro@megamedia.pl
+          </div>
+          <div>
+            Ekosystem zakupowy: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+          </div>
+        </footer>
+      </main>
+
+      <!-- ====================================================================
+           DOLNY PASEK NAWIGACJI POD KCIUKIEM (SMARTFONY <= 539px szerokości kontenera)
+           ==================================================================== -->
+      <nav class="cv-thumb-bar sticky bottom-0 z-50 bg-white border-t border-slate-200 px-1 py-1.5 justify-around items-center text-[10px] font-semibold text-slate-600 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+        <button onclick="resetStoreHome()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 text-[#F58220]">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          <span>Start</span>
+        </button>
+        <button onclick="openMobileCategorySheet()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Kategorie</span>
+        </button>
+        <button onclick="focusSearchMobile()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Szukaj</span>
+        </button>
+        <button onclick="toggleObservedFilter()" class="relative flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span>Obserwowane</span>
+        </button>
+        <button onclick="openCartDrawer()" class="relative flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
+          <div class="relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="badgeCartThumb" class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F58220] text-white text-[9px] font-bold flex items-center justify-center">2</span>
+          </div>
+          <span>Koszyk</span>
+        </button>
+      </nav>
+
+    </div><!-- /viewportFrame -->
+  </div><!-- /simulatorStage -->
+
+  <!-- ========================================================================
+       ODSEPAROWANA STREFA ZAPLECZA TECHNICZNEGO PONIŻEJ STRONY WŁAŚCIWEJ
+       Przerwa ok. 2 cm + wyraźna kreska podziału + osobne tło robocze
+       ======================================================================== -->
+  <div style="height: 2cm; background-color: #ECEFF1;" aria-hidden="true"></div>
+  <hr class="border-0 border-t-2 border-slate-400 m-0" />
+
+  <section id="technicalWorkspaceZone" aria-label="Zaplecze techniczne i środowisko testowe" class="bg-[#CBD5E1] py-8 px-2.5 sm:px-5">
+    <div class="max-w-[1380px] mx-auto space-y-5">
+
+  <!-- ========================================================================
+       1. PANEL STEROWANIA SYMULATOREM RWD, WERSJĄ I BAZAMI (Przeniesiony poniżej strony właściwej)
+       ======================================================================== -->
+  <div id="protoSimBar" class="rounded-xl bg-[#0F172A] text-white border border-slate-800 shadow-lg">
+    <div class="px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+      <!-- Przełącznik makiet sklepów + Rejestr wersji i autorstwa -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Układ Allegro Standard
+        </span>
+        <button
+          type="button"
+          onclick="openVersionRegistryModal()"
+          id="simVersionRegistryBtn"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-white font-semibold transition cursor-pointer shadow-2xs"
+          title="Otwórz Rejestr Wersji Plików Git, Dziennik Zmian Funkcjonalnych i Plan Działań (Autor: Piotr Perkowski)"
+        >
+          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.2.1</span>
+          <span class="text-amber-200 font-bold">Piotr Perkowski</span>
+          <span class="text-slate-400">•</span>
+          <span class="text-white underline decoration-amber-400/80 underline-offset-2">📋 Rejestr zmian i plan ▾</span>
+        </button>
+        <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700">
+          <button onclick="switchStore('megamedia')" id="simStoreMM" class="px-3 py-1.5 rounded-md font-semibold transition bg-[#F58220] text-white">
+            megamedia.pl <span class="hidden sm:inline font-normal opacity-90">(Dom i AGD)</span>
+          </button>
+          <button onclick="switchStore('megamajster')" id="simStoreMJ" class="px-3 py-1.5 rounded-md font-semibold transition text-slate-300 hover:text-white">
+            megamajster.pl <span class="hidden sm:inline font-normal opacity-80">(Narzędzia i Ogród)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Presety szerokości urządzeń RWD -->
+      <div class="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+        <span class="text-[11px] text-slate-400 px-1.5">Urządzenie:</span>
+        <button onclick="setViewport('auto')" data-vp="auto" class="vp-preset px-2.5 py-1 rounded font-semibold bg-[#F58220] text-white transition">Pełne okno (Auto RWD)</button>
+        <button onclick="setViewport('1440')" data-vp="1440" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Desktop 1440px</button>
+        <button onclick="setViewport('1280')" data-vp="1280" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Laptop 1280px</button>
+        <button onclick="setViewport('820')" data-vp="820" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Tablet 820px</button>
+        <button onclick="setViewport('390')" data-vp="390" class="vp-preset px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">Smartfon 390px</button>
+      </div>
+
+      <!-- Link do bazy zamówień DEMO + Wskaźnik szerokości w px + przycisk ukrycia -->
+      <div class="flex items-center gap-2 ml-auto md:ml-0">
+        <button
+          type="button"
+          onclick="openSqlTablesPreviewModal()"
+          id="simSqlPreviewBtn"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold transition shadow-2xs"
+          title="Otwórz jasny podgląd na żywo tabel numerycznych 01–07 (pula 100 tabel SQL w Supabase)"
+        >
+          <span>📊 Podgląd bazy SQL</span>
+          <span id="simSqlTotalBadge" class="px-1.5 py-0.2 rounded-full bg-slate-900/80 text-sky-200 font-mono text-[10px]">SQL</span>
+        </button>
+        <a
+          href="#zamowienia-demo"
+          onclick="event.preventDefault(); openDemoOrdersView();"
+          id="simDemoOrdersLink"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition shadow-2xs"
+          title="Otwórz podgląd testowej bazy zamówień DEMO (bezpośredni link: #zamowienia-demo)"
+        >
+          <span>🗄️ Zamówienia DEMO</span>
+          <span id="simDemoOrdersBadge" class="px-1.5 py-0.2 rounded-full bg-slate-900/80 text-emerald-300 font-mono text-[10px]">0</span>
+        </a>
+        <button
+          type="button"
+          onclick="toggleBottomSandboxVisibility()"
+          id="simToggleSandboxBtn"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition border border-slate-700"
+          title="Ukryj lub pokaż dolny panel testowy i pasek bazy danych na stronie sklepu"
+        >
+          <span id="simToggleSandboxLabel">🙈 Ukryj panel bazy</span>
+        </button>
+        <span id="livePxReadout" class="hidden lg:inline-block font-mono text-[11px] text-slate-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-800">
+          1440px
+        </span>
+        <button onclick="toggleSimToolbar(false)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1">
+          <span>Ukryj pasek testowy</span>
+          <span>▲</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pływająca pastylka przywracająca pasek symulatora -->
+  <button id="restoreSimBarBtn" onclick="toggleSimToolbar(true)" class="hidden bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md border border-slate-700 items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#F58220]"></span>
+    <span>Pokaż pasek RWD</span>
+  </button>
+
+      <!-- Podgląd techniczny ostatnio złożonego zamówienia i automatycznej wysyłki e-mail (TRYB TEST) -->
+      <div id="lastOrderTechInspector" class="hidden"></div>
+
+      <!-- Widok Testowej Bazy Zamówień DEMO (#zamowienia-demo) osadzony w strefie technicznej -->
+      <div id="viewDemoOrders" class="hidden space-y-4 sm:space-y-5"></div>
+
+      <!-- ==================================================================
              SEKCJA 5: PANEL ZBIERANIA POMYSŁÓW I ŚRODOWISKO TESTOWE Z BAZĄ TESTOWĄ
              DO DALSZYCH PRAC ROZWOJOWYCH (MEGAMEDIA SP. Z O.O.)
              ================================================================== -->
@@ -1037,7 +1082,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
-                <span>🧪 Środowisko Testowe • Wersja 1.2.0 (28.11.2026, 20:48) • Autor: Piotr Perkowski</span>
+                <span>🧪 Środowisko Testowe • Wersja 1.2.1 (28.11.2026, 21:25) • Autor: Piotr Perkowski</span>
               </div>
               <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
                 Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
@@ -1052,7 +1097,7 @@
                 onclick="openVersionRegistryModal()"
                 class="px-3.5 py-2 rounded-[8px] bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-2xs"
               >
-                <span>📋 Rejestr wersji (1.2.0)</span>
+                <span>📋 Rejestr wersji (1.2.1)</span>
               </button>
               <button
                 type="button"
@@ -1135,43 +1180,13 @@
               <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
             </div>
             <div>
-              Wersja portalu: <strong class="font-mono text-slate-900">1.2.0 (28.11.2026, 20:48)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+              Wersja portalu: <strong class="font-mono text-slate-900">1.2.1 (28.11.2026, 21:25)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
             </div>
           </div>
         </section>
-      </main>
 
-      <!-- ====================================================================
-           DOLNY PASEK NAWIGACJI POD KCIUKIEM (SMARTFONY <= 539px szerokości kontenera)
-           ==================================================================== -->
-      <nav class="cv-thumb-bar sticky bottom-0 z-50 bg-white border-t border-slate-200 px-1 py-1.5 justify-around items-center text-[10px] font-semibold text-slate-600 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
-        <button onclick="resetStoreHome()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 text-[#F58220]">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
-          <span>Start</span>
-        </button>
-        <button onclick="openMobileCategorySheet()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Kategorie</span>
-        </button>
-        <button onclick="focusSearchMobile()" class="flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <span>Szukaj</span>
-        </button>
-        <button onclick="toggleObservedFilter()" class="relative flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-          <span>Obserwowane</span>
-        </button>
-        <button onclick="openCartDrawer()" class="relative flex flex-col items-center gap-0.5 px-2 py-0.5 hover:text-slate-900">
-          <div class="relative">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span id="badgeCartThumb" class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F58220] text-white text-[9px] font-bold flex items-center justify-center">2</span>
-          </div>
-          <span>Koszyk</span>
-        </button>
-      </nav>
-
-    </div><!-- /viewportFrame -->
-  </div><!-- /simulatorStage -->
+    </div>
+  </section>
 
   <!-- ========================================================================
        PŁYWAJĄCY PASEK PORÓWNYWARKI PARAMETRÓW
@@ -1329,7 +1344,7 @@
         <div>
           <span class="text-[11px] font-bold uppercase text-[#F58220]">Obsługa Firm i Warsztatów B2B</span>
           <h3 class="font-display font-extrabold text-lg text-slate-900 mt-0.5">Szybkie zamówienie z listy kodów SKU</h3>
-          <p class="text-xs text-slate-500">Wklej kody produktów z ilościami (`KOD;ILOŚĆ`), aby jednym kliknięciem dodać je do Wspólnego Koszyka.</p>
+          <p class="text-xs text-slate-500">Wklej kody produktów z ilościami (`KOD;ILOŚĆ`), aby jednym kliknięciem dodać je do koszyka.</p>
         </div>
         <button onclick="closeModals()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700">✕</button>
       </div>
@@ -2032,7 +2047,7 @@ MM-ESP-PRO;1</textarea>
     // 4. STAN GLOBALNY INTERFEJSU
     // ------------------------------------------------------------------------
     const app = {
-      version: '1.2.0',            // Trójstopniowa numeracja wydań X.Y.Z
+      version: '1.2.1',            // Trójstopniowa numeracja wydań X.Y.Z
       versionAuthor: 'Piotr Perkowski',
       store: 'megamedia',          // 'megamedia' | 'megamajster'
       viewport: 'auto',            // 'auto' | '1440' | '1280' | '820' | '390'
@@ -2155,8 +2170,6 @@ MM-ESP-PRO;1</textarea>
       document.getElementById('viewProduct').classList.toggle('hidden', targetView !== 'product');
       const chkEl = document.getElementById('viewCheckout');
       if (chkEl) chkEl.classList.toggle('hidden', targetView !== 'checkout');
-      const demoEl = document.getElementById('viewDemoOrders');
-      if (demoEl) demoEl.classList.toggle('hidden', targetView !== 'demoOrders');
 
       renderBreadcrumbs();
       scrollFrameToTop();
@@ -2466,7 +2479,7 @@ MM-ESP-PRO;1</textarea>
         showToast(`Przejście do kasy z produktem: ${prod.name}`);
       } else {
         openCartDrawer();
-        showToast(`Dodano (${app.pdpQty} szt.) do Wspólnego Koszyka!`);
+        showToast(`Dodano (${app.pdpQty} szt.) do koszyka!`);
       }
     }
 
@@ -2652,7 +2665,7 @@ MM-ESP-PRO;1</textarea>
                   onclick="addCurrentProductToCart(false)"
                   class="flex-1 h-11 px-4 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wide shadow-md transition"
                 >
-                  Dodaj do wspólnego koszyka
+                  Dodaj do koszyka
                 </button>
               </div>
               <button
@@ -3347,7 +3360,7 @@ MM-ESP-PRO;1</textarea>
             onclick="addToCart('${prod.id}', 1)"
             class="w-full py-2 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs uppercase tracking-wide transition"
           >
-            + Dodaj do wspólnego koszyka
+            Dodaj do koszyka
           </button>
         </div>
       `;
@@ -3447,7 +3460,7 @@ MM-ESP-PRO;1</textarea>
               ${activeSlots.length === 0 ? 'disabled' : ''}
               class="px-5 py-2.5 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] disabled:bg-slate-300 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wide transition"
             >
-              Dodaj cały zestaw (${activeSlots.length} szt.) do Wspólnego Koszyka
+              Dodaj cały zestaw (${activeSlots.length} szt.) do koszyka
             </button>
           </div>
         `;
@@ -3511,7 +3524,7 @@ MM-ESP-PRO;1</textarea>
       chosen.forEach(s => addToCart(s.prodId, 1, true));
       updateCartUI();
       openCartDrawer();
-      showToast(`Dodano zestaw kuchenny (${chosen.length} urządz.) do Wspólnego Koszyka!`);
+      showToast(`Dodano zestaw kuchenny (${chosen.length} urządz.) do koszyka!`);
     }
 
     function set18vConfiguratorMode(modeId) {
@@ -4067,7 +4080,7 @@ MM-ESP-PRO;1</textarea>
       updateCartUI();
       if (!silent) {
         const prod = findItem(id);
-        showToast(`Dodano do Wspólnego Koszyka: ${prod ? prod.brand : ''}`);
+        showToast(`Dodano do koszyka: ${prod ? prod.brand : ''}`);
       }
     }
 
@@ -4640,7 +4653,7 @@ MM-ESP-PRO;1</textarea>
         sessionStorage.removeItem('megamedia_temp_orders_v1');
       } catch (e) {}
       updateDemoOrdersCounters();
-      if (app.pageView === 'demoOrders') renderDemoOrdersPage();
+      if (!document.getElementById('viewDemoOrders')?.classList.contains('hidden')) renderDemoOrdersPage(); renderLastOrderTechInspector();
       if (app.pageView === 'checkout') renderCheckoutPage();
       showToast('Wyczyszczono testową bazę zamówień DEMO');
     }
@@ -4713,8 +4726,79 @@ MM-ESP-PRO;1</textarea>
           document.body.removeChild(a);
         } catch (e) {}
       }
-      if (app.pageView === 'demoOrders') renderDemoOrdersPage();
+      if (!document.getElementById('viewDemoOrders')?.classList.contains('hidden')) renderDemoOrdersPage(); renderLastOrderTechInspector();
       if (app.pageView === 'checkout') renderCheckoutPage();
+    }
+
+    function renderLastOrderTechInspector() {
+      const box = document.getElementById('lastOrderTechInspector');
+      if (!box) return;
+      const c = app.checkout;
+      if (!c.orderNumber || !c.lastOrderEmailPreview) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="allegro-card p-4 sm:p-5 space-y-3 border-l-4 border-l-emerald-600">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 text-xs">
+            <span class="font-display font-extrabold text-sm text-slate-900">🧪 Podgląd techniczny ostatniego zamówienia: <span class="font-mono text-[#1B3E6D]">${c.orderNumber}</span></span>
+            <button type="button" onclick="document.getElementById('lastOrderTechInspector').classList.add('hidden')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">✕ Ukryj podgląd</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <div class="p-3.5 rounded-[8px] bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-extrabold text-slate-900">🗄️ Baza zamówień DEMO</span>
+                <div class="flex items-center gap-2">
+                  <a href="#zamowienia-demo" onclick="event.preventDefault(); openDemoOrdersView('${c.orderNumber}');" class="px-2 py-0.5 rounded bg-[#1B3E6D] text-white text-[10px] font-bold hover:bg-[#143056]">Otwórz pełną listę DEMO ›</a>
+                  <button type="button" onclick="clearTempOrdersDb(); renderLastOrderTechInspector();" class="text-[11px] font-bold text-rose-600 hover:underline">Wyczyść</button>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-500">Zapisanych rekordów w sesji: <strong class="text-slate-900">${app.tempOrdersDb.length}</strong></div>
+              <div class="max-h-40 overflow-y-auto space-y-1.5">
+                ${app.tempOrdersDb.map(rec => `
+                  <div class="p-2 rounded bg-white border border-slate-200/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-mono font-bold text-[#1B3E6D] truncate">${rec.orderNumber} • ${rec.status}</div>
+                      <div class="text-[11px] text-slate-600 truncate">${rec.customer.firstName} ${rec.customer.lastName} (${rec.customer.email})</div>
+                    </div>
+                    <div class="font-extrabold text-slate-900 shrink-0">${fmtPLN(rec.totalGross)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-[8px] bg-amber-50/50 border border-amber-200 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="font-display font-extrabold text-slate-900">✉️ Automatyczna wysyłka e-mail (TRYB TEST)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✓ WYSŁANO AUTOMATYCZNIE</span>
+              </div>
+              <div class="text-[11px] text-slate-700 bg-white p-2 rounded border border-amber-200/80 space-y-0.5">
+                <div><strong>Do (Klient):</strong> ${c.lastOrderEmailPreview.to}</div>
+                <div><strong>Kopia (Biuro):</strong> biuro@megamedia.pl</div>
+                <div class="truncate"><strong>Temat:</strong> ${c.lastOrderEmailPreview.subject}</div>
+              </div>
+              <pre class="p-2.5 rounded bg-white border border-slate-200 text-[11px] text-slate-700 whitespace-pre-wrap max-h-36 overflow-y-auto font-sans leading-relaxed">${c.lastOrderEmailPreview.bodyText}</pre>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="navigator.clipboard?.writeText(app.checkout.lastOrderEmailPreview?.bodyText || ''); showToast('Skopiowano treść maila');" class="text-[11px] font-bold text-[#1B3E6D] hover:underline">📋 Kopiuj treść</button>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="const r = app.tempOrdersDb.find(x => x.orderNumber === '${c.orderNumber}'); triggerOfficeEmailNotification(r, app.checkout.lastOrderEmailPreview, false); showToast('Ponowiono testową wysyłkę e-maila!');" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-bold">↻ Wyślij ponownie (TEST)</button>
+                  <a href="${buildMailtoHrefForRecipients(c.lastOrderEmailPreview)}" class="px-2.5 py-1 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white text-[10px] font-bold">Otwórz w programie pocztowym</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeDemoOrdersView() {
+      const demoEl = document.getElementById('viewDemoOrders');
+      if (demoEl) demoEl.classList.add('hidden');
+      if (window.location.hash === '#zamowienia-demo') {
+        history.replaceState(null, '', '#' + app.store);
+      }
     }
 
     function openDemoOrdersView(selectedOrderNum = '') {
@@ -4725,8 +4809,12 @@ MM-ESP-PRO;1</textarea>
       loadDemoOrdersFromStorage();
       history.replaceState(null, '', '#zamowienia-demo');
       app.selectedDemoOrderNum = selectedOrderNum || (app.tempOrdersDb[0] ? app.tempOrdersDb[0].orderNumber : '');
-      renderDemoOrdersPage();
-      setActivePageView('demoOrders');
+      const demoEl = document.getElementById('viewDemoOrders');
+      if (demoEl) {
+        demoEl.classList.remove('hidden');
+        renderDemoOrdersPage();
+        setTimeout(() => demoEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      }
     }
 
     function escapeXml(val) {
@@ -5067,8 +5155,11 @@ ${linesXml}
                 <span id="demoCollapseChevron" class="text-[10px] transition-transform duration-200" style="transform: ${app.demoOptionsCollapsed ? 'rotate(180deg)' : 'rotate(0deg)'}">▲</span>
               </button>
 
-              <button type="button" onclick="resetStoreHome()" class="px-3.5 py-1.5 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] text-white text-xs font-bold transition">
-                + Nowe zamówienie
+              <button type="button" onclick="resetStoreHome(); window.scrollTo({ top: 0, behavior: 'smooth' });" class="px-3 py-1.5 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] text-white text-xs font-bold transition">
+                ↑ Przejdź do sklepu
+              </button>
+              <button type="button" onclick="closeDemoOrdersView()" class="px-2.5 py-1.5 rounded-[8px] bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition" title="Ukryj panel zamówień DEMO">
+                ✕ Zamknij
               </button>
             </div>
           </div>
@@ -5508,6 +5599,7 @@ ${linesXml}
       updateCartUI();
 
       goToCheckoutStep(6);
+      renderLastOrderTechInspector();
       showToast(`Zamówienie ${orderNumber} zapisane! Automatycznie wysłano e-mail testowy do ${emailObj.to} oraz biuro@megamedia.pl`);
     }
 
@@ -5651,50 +5743,7 @@ ${linesXml}
                   `;
                 }).join('')}
               </div>
-              <!-- Tymczasowa baza zamówień (testowa) + wzór maila potwierdzającego do klienta -->
-              <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-                <div class="p-3.5 rounded-[8px] bg-slate-50 border border-slate-200 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-display font-extrabold text-slate-900">🗄️ Baza zamówień DEMO</span>
-                    <div class="flex items-center gap-2">
-                      <a href="#zamowienia-demo" onclick="event.preventDefault(); openDemoOrdersView('${c.orderNumber}');" class="px-2 py-0.5 rounded bg-[#1B3E6D] text-white text-[10px] font-bold hover:bg-[#143056]">Otwórz pełną listę DEMO ›</a>
-                      <button type="button" onclick="clearTempOrdersDb()" class="text-[11px] font-bold text-rose-600 hover:underline">Wyczyść</button>
-                    </div>
-                  </div>
-                  <div class="text-[11px] text-slate-500">Zapisanych rekordów w sesji: <strong class="text-slate-900">${app.tempOrdersDb.length}</strong></div>
-                  <div class="max-h-40 overflow-y-auto space-y-1.5">
-                    ${app.tempOrdersDb.map(rec => `
-                      <div class="p-2 rounded bg-white border border-slate-200/80 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                          <div class="font-mono font-bold text-[#1B3E6D] truncate">${rec.orderNumber} • ${rec.status}</div>
-                          <div class="text-[11px] text-slate-600 truncate">${rec.customer.firstName} ${rec.customer.lastName} (${rec.customer.email})</div>
-                        </div>
-                        <div class="font-extrabold text-slate-900 shrink-0">${fmtPLN(rec.totalGross)}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
 
-                <div class="p-3.5 rounded-[8px] bg-amber-50/50 border border-amber-200 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-1.5">
-                    <span class="font-display font-extrabold text-slate-900">✉️ Automatyczna wysyłka e-mail (TRYB TEST)</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✓ WYSŁANO AUTOMATYCZNIE</span>
-                  </div>
-                  <div class="text-[11px] text-slate-700 bg-white p-2 rounded border border-amber-200/80 space-y-0.5">
-                    <div><strong>Do (Klient):</strong> ${c.lastOrderEmailPreview ? c.lastOrderEmailPreview.to : ''}</div>
-                    <div><strong>Kopia (Biuro):</strong> biuro@megamedia.pl</div>
-                    <div class="truncate"><strong>Temat:</strong> ${c.lastOrderEmailPreview ? c.lastOrderEmailPreview.subject : ''}</div>
-                  </div>
-                  <pre class="p-2.5 rounded bg-white border border-slate-200 text-[11px] text-slate-700 whitespace-pre-wrap max-h-36 overflow-y-auto font-sans leading-relaxed">${c.lastOrderEmailPreview ? c.lastOrderEmailPreview.bodyText : ''}</pre>
-                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <button type="button" onclick="navigator.clipboard?.writeText(app.checkout.lastOrderEmailPreview?.bodyText || ''); showToast('Skopiowano treść maila');" class="text-[11px] font-bold text-[#1B3E6D] hover:underline">📋 Kopiuj treść</button>
-                    <div class="flex items-center gap-2">
-                      <button type="button" onclick="const r = app.tempOrdersDb.find(x => x.orderNumber === '${c.orderNumber}'); triggerOfficeEmailNotification(r, app.checkout.lastOrderEmailPreview, false); showToast('Ponowiono testową wysyłkę e-maila!');" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-bold">↻ Wyślij ponownie (TEST)</button>
-                      <a href="${buildMailtoHrefForRecipients(c.lastOrderEmailPreview)}" class="px-2.5 py-1 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white text-[10px] font-bold">Otwórz w programie pocztowym</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
               <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs text-slate-500">
@@ -6636,6 +6685,7 @@ ${linesXml}
       });
 
       setTimeout(updatePxReadout, 300);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleSimToolbar(show) {
@@ -7317,7 +7367,6 @@ function updateSupabaseConnectionUi() {
   }
 }
 
-// Zapis zamówienia bezpośrednio do tabel numerycznych 02, 03, 04, 05, 06
 async function pushOrderToSupabaseSql(rec, emailObj) {
   if (!rec || !getSupabasePublishableKey()) return false;
   await ensureSlotNamingDetected();
@@ -7346,7 +7395,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     raw_payload: rec
   };
 
-  // Tabela 02: Nagłówki zamówień
   const slot02Row = {
     record_key: rec.orderNumber,
     parent_key: orderPayload.active_store_at_order,
@@ -7362,7 +7410,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     payload: orderPayload
   };
 
-  // Tabela 03: Klienci i dane firm B2B / GUS
   const customerPayload = {
     order_number: rec.orderNumber,
     first_name: rec.customer?.firstName || '',
@@ -7396,7 +7443,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     payload: customerPayload
   };
 
-  // Tabela 04: Pozycje zamówienia (SKU)
   const slot04Rows = (rec.items || []).map((it, idx) => {
     const skuVal = it.sku || it.product?.sku || it.id || `SKU-${idx + 1}`;
     const itemPayload = {
@@ -7431,7 +7477,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     };
   });
 
-  // Tabela 05: Dostawa i płatność
   const fulfillPayload = {
     order_number: rec.orderNumber,
     delivery_method: rec.delivery?.method || rec.deliveryMethod || '',
@@ -7462,7 +7507,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     payload: fulfillPayload
   };
 
-  // Tabela 06: Logi wysyłek e-mail
   const slot06Rows = (rec.emailDispatchLog || []).map((log, idx) => {
     const cleanRecip = (log.recipient || 'biuro').replace(/[^a-zA-Z0-9]/g, '_');
     const cleanTime = (log.sentAt || '').replace(/[^0-9]/g, '') || String(idx + 1);
@@ -7512,7 +7556,6 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
   return true;
 }
 
-// Zapis pomysłu / adnotacji / zadania do Tabeli 07
 async function pushIdeaToSupabaseSql(ideaObj) {
   if (!ideaObj || !getSupabasePublishableKey()) return false;
   await ensureSlotNamingDetected();
@@ -7670,7 +7713,7 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
       };
     });
     syncDemoOrdersStorage();
-    if (app.pageView === 'demoOrders') renderDemoOrdersPage();
+    if (!document.getElementById('viewDemoOrders')?.classList.contains('hidden')) renderDemoOrdersPage(); renderLastOrderTechInspector();
   }
 
   if (cloudIdeas.length > 0) {
@@ -7704,9 +7747,6 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
   return true;
 }
 
-// ============================================================================
-// JASNE OKNO PODGLĄDU TABEL NUMERYCZNYCH 01–07 ORAZ PULI REZERWOWEJ 08–100
-// ============================================================================
 function ensureSqlTablesModalInjected() {
   if (document.getElementById('sqlLiveViewerBackdrop')) return;
   const backdrop = document.createElement('div');
@@ -8046,7 +8086,6 @@ function renderSqlViewerModalContent() {
   `;
 }
 
-// Podpięcie ścieżki sklepu pod tabele numeryczne 02–07 oraz eksport SQL
 const _origGenerateExchangePayload = generateExchangePayload;
 generateExchangePayload = function(format, ordersList) {
   if (format === 'sql') {
@@ -8155,7 +8194,7 @@ function injectSupabaseKeyBar() {
     minStrip.className = 'hidden allegro-card px-4 py-2.5 bg-white/95 border border-slate-200 items-center justify-between gap-3 text-xs';
     minStrip.innerHTML = `
       <div class="flex items-center gap-2 min-w-0">
-        <button type="button" onclick="openVersionRegistryModal()" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-mono font-extrabold text-[10px] transition">v1.2.0 • Piotr Perkowski</button>
+        <button type="button" onclick="openVersionRegistryModal()" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-mono font-extrabold text-[10px] transition">v1.2.1 • Piotr Perkowski</button>
         <span id="minimizedSandboxStatusText" class="font-semibold text-slate-700 truncate">🟢 SQL 01–07 aktywne</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -8245,10 +8284,6 @@ function injectSupabaseKeyBar() {
   updateSupabaseConnectionUi();
 }
 
-// ============================================================================
-// MODUŁ REJESTRU WERSJI PLIKÓW GIT, DZIENNIKA ZMIAN FUNKCJONALNYCH I PLANU PRAC
-// Wydanie: v1.2.0 • Właściciel i Autor Wydań: Piotr Perkowski • Schemat X.Y.Z
-// ============================================================================
 const PORTAL_VERSION_SCHEME_TIERS = [
   {
     tier: 1,
@@ -8281,8 +8316,23 @@ const PORTAL_VERSION_SCHEME_TIERS = [
 
 const PORTAL_VERSION_REGISTRY = [
   {
-    version: '1.2.0',
+    version: '1.2.1',
     isCurrent: true,
+    releasedAt: '28.11.2026, godz. 21:25',
+    author: 'Piotr Perkowski',
+    tier: 3,
+    gitTargetFile: 'index.html',
+    generatedPackageName: 'prototyp_rwd_megamedia_megamajster_v1.2.1.html',
+    headline: 'Oczyszczenie ekspozycji sklepu właściwego (przeniesienie całego zaplecza technicznego poniżej linii podziału) oraz uproszczenie przycisków „Dodaj do koszyka”',
+    functionalChanges: [
+      'Uproszczono napisy na przyciskach zakupowych i powiadomieniach na naturalne „Dodaj do koszyka” bez nadmiernego akcentowania współdzielenia koszyka.',
+      'Wyprowadzono cały pasek symulatora RWD, skróty techniczne z paska Row A, widok zamówień DEMO, podgląd testowych wysyłek e-mail oraz panel bazy SQL i pomysłów poza obszar strony właściwej sklepu.',
+      'Wprowadzono na górze czystą ekspozycję sklepu, a poniżej ok. 2 cm odstępu i wyraźnej kreski podziału utworzono strefę zaplecza technicznego na osobnym tle ze wszystkimi dotychczasowymi narzędziami.'
+    ]
+  },
+  {
+    version: '1.2.0',
+    isCurrent: false,
     releasedAt: '28.11.2026, godz. 20:48',
     author: 'Piotr Perkowski',
     tier: 2,
@@ -8584,9 +8634,9 @@ function ensureVersionRegistryModalInjected() {
       <div class="px-4 sm:px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-amber-50/60 border-b border-slate-200 flex flex-wrap items-start justify-between gap-3">
         <div class="space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-xs">WERSJA 1.2.0</span>
+            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-xs">WERSJA 1.2.1</span>
             <span class="px-2.5 py-0.5 rounded bg-[#1B3E6D] text-white font-bold text-[11px]">Autor wydania: Piotr Perkowski</span>
-            <span class="text-[11px] font-semibold text-slate-500">📅 28.11.2026, godz. 20:48</span>
+            <span class="text-[11px] font-semibold text-slate-500">📅 28.11.2026, godz. 21:25</span>
           </div>
           <h3 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
             📋 Rejestr Wersji Portalu, Dziennik Zmian Funkcjonalnych i Plan Prac
@@ -8597,7 +8647,7 @@ function ensureVersionRegistryModalInjected() {
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="copyVersionCommitMessage('1.2.0')" class="px-3 py-1.5 rounded-[7px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs">
+          <button type="button" onclick="copyVersionCommitMessage('1.2.1')" class="px-3 py-1.5 rounded-[7px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs">
             <span>📋 Kopiuj opis do GitHuba</span>
           </button>
           <button type="button" onclick="exportFullVersionHistoryMarkdown()" class="px-3 py-1.5 rounded-[7px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs transition">
