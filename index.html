@@ -397,7 +397,7 @@
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-white font-semibold transition cursor-pointer shadow-2xs"
           title="Otwórz Rejestr Wersji Plików Git, Dziennik Zmian Funkcjonalnych i Plan Działań (Autor: Piotr Perkowski)"
         >
-          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.1.0</span>
+          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.2.0</span>
           <span class="text-amber-200 font-bold">Piotr Perkowski</span>
           <span class="text-slate-400">•</span>
           <span class="text-white underline decoration-amber-400/80 underline-offset-2">📋 Rejestr zmian i plan ▾</span>
@@ -429,7 +429,7 @@
           onclick="openSqlTablesPreviewModal()"
           id="simSqlPreviewBtn"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-bold transition shadow-2xs"
-          title="Otwórz jasny podgląd na żywo wszystkich 6 tabel bazy SQL (Supabase)"
+          title="Otwórz jasny podgląd na żywo tabel numerycznych 01–07 (pula 100 tabel SQL w Supabase)"
         >
           <span>📊 Podgląd bazy SQL</span>
           <span id="simSqlTotalBadge" class="px-1.5 py-0.2 rounded-full bg-slate-900/80 text-sky-200 font-mono text-[10px]">SQL</span>
@@ -520,7 +520,7 @@
             <button onclick="openBulkSkuModal()" class="cv-tablet-up items-center gap-1 px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white font-semibold transition">
               <span>Szybkie zamówienie SKU (B2B)</span>
             </button>
-            <button type="button" onclick="openSqlTablesPreviewModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 border border-sky-300 hover:bg-sky-100 text-sky-900 font-bold transition" title="Podgląd na żywo wszystkich 6 tabel SQL w Supabase">
+            <button type="button" onclick="openSqlTablesPreviewModal()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 border border-sky-300 hover:bg-sky-100 text-sky-900 font-bold transition" title="Podgląd na żywo tabel numerycznych 01–07 w Supabase">
               <span>📊 Podgląd SQL</span>
             </button>
             <a href="#zamowienia-demo" onclick="event.preventDefault(); openDemoOrdersView();" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-800 font-bold transition">
@@ -1037,7 +1037,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
-                <span>🧪 Środowisko Testowe • Wersja 1.1.0 (28.11.2026, 16:51) • Autor: Piotr Perkowski</span>
+                <span>🧪 Środowisko Testowe • Wersja 1.2.0 (28.11.2026, 20:48) • Autor: Piotr Perkowski</span>
               </div>
               <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
                 Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
@@ -1052,7 +1052,7 @@
                 onclick="openVersionRegistryModal()"
                 class="px-3.5 py-2 rounded-[8px] bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-2xs"
               >
-                <span>📋 Rejestr wersji (1.1.0)</span>
+                <span>📋 Rejestr wersji (1.2.0)</span>
               </button>
               <button
                 type="button"
@@ -1135,7 +1135,7 @@
               <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
             </div>
             <div>
-              Wersja portalu: <strong class="font-mono text-slate-900">1.1.0 (28.11.2026, 16:51)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+              Wersja portalu: <strong class="font-mono text-slate-900">1.2.0 (28.11.2026, 20:48)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
             </div>
           </div>
         </section>
@@ -2032,7 +2032,7 @@ MM-ESP-PRO;1</textarea>
     // 4. STAN GLOBALNY INTERFEJSU
     // ------------------------------------------------------------------------
     const app = {
-      version: '1.1.0',            // Trójstopniowa numeracja wydań X.Y.Z
+      version: '1.2.0',            // Trójstopniowa numeracja wydań X.Y.Z
       versionAuthor: 'Piotr Perkowski',
       store: 'megamedia',          // 'megamedia' | 'megamajster'
       viewport: 'auto',            // 'auto' | '1440' | '1280' | '820' | '390'
@@ -5152,7 +5152,7 @@ ${linesXml}
                   xml: 'XML (W3C Standard / Integracja ERP, WMS, Subiekt, Comarch)',
                   csv: 'CSV (RFC 4180 / UTF-8 z separatorem średnika dla MS Excel)',
                   ubl: 'OASIS UBL 2.1 / Peppol BIS Order 3.0 (Europejski standard B2B)',
-                  sql: 'ANSI SQL (Gotowe instrukcje INSERT INTO demo_orders)'
+                  sql: 'ANSI SQL (Gotowe instrukcje INSERT INTO tabela_002 / 02–06)'
                 };
                 return `
                   <div class="rounded-[8px] border border-slate-300 bg-[#0F172A] text-slate-100 overflow-hidden">
@@ -6748,9 +6748,8 @@ ${linesXml}
     });
 
 // ============================================================================
-// MODUŁ V1.16: JASNY, ZWIJANY PASEK BAZY SQL + PODGLĄD NA ŻYWO 6 TABEL SUPABASE
-// Automatyczne ukrywanie ustawień klucza po połączeniu, możliwość całkowitego
-// ukrycia dolnego panelu bazy oraz przejrzysty podgląd tabel SQL w jasnym oknie
+// MODUŁ V1.2.0: OBSŁUGA TABEL NUMERYCZNYCH 01–100 W SUPABASE + REJESTR WERSJI
+// Slot 01: Spis nazw kolejnych tabel | Sloty 02–07: Dane operacyjne i rozwojowe
 // ============================================================================
 const SUPABASE_REST_CONFIG = {
   baseRestUrl: 'https://nbukvzmtwmgtlhaincik.supabase.co/rest/v1',
@@ -6759,58 +6758,210 @@ const SUPABASE_REST_CONFIG = {
   sandboxHiddenStorageKey: 'megamedia_sandbox_hidden_v1'
 };
 
-const SQL_TABLES_META = [
-  { id: 'orders', icon: '📦', label: 'orders', desc: 'Nagłówki zamówień', pk: 'order_number' },
-  { id: 'order_customers', icon: '👤', label: 'order_customers', desc: 'Klienci i dane B2B / GUS', pk: 'id' },
-  { id: 'order_items', icon: '🛒', label: 'order_items', desc: 'Pozycje koszyka (SKU)', pk: 'id' },
-  { id: 'order_fulfillment_payments', icon: '🚚', label: 'order_fulfillment_payments', desc: 'Dostawa i płatność', pk: 'id' },
-  { id: 'order_email_logs', icon: '✉️', label: 'order_email_logs', desc: 'Logi wysyłek e-mail', pk: 'id' },
-  { id: 'dev_ideas', icon: '💡', label: 'dev_ideas', desc: 'Zebrane pomysły i uwagi', pk: 'idea_id' }
+const SQL_SLOTS_META = [
+  { slot: 1, icon: '🗂️', shortLabel: '01 • Spis tabel', moduleName: '01 • Spis i nazwy kolejnych tabel (Rejestr 01–100)', desc: 'Centralny katalog nazw i przeznaczenia wszystkich 100 tabel numerycznych', category: 'ADMINISTRACJA_BAZY', legacy: 'tabela_000_rejestr' },
+  { slot: 2, icon: '📦', shortLabel: '02 • Zamówienia', moduleName: '02 • Nagłówki zamówień', desc: 'Numery zamówień, statusy realizacji, kwoty Netto/Brutto i pełny obiekt zamówienia', category: 'ZAMOWIENIA_ECOMMERCE', legacy: 'orders' },
+  { slot: 3, icon: '👤', shortLabel: '03 • Klienci B2B/GUS', moduleName: '03 • Klienci i dane firm B2B / GUS', desc: 'Dane odbiorcy, adres doręczenia, NIP, REGON, KRS i status VAT z API MF/GUS', category: 'ZAMOWIENIA_ECOMMERCE', legacy: 'order_customers' },
+  { slot: 4, icon: '🛒', shortLabel: '04 • Pozycje SKU', moduleName: '04 • Pozycje koszyka i zamówienia (SKU)', desc: 'Zakupione pozycje z megamedia.pl i megamajster.pl, ilości, ceny i usługi dodatkowe', category: 'ZAMOWIENIA_ECOMMERCE', legacy: 'order_items' },
+  { slot: 5, icon: '🚚', shortLabel: '05 • Dostawa i płatność', moduleName: '05 • Dostawa, logistyka i płatności', desc: 'Sposób dostawy, Paczkomat, uwagi kurierskie, metoda płatności, BLIK i raty 0%', category: 'ZAMOWIENIA_ECOMMERCE', legacy: 'order_fulfillment_payments' },
+  { slot: 6, icon: '✉️', shortLabel: '06 • Logi e-mail', moduleName: '06 • Logi wysyłek powiadomień e-mail', desc: 'Historia automatycznych i ręcznych wysyłek do klienta oraz biuro@megamedia.pl', category: 'ZAMOWIENIA_ECOMMERCE', legacy: 'order_email_logs' },
+  { slot: 7, icon: '💡', shortLabel: '07 • Pomysły i plan', moduleName: '07 • Pomysły testerów, notatki i plan prac', desc: 'Zgłoszenia z formularza pomysłów, adnotacje wdrożeniowe i zadania planu wersji', category: 'ROZWOJ_PORTALU', legacy: 'dev_ideas' }
 ];
 
 const sbSqlRuntimeState = {
-  status: 'idle', // 'idle' | 'testing' | 'connected' | 'error'
+  padDigits: 3,               // Automatyczna detekcja: 3 ('tabela_001') lub 2 ('tabela_01')
+  prefixDetected: false,
+  directorySeeded: false,
+  status: 'idle',             // 'idle' | 'testing' | 'connected' | 'error'
   lastHttpStatus: null,
   lastErrorText: '',
   lastSyncTime: '',
   cloudOrdersCount: 0,
   cloudIdeasCount: 0,
   keyMasked: true,
-  keyDrawerOpen: false, // Domyślnie zwinięte, aby nie zaciemniać widoku sklepu!
+  keyDrawerOpen: false,
   sandboxHidden: false,
   needsRlsFix: false,
   viewerOpen: false,
   viewerLoading: false,
-  viewerActiveTable: 'orders',
+  viewerActiveSlot: 2,
+  viewerUnpackPayload: true,
   viewerAutoSelectedOnce: false,
-  tablesCache: {
-    orders: [],
-    order_customers: [],
-    order_items: [],
-    order_fulfillment_payments: [],
-    order_email_logs: [],
-    dev_ideas: []
-  }
+  slotsCache: {}
 };
 
-const SUPABASE_RLS_REPAIR_SQL = `-- Skrypt naprawczy uprawnień dla środowiska testowego Megamedia (wklej w Supabase -> SQL Editor -> Run)
+function getSlotTableName(slotNumber) {
+  const n = Math.max(1, Math.min(100, Number(slotNumber) || 1));
+  if (sbSqlRuntimeState.padDigits === 2) {
+    return n < 100 ? `tabela_${String(n).padStart(2, '0')}` : 'tabela_100';
+  }
+  return `tabela_${String(n).padStart(3, '0')}`;
+}
+
+function getSlotMeta(slotNumber) {
+  const n = Number(slotNumber) || 1;
+  const predefined = SQL_SLOTS_META.find(s => s.slot === n);
+  if (predefined) return { ...predefined, tableCode: getSlotTableName(n) };
+
+  const dirRows = sbSqlRuntimeState.slotsCache[1] || [];
+  const dirEntry = dirRows.find(r => Number(r.num_value) === n || r.record_key === getSlotTableName(n));
+  return {
+    slot: n,
+    icon: dirEntry && dirEntry.is_active ? '📁' : '⬜',
+    shortLabel: `${String(n).padStart(2, '0')} • Slot`,
+    moduleName: dirEntry?.title || `Wolna tabela rozwojowa nr ${String(n).padStart(3, '0')}`,
+    desc: dirEntry?.subtitle || 'Rezerwowa tabela numeryczna gotowa do przydzielenia w kolejnych wersjach',
+    category: dirEntry?.category || 'REZERWA_WOLNA',
+    legacy: '',
+    tableCode: getSlotTableName(n)
+  };
+}
+
+const SUPABASE_MIGRATION_01_07_SQL = `-- SKRYPT 1: Wpisanie nazw tabel do Tabeli 01 + migracja 6 starych tabel do 02-07 (Supabase -> SQL Editor -> Run)
+CREATE OR REPLACE FUNCTION public.touch_universal_updated_at() RETURNS trigger LANGUAGE plpgsql AS $fn$ BEGIN NEW.updated_at := now(); RETURN NEW; END; $fn$;
+
+CREATE OR REPLACE FUNCTION public.sync_table_comment_from_slot_01() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $fn$
+BEGIN
+  BEGIN
+    IF NEW.record_key ~ '^tabela_[0-9]{2,3}$' AND to_regclass('public.' || NEW.record_key) IS NOT NULL THEN
+      EXECUTE format('COMMENT ON TABLE public.%I IS %L;', NEW.record_key, '[' || COALESCE(NEW.status, 'WOLNA') || '] ' || COALESCE(NEW.title, '') || CASE WHEN COALESCE(NEW.subtitle, '') <> '' THEN ' — ' || NEW.subtitle ELSE '' END);
+    END IF;
+  EXCEPTION WHEN OTHERS THEN NULL;
+  END;
+  RETURN NEW;
+END; $fn$;
+
+DO $$
+DECLARE
+  v_pad int := CASE WHEN to_regclass('public.tabela_001') IS NOT NULL THEN 3 WHEN to_regclass('public.tabela_01') IS NOT NULL THEN 2 ELSE 3 END;
+  i int; t_name text; t01 text; t02 text; t03 text; t04 text; t05 text; t06 text; t07 text;
+  v_title text; v_sub text; v_cat text; v_stat text; v_act bool; v_legacy text;
+BEGIN
+  FOR i IN 1..100 LOOP
+    t_name := CASE WHEN v_pad = 3 THEN 'tabela_' || lpad(i::text, 3, '0') ELSE CASE WHEN i < 100 THEN 'tabela_' || lpad(i::text, 2, '0') ELSE 'tabela_100' END END;
+    EXECUTE format('CREATE TABLE IF NOT EXISTS public.%I (id bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, record_key text UNIQUE, parent_key text, category text, status text DEFAULT ''AKTYWNY'', title text, subtitle text, author text, num_value numeric(14,2), num_value_2 numeric(14,2), is_active boolean DEFAULT true, event_date timestamptz, payload jsonb NOT NULL DEFAULT ''{}''::jsonb, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());', t_name);
+    EXECUTE format('ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS subtitle text; ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS num_value_2 numeric(14,2); ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS event_date timestamptz; ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS payload jsonb NOT NULL DEFAULT ''{}''::jsonb;', t_name, t_name, t_name, t_name);
+    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY; DROP POLICY IF EXISTS "allow_anon_all_%s" ON public.%I; CREATE POLICY "allow_anon_all_%s" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);', t_name, t_name, t_name, t_name, t_name);
+  END LOOP;
+  t01 := CASE WHEN v_pad = 3 THEN 'tabela_001' ELSE 'tabela_01' END;
+  t02 := CASE WHEN v_pad = 3 THEN 'tabela_002' ELSE 'tabela_02' END;
+  t03 := CASE WHEN v_pad = 3 THEN 'tabela_003' ELSE 'tabela_03' END;
+  t04 := CASE WHEN v_pad = 3 THEN 'tabela_004' ELSE 'tabela_04' END;
+  t05 := CASE WHEN v_pad = 3 THEN 'tabela_005' ELSE 'tabela_05' END;
+  t06 := CASE WHEN v_pad = 3 THEN 'tabela_006' ELSE 'tabela_06' END;
+  t07 := CASE WHEN v_pad = 3 THEN 'tabela_007' ELSE 'tabela_07' END;
+  EXECUTE format('DROP TRIGGER IF EXISTS trg_sync_comment_slot_01 ON public.%I; CREATE TRIGGER trg_sync_comment_slot_01 AFTER INSERT OR UPDATE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.sync_table_comment_from_slot_01();', t01, t01);
+  EXECUTE format('DELETE FROM public.%I WHERE record_key IS NULL OR record_key NOT LIKE ''tabela_%%'';', t01);
+  FOR i IN 1..100 LOOP
+    t_name := CASE WHEN v_pad = 3 THEN 'tabela_' || lpad(i::text, 3, '0') ELSE CASE WHEN i < 100 THEN 'tabela_' || lpad(i::text, 2, '0') ELSE 'tabela_100' END END;
+    IF i = 1 THEN v_title := '01 • Spis i nazwy kolejnych tabel (Rejestr 01–100)'; v_sub := 'Centralny katalog przeznaczenia wszystkich 100 tabel numerycznych'; v_cat := 'ADMINISTRACJA_BAZY'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'tabela_000_rejestr';
+    ELSIF i = 2 THEN v_title := '02 • Nagłówki zamówień'; v_sub := 'Numery zamówień, statusy, kwoty Netto/Brutto i zrzut JSON (dawniej: orders)'; v_cat := 'ZAMOWIENIA_ECOMMERCE'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'orders';
+    ELSIF i = 3 THEN v_title := '03 • Klienci i dane firm B2B / GUS'; v_sub := 'Odbiorcy, adresy, NIP, REGON, KRS i status VAT (dawniej: order_customers)'; v_cat := 'ZAMOWIENIA_ECOMMERCE'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'order_customers';
+    ELSIF i = 4 THEN v_title := '04 • Pozycje koszyka i zamówienia (SKU)'; v_sub := 'Zakupione produkty, ilości, ceny i dodatki (dawniej: order_items)'; v_cat := 'ZAMOWIENIA_ECOMMERCE'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'order_items';
+    ELSIF i = 5 THEN v_title := '05 • Dostawa, logistyka i płatności'; v_sub := 'Sposób dostawy, Paczkomat, metoda płatności, BLIK i raty 0% (dawniej: order_fulfillment_payments)'; v_cat := 'ZAMOWIENIA_ECOMMERCE'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'order_fulfillment_payments';
+    ELSIF i = 6 THEN v_title := '06 • Logi wysyłek powiadomień e-mail'; v_sub := 'Potwierdzenia do klienta i kopia na biuro@megamedia.pl (dawniej: order_email_logs)'; v_cat := 'ZAMOWIENIA_ECOMMERCE'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'order_email_logs';
+    ELSIF i = 7 THEN v_title := '07 • Pomysły testerów, notatki i plan prac'; v_sub := 'Zgłoszenia z panelu rozwojowego, adnotacje i zadania wersji (dawniej: dev_ideas)'; v_cat := 'ROZWOJ_PORTALU'; v_stat := 'AKTYWNA'; v_act := true; v_legacy := 'dev_ideas';
+    ELSE v_title := 'Wolna tabela rozwojowa nr ' || lpad(i::text, 3, '0'); v_sub := 'Gotowa do przydzielenia pod nowy moduł portalu'; v_cat := 'REZERWA_WOLNA'; v_stat := 'WOLNA'; v_act := false; v_legacy := ''; END IF;
+    EXECUTE format('INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, author, num_value, num_value_2, is_active, payload) VALUES ($1, ''SCHEMAT_100_TABEL'', $2, $3, $4, $5, ''Piotr Perkowski'', $6, CASE WHEN $7 THEN 1.20 ELSE 0 END, $7, jsonb_build_object(''slot_number'', $6, ''table_code'', $1, ''module_name'', $4, ''description'', $5, ''legacy_table'', $8, ''assigned_in_version'', CASE WHEN $7 THEN ''1.2.0'' ELSE ''—'' END)) ON CONFLICT (record_key) DO UPDATE SET category = EXCLUDED.category, status = EXCLUDED.status, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, num_value = EXCLUDED.num_value, is_active = EXCLUDED.is_active, payload = EXCLUDED.payload;', t01) USING t_name, v_cat, v_stat, v_title, v_sub, i, v_act, v_legacy;
+  END LOOP;
+  IF to_regclass('public.orders') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, author, num_value, num_value_2, is_active, created_at, payload) SELECT COALESCE(NULLIF(jb->>'order_number',''), 'ORD-'||rn::text), COALESCE(NULLIF(jb->>'active_store_at_order',''), 'megamedia'), COALESCE(NULLIF(jb->>'customer_type',''), 'private'), COALESCE(NULLIF(jb->>'status',''), 'NOWE_DEMO'), 'Zamówienie '||COALESCE(jb->>'order_number', rn::text), COALESCE(jb->>'created_at_label',''), COALESCE(jb #>> '{raw_payload,customer,email}', 'klient@domena.pl'), COALESCE(NULLIF(jb->>'total_gross','')::numeric, 0), COALESCE(NULLIF(jb->>'total_net','')::numeric, 0), true, COALESCE(NULLIF(jb->>'created_at','')::timestamptz, now()), jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.orders s) src ON CONFLICT (record_key) DO UPDATE SET status=EXCLUDED.status, num_value=EXCLUDED.num_value, payload=EXCLUDED.payload; $m$, t02); END IF;
+  IF to_regclass('public.order_customers') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, author, is_active, payload) SELECT 'CUST-'||COALESCE(NULLIF(jb->>'order_number',''), rn::text), jb->>'order_number', CASE WHEN COALESCE(jb->>'nip','')<>'' THEN 'FIRMA_B2B' ELSE 'OSOBA_PRYWATNA' END, COALESCE(NULLIF(jb->>'vat_status',''), 'KLIENT'), COALESCE(NULLIF(jb->>'company_name',''), trim(COALESCE(jb->>'first_name','')||' '||COALESCE(jb->>'last_name',''))), trim(COALESCE(jb->>'delivery_street','')||', '||COALESCE(jb->>'delivery_postal_code','')||' '||COALESCE(jb->>'delivery_city','')), COALESCE(jb->>'email',''), true, jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.order_customers s) src ON CONFLICT (record_key) DO UPDATE SET title=EXCLUDED.title, payload=EXCLUDED.payload; $m$, t03); END IF;
+  IF to_regclass('public.order_items') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, num_value, num_value_2, is_active, payload) SELECT COALESCE(NULLIF(jb->>'order_number',''), 'ORD')||'-ITEM-'||COALESCE(NULLIF(jb->>'order_item_id',''), NULLIF(jb->>'id',''), rn::text), jb->>'order_number', COALESCE(NULLIF(jb->>'store_code',''), 'megamedia'), COALESCE(NULLIF(jb->>'sku',''), 'SKU'), COALESCE(jb->>'product_name','Pozycja'), COALESCE(jb->>'brand','')||' • SKU: '||COALESCE(jb->>'sku','-'), COALESCE(NULLIF(jb->>'line_gross','')::numeric, 0), COALESCE(NULLIF(jb->>'qty','')::numeric, 1), true, jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.order_items s) src ON CONFLICT (record_key) DO UPDATE SET num_value=EXCLUDED.num_value, payload=EXCLUDED.payload; $m$, t04); END IF;
+  IF to_regclass('public.order_fulfillment_payments') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, num_value_2, is_active, payload) SELECT 'FULFILL-'||COALESCE(NULLIF(jb->>'order_number',''), rn::text), jb->>'order_number', COALESCE(jb->>'delivery_method','courier'), COALESCE(jb->>'payment_method','blik'), COALESCE(jb->>'delivery_label','Dostawa'), 'Płatność: '||COALESCE(jb->>'payment_label','Online'), COALESCE(NULLIF(jb->>'payment_fee_gross','')::numeric, 0), true, jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.order_fulfillment_payments s) src ON CONFLICT (record_key) DO UPDATE SET title=EXCLUDED.title, payload=EXCLUDED.payload; $m$, t05); END IF;
+  IF to_regclass('public.order_email_logs') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, author, num_value, is_active, payload) SELECT COALESCE(NULLIF(jb->>'order_number',''), 'ORD')||'-MAIL-'||COALESCE(NULLIF(jb->>'log_id',''), NULLIF(jb->>'id',''), rn::text), jb->>'order_number', COALESCE(jb->>'dispatch_mode','TEST_SANDBOX_AUTO'), COALESCE(jb->>'status_label','WYSŁANO_TEST'), 'Do: '||COALESCE(jb->>'recipient_email','biuro@megamedia.pl'), COALESCE(jb->>'subject',''), COALESCE(jb->>'recipient_email','biuro@megamedia.pl'), rn, true, jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.order_email_logs s) src ON CONFLICT (record_key) DO UPDATE SET status=EXCLUDED.status, payload=EXCLUDED.payload; $m$, t06); END IF;
+  IF to_regclass('public.dev_ideas') IS NOT NULL THEN EXECUTE format($m$ INSERT INTO public.%I (record_key, parent_key, category, status, title, subtitle, author, is_active, created_at, payload) SELECT COALESCE(NULLIF(jb->>'idea_id',''), 'IDEA-'||rn::text), COALESCE(NULLIF(jb->>'app_version',''), '1.1.0'), COALESCE(NULLIF(jb->>'area',''), 'Nowa funkcjonalność'), 'ZGLOSZONE', COALESCE(jb->>'idea_text','Zgłoszenie'), COALESCE(jb->>'created_at_label',''), COALESCE(jb->>'author','Tester'), true, COALESCE(NULLIF(jb->>'created_at','')::timestamptz, now()), jb FROM (SELECT to_jsonb(s) AS jb, row_number() OVER () AS rn FROM public.dev_ideas s) src ON CONFLICT (record_key) DO UPDATE SET title=EXCLUDED.title, payload=EXCLUDED.payload; $m$, t07); END IF;
+END $$;
+GRANT USAGE ON SCHEMA public TO anon, authenticated; GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated; GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated; NOTIFY pgrst, 'reload schema';`;
+
+const SUPABASE_RLS_REPAIR_SQL = `-- Skrypt naprawczy uprawnień RLS dla puli 100 tabel numerycznych (Supabase -> SQL Editor -> Run)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
 
 DO $$
 DECLARE
-  t text;
+  i integer;
+  t3 text;
+  t2 text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['orders','order_customers','order_items','order_fulfillment_payments','order_email_logs','dev_ideas']
-  LOOP
-    IF to_regclass('public.' || t) IS NOT NULL THEN
-      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
-      EXECUTE format('DROP POLICY IF EXISTS "allow_anon_all_%s" ON public.%I;', t, t);
-      EXECUTE format('CREATE POLICY "allow_anon_all_%s" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);', t, t);
+  FOR i IN 1..100 LOOP
+    t3 := 'tabela_' || lpad(i::text, 3, '0');
+    t2 := CASE WHEN i < 100 THEN 'tabela_' || lpad(i::text, 2, '0') ELSE 'tabela_100' END;
+    IF to_regclass('public.' || t3) IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t3);
+      EXECUTE format('DROP POLICY IF EXISTS "allow_anon_all_%s" ON public.%I;', t3, t3);
+      EXECUTE format('CREATE POLICY "allow_anon_all_%s" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);', t3, t3);
+    END IF;
+    IF t2 <> t3 AND to_regclass('public.' || t2) IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t2);
+      EXECUTE format('DROP POLICY IF EXISTS "allow_anon_all_%s" ON public.%I;', t2, t2);
+      EXECUTE format('CREATE POLICY "allow_anon_all_%s" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);', t2, t2);
     END IF;
   END LOOP;
-END $$;`;
+END $$;
+NOTIFY pgrst, 'reload schema';`;
+
+const SUPABASE_DROP_OLD_NAMED_TABLES_SQL = `-- SKRYPT 2: Bezpieczne wykasowanie 6 starych tabel z nazwami po migracji do tabel 01-07
+DO $$
+DECLARE
+  v_pad int := CASE WHEN to_regclass('public.tabela_001') IS NOT NULL THEN 3 WHEN to_regclass('public.tabela_01') IS NOT NULL THEN 2 ELSE 0 END;
+  t01 text; t02 text; t07 text;
+  cnt_t01 bigint := 0; cnt_old_ord bigint := 0; cnt_new_ord bigint := 0; cnt_old_id bigint := 0; cnt_new_id bigint := 0;
+BEGIN
+  IF v_pad = 0 THEN
+    RAISE EXCEPTION 'PRZERWANO KASOWANIE: Brak tabel numerycznych (tabela_001 / tabela_01). Uruchom najpierw Skrypt 1!';
+  END IF;
+  t01 := CASE WHEN v_pad = 3 THEN 'tabela_001' ELSE 'tabela_01' END;
+  t02 := CASE WHEN v_pad = 3 THEN 'tabela_002' ELSE 'tabela_02' END;
+  t07 := CASE WHEN v_pad = 3 THEN 'tabela_007' ELSE 'tabela_07' END;
+
+  EXECUTE format('SELECT count(*) FROM public.%I;', t01) INTO cnt_t01;
+  IF cnt_t01 < 7 THEN
+    RAISE EXCEPTION 'PRZERWANO KASOWANIE: Tabela % nie zawiera jeszcze spisu nazw tabel (% wierszy).', t01, cnt_t01;
+  END IF;
+
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    SELECT count(*) INTO cnt_old_ord FROM public.orders;
+    EXECUTE format('SELECT count(*) FROM public.%I;', t02) INTO cnt_new_ord;
+    IF cnt_old_ord > 0 AND cnt_new_ord = 0 THEN
+      RAISE EXCEPTION 'PRZERWANO KASOWANIE: Stara tabela orders ma % rekordów, a nowa % jest pusta!', cnt_old_ord, t02;
+    END IF;
+  END IF;
+
+  IF to_regclass('public.dev_ideas') IS NOT NULL THEN
+    SELECT count(*) INTO cnt_old_id FROM public.dev_ideas;
+    EXECUTE format('SELECT count(*) FROM public.%I;', t07) INTO cnt_new_id;
+    IF cnt_old_id > 0 AND cnt_new_id = 0 THEN
+      RAISE EXCEPTION 'PRZERWANO KASOWANIE: Stara tabela dev_ideas ma % rekordów, a nowa % jest pusta!', cnt_old_id, t07;
+    END IF;
+  END IF;
+
+  DROP TABLE IF EXISTS public.order_email_logs CASCADE;
+  DROP TABLE IF EXISTS public.order_fulfillment_payments CASCADE;
+  DROP TABLE IF EXISTS public.order_items CASCADE;
+  DROP TABLE IF EXISTS public.order_customers CASCADE;
+  DROP TABLE IF EXISTS public.orders CASCADE;
+  DROP TABLE IF EXISTS public.dev_ideas CASCADE;
+  DROP TABLE IF EXISTS public.tabela_000_rejestr CASCADE;
+  DROP TABLE IF EXISTS public.tabela_00_rejestr CASCADE;
+  DROP FUNCTION IF EXISTS public.sync_table_comment_from_registry() CASCADE;
+END $$;
+NOTIFY pgrst, 'reload schema';`;
+
+function copyFullMigrationSql() {
+  navigator.clipboard?.writeText(SUPABASE_MIGRATION_01_07_SQL);
+  showToast('📦 Skopiowano Skrypt 1 (wpisanie nazw do 01 + migracja 6 starych tabel do 02–07)!');
+}
+
+function copySupabaseRlsRepairSql() {
+  navigator.clipboard?.writeText(SUPABASE_RLS_REPAIR_SQL);
+  showToast('🛠️ Skopiowano skrypt uprawnień RLS dla tabel 01–100!');
+}
+
+function copyDropOldTablesSql() {
+  navigator.clipboard?.writeText(SUPABASE_DROP_OLD_NAMED_TABLES_SQL);
+  showToast('🗑️ Skopiowano Skrypt 2 do wykasowania starych tabel z nazwami!');
+}
 
 function sanitizeSupabaseKey(rawInput) {
   if (!rawInput) return '';
@@ -6821,7 +6972,6 @@ function sanitizeSupabaseKey(rawInput) {
   if (jwtMatch) return jwtMatch[0];
   const secMatch = s.match(/sb_secret_[A-Za-z0-9_-]+/);
   if (secMatch) return secMatch[0];
-
   if (s.includes('=')) {
     const lines = s.split(/\r?\n/);
     const keyLine = lines.find(l => /KEY\s*=/i.test(l)) || lines[lines.length - 1];
@@ -6833,61 +6983,27 @@ function sanitizeSupabaseKey(rawInput) {
 
 function inspectSupabaseKeyInfo(keyStr) {
   const k = String(keyStr || '').trim();
-  if (!k) {
-    return { validFormat: false, kind: 'empty', label: 'Brak wklejonego klucza', warning: '', preview: '—', length: 0 };
-  }
+  if (!k) return { validFormat: false, kind: 'empty', label: 'Brak wklejonego klucza', warning: '', preview: '—', length: 0 };
   const preview = k.length > 22 ? `${k.slice(0, 14)}…${k.slice(-5)}` : k;
-
   if (k.startsWith('sb_secret_')) {
-    return {
-      validFormat: false,
-      kind: 'secret',
-      label: '⛔ Klucz prywatny sb_secret_ (nie używaj go publicznie!)',
-      warning: 'Wklej klucz publiczny sb_publishable_... albo klasyczny anon (eyJ...).',
-      preview,
-      length: k.length
-    };
+    return { validFormat: false, kind: 'secret', label: '⛔ Klucz prywatny sb_secret_ (nie używaj publicznie!)', warning: 'Wklej klucz publiczny sb_publishable_... albo anon (eyJ...).', preview, length: k.length };
   }
   if (k.startsWith('sb_publishable_')) {
     const tooShort = k.length < 40;
-    return {
-      validFormat: !tooShort,
-      kind: 'publishable',
-      label: 'Klucz Publishable (sb_publishable_...)',
-      warning: tooShort ? `Uwaga: klucz ma tylko ${k.length} zn. (zwykle ok. 46 zn.). Sprawdź, czy nie został ucięty.` : '',
-      preview,
-      length: k.length
-    };
+    return { validFormat: !tooShort, kind: 'publishable', label: 'Klucz Publishable (sb_publishable_...)', warning: tooShort ? `Klucz ma tylko ${k.length} zn. — sprawdź, czy nie został ucięty.` : '', preview, length: k.length };
   }
   if (k.startsWith('eyJ')) {
-    const parts = k.split('.');
-    const tooShort = parts.length !== 3 || k.length < 140;
-    return {
-      validFormat: !tooShort,
-      kind: 'jwt_anon',
-      label: 'Klucz Legacy anon JWT (eyJ...)',
-      warning: tooShort ? `Uwaga: klucz JWT wygląda na niepełny (${k.length} zn.).` : '',
-      preview,
-      length: k.length
-    };
+    const tooShort = k.split('.').length !== 3 || k.length < 140;
+    return { validFormat: !tooShort, kind: 'jwt_anon', label: 'Klucz Legacy anon JWT (eyJ...)', warning: tooShort ? `Klucz JWT wygląda na niepełny (${k.length} zn.).` : '', preview, length: k.length };
   }
-  return {
-    validFormat: false,
-    kind: 'unknown',
-    label: 'Nierozpoznany format klucza',
-    warning: 'Prawidłowy klucz zaczyna się od sb_publishable_... lub eyJ...',
-    preview,
-    length: k.length
-  };
+  return { validFormat: false, kind: 'unknown', label: 'Nierozpoznany format klucza', warning: 'Prawidłowy klucz zaczyna się od sb_publishable_... lub eyJ...', preview, length: k.length };
 }
 
 function getSupabasePublishableKey() {
   try {
     const raw = localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '';
     const cleaned = sanitizeSupabaseKey(raw);
-    if (cleaned !== raw && cleaned) {
-      localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, cleaned);
-    }
+    if (cleaned !== raw && cleaned) localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, cleaned);
     return cleaned;
   } catch (e) {
     return '';
@@ -6914,6 +7030,9 @@ async function setSupabasePublishableKey(rawVal) {
     else localStorage.removeItem(SUPABASE_REST_CONFIG.storageKeyKey);
   } catch (e) {}
 
+  sbSqlRuntimeState.prefixDetected = false;
+  sbSqlRuntimeState.directorySeeded = false;
+
   if (!cleaned) {
     sbSqlRuntimeState.status = 'idle';
     sbSqlRuntimeState.lastErrorText = '';
@@ -6925,19 +7044,15 @@ async function setSupabasePublishableKey(rawVal) {
 
   const ok = await pullLiveDataFromSupabaseSql(true);
   if (ok) {
-    // Po udanym teście automatycznie zwijamy techniczne pole klucza, żeby nie zasłaniało strony!
     sbSqlRuntimeState.keyDrawerOpen = false;
     updateSupabaseConnectionUi();
   }
 }
 
-function clearSupabasePublishableKey() {
-  setSupabasePublishableKey('');
-}
+function clearSupabasePublishableKey() { setSupabasePublishableKey(''); }
 
 function toggleSupabaseKeyDrawer(forceOpen = null) {
-  if (typeof forceOpen === 'boolean') sbSqlRuntimeState.keyDrawerOpen = forceOpen;
-  else sbSqlRuntimeState.keyDrawerOpen = !sbSqlRuntimeState.keyDrawerOpen;
+  sbSqlRuntimeState.keyDrawerOpen = typeof forceOpen === 'boolean' ? forceOpen : !sbSqlRuntimeState.keyDrawerOpen;
   updateSupabaseConnectionUi();
 }
 
@@ -6950,13 +7065,8 @@ function toggleSupabaseKeyMask() {
 }
 
 function toggleBottomSandboxVisibility(forceHide = null) {
-  if (typeof forceHide === 'boolean') sbSqlRuntimeState.sandboxHidden = forceHide;
-  else sbSqlRuntimeState.sandboxHidden = !sbSqlRuntimeState.sandboxHidden;
-
-  try {
-    localStorage.setItem(SUPABASE_REST_CONFIG.sandboxHiddenStorageKey, sbSqlRuntimeState.sandboxHidden ? '1' : '0');
-  } catch (e) {}
-
+  sbSqlRuntimeState.sandboxHidden = typeof forceHide === 'boolean' ? forceHide : !sbSqlRuntimeState.sandboxHidden;
+  try { localStorage.setItem(SUPABASE_REST_CONFIG.sandboxHiddenStorageKey, sbSqlRuntimeState.sandboxHidden ? '1' : '0'); } catch (e) {}
   applyBottomSandboxVisibilityUi();
 }
 
@@ -6964,25 +7074,15 @@ function applyBottomSandboxVisibilityUi() {
   const sec = document.getElementById('devFeedbackAndSandboxSection');
   const minStrip = document.getElementById('minimizedSandboxStrip');
   const topBtnLbl = document.getElementById('simToggleSandboxLabel');
-
   if (sec) sec.classList.toggle('hidden', sbSqlRuntimeState.sandboxHidden);
   if (minStrip) {
     minStrip.classList.toggle('hidden', !sbSqlRuntimeState.sandboxHidden);
     minStrip.classList.toggle('flex', sbSqlRuntimeState.sandboxHidden);
   }
-  if (topBtnLbl) {
-    topBtnLbl.textContent = sbSqlRuntimeState.sandboxHidden ? '👁️ Pokaż panel bazy' : '🙈 Ukryj panel bazy';
-  }
+  if (topBtnLbl) topBtnLbl.textContent = sbSqlRuntimeState.sandboxHidden ? '👁️ Pokaż panel bazy' : '🙈 Ukryj panel bazy';
 }
 
-function copySupabaseRlsRepairSql() {
-  navigator.clipboard?.writeText(SUPABASE_RLS_REPAIR_SQL);
-  showToast('Skopiowano skrypt uprawnień SQL do schowka!');
-}
-
-function handleLiveKeyInputPreview(val) {
-  renderSupabaseKeyInspector(sanitizeSupabaseKey(val));
-}
+function handleLiveKeyInputPreview(val) { renderSupabaseKeyInspector(sanitizeSupabaseKey(val)); }
 
 function renderSupabaseKeyInspector(keyVal) {
   const box = document.getElementById('sbKeyInspectorLine');
@@ -7004,6 +7104,137 @@ function renderSupabaseKeyInspector(keyVal) {
   `;
 }
 
+function buildSupabaseHeaders(apiKey, method, includeBearer) {
+  const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json', 'apikey': apiKey };
+  if (includeBearer) headers['Authorization'] = `Bearer ${apiKey}`;
+  if (method === 'POST') headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
+  else if (method === 'PATCH') headers['Prefer'] = 'return=representation';
+  return headers;
+}
+
+function formatSupabaseErrorExplanation(status, rawErrText) {
+  let parsed = null;
+  try { parsed = JSON.parse(rawErrText); } catch (e) {}
+  const msg = (parsed && (parsed.message || parsed.error_description || parsed.error)) || rawErrText || `HTTP ${status}`;
+  const code = (parsed && parsed.code) || '';
+  const hint = (parsed && parsed.hint) || '';
+  sbSqlRuntimeState.needsRlsFix = false;
+  if (code === '42501' || /row-level security|permission denied/i.test(msg)) {
+    sbSqlRuntimeState.needsRlsFix = true;
+    return `Brak uprawnień tabeli SQL (${code || status}): ${msg}. Kliknij „Skrypt uprawnień SQL” i uruchom go w Supabase -> SQL Editor.`;
+  }
+  if (status === 401) return `Odrzucono klucz API (HTTP 401): ${msg}${hint ? ' (' + hint + ')' : ''}.`;
+  if (status === 404 || code === '42P01' || code === 'PGRST205') {
+    return `Nie znaleziono tabeli numerycznej w bazie SQL (${code || 'HTTP 404'}): ${msg}. Kliknij „Skrypt 1: Migracja 01–07” i uruchom go w Supabase -> SQL Editor.`;
+  }
+  return `Kod HTTP ${status}${code ? ' (' + code + ')' : ''}: ${msg}${hint ? ' — ' + hint : ''}`;
+}
+
+async function sbRestRequest(tableName, method = 'GET', payload = null, extraQuery = '') {
+  const apiKey = getSupabasePublishableKey();
+  if (!apiKey) return { ok: false, skipped: true, reason: 'NO_KEY' };
+
+  let finalQuery = extraQuery;
+  if (method === 'POST' && /^tabela_\d{2,3}$/.test(tableName) && !finalQuery.includes('on_conflict=')) {
+    finalQuery = finalQuery ? `${finalQuery}&on_conflict=record_key` : '?on_conflict=record_key';
+  }
+
+  const url = `${SUPABASE_REST_CONFIG.baseRestUrl}/${tableName}${finalQuery}`;
+  const isJwtKey = apiKey.startsWith('eyJ');
+
+  try {
+    let resp = await fetch(url, {
+      method,
+      headers: buildSupabaseHeaders(apiKey, method, isJwtKey),
+      body: payload ? JSON.stringify(payload) : undefined
+    });
+    if (resp.status === 401 && !isJwtKey) {
+      const retryResp = await fetch(url, {
+        method,
+        headers: buildSupabaseHeaders(apiKey, method, true),
+        body: payload ? JSON.stringify(payload) : undefined
+      });
+      if (retryResp.ok) resp = retryResp;
+    }
+    if (!resp.ok) {
+      const errText = await resp.text();
+      return { ok: false, status: resp.status, error: errText, friendlyError: formatSupabaseErrorExplanation(resp.status, errText) };
+    }
+    const text = await resp.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : []; } catch (e) { data = text; }
+    return { ok: true, status: resp.status, data };
+  } catch (err) {
+    return { ok: false, status: 0, error: String(err), friendlyError: `Błąd połączenia z ${SUPABASE_REST_CONFIG.baseRestUrl}: ${String(err)}` };
+  }
+}
+
+async function ensureSlotNamingDetected() {
+  if (sbSqlRuntimeState.prefixDetected || !getSupabasePublishableKey()) return;
+  const probe3 = await sbRestRequest('tabela_001', 'GET', null, '?select=id&limit=1');
+  if (probe3.ok) {
+    sbSqlRuntimeState.padDigits = 3;
+    sbSqlRuntimeState.prefixDetected = true;
+    return;
+  }
+  if (probe3.status === 404) {
+    const probe2 = await sbRestRequest('tabela_01', 'GET', null, '?select=id&limit=1');
+    if (probe2.ok) {
+      sbSqlRuntimeState.padDigits = 2;
+      sbSqlRuntimeState.prefixDetected = true;
+    }
+  }
+}
+
+function buildDefaultTable01DirectoryRows() {
+  const rows = [];
+  for (let i = 1; i <= 100; i++) {
+    const tCode = getSlotTableName(i);
+    const meta = SQL_SLOTS_META.find(m => m.slot === i);
+    const isAct = Boolean(meta);
+    const title = meta ? meta.moduleName : `Wolna tabela rozwojowa nr ${String(i).padStart(3, '0')}`;
+    const subtitle = meta ? meta.desc : 'Gotowa do przydzielenia pod nowy moduł portalu bez przebudowy bazy SQL';
+    const category = meta ? meta.category : 'REZERWA_WOLNA';
+    const status = isAct ? 'AKTYWNA' : 'WOLNA';
+    rows.push({
+      record_key: tCode,
+      parent_key: 'SCHEMAT_100_TABEL',
+      category,
+      status,
+      title,
+      subtitle,
+      author: 'Piotr Perkowski',
+      num_value: i,
+      num_value_2: isAct ? 1.20 : 0,
+      is_active: isAct,
+      payload: {
+        slot_number: i,
+        table_code: tCode,
+        module_name: title,
+        description: subtitle,
+        legacy_table: meta ? meta.legacy : '',
+        assigned_in_version: isAct ? '1.2.0' : '—'
+      }
+    });
+  }
+  return rows;
+}
+
+async function ensureTable01DirectorySeeded(existingRows) {
+  if (sbSqlRuntimeState.directorySeeded) return existingRows;
+  if (Array.isArray(existingRows) && existingRows.length >= 7) {
+    sbSqlRuntimeState.directorySeeded = true;
+    return existingRows;
+  }
+  const seedRows = buildDefaultTable01DirectoryRows();
+  const res = await sbRestRequest(getSlotTableName(1), 'POST', seedRows);
+  if (res.ok && Array.isArray(res.data)) {
+    sbSqlRuntimeState.directorySeeded = true;
+    return res.data;
+  }
+  return existingRows || [];
+}
+
 function updateSupabaseConnectionUi() {
   const currentKey = getSupabasePublishableKey();
   const bar = document.getElementById('supabaseSqlConnectBar');
@@ -7016,13 +7247,8 @@ function updateSupabaseConnectionUi() {
   const minStripStatus = document.getElementById('minimizedSandboxStatusText');
 
   renderSupabaseKeyInspector(currentKey);
-
-  if (drawer) {
-    drawer.classList.toggle('hidden', !sbSqlRuntimeState.keyDrawerOpen);
-  }
-  if (toggleBtn) {
-    toggleBtn.textContent = sbSqlRuntimeState.keyDrawerOpen ? '🔑 Zwiń opcje klucza ▲' : '🔑 Klucz i opcje SQL ▾';
-  }
+  if (drawer) drawer.classList.toggle('hidden', !sbSqlRuntimeState.keyDrawerOpen);
+  if (toggleBtn) toggleBtn.textContent = sbSqlRuntimeState.keyDrawerOpen ? '🔑 Zwiń opcje klucza ▲' : '🔑 Klucz i skrypty SQL ▾';
 
   let badgeText = '';
   let badgeCls = 'font-display font-bold text-xs sm:text-[13px] ';
@@ -7030,40 +7256,39 @@ function updateSupabaseConnectionUi() {
   let pillText = '';
   let shortStatus = '';
 
+  const rangeLabel = `${getSlotTableName(1)}–${getSlotTableName(7)}`;
+
   if (!currentKey || sbSqlRuntimeState.status === 'idle') {
     barTheme += 'bg-amber-50/70 border-amber-200 text-slate-800';
     badgeCls += 'text-amber-900';
-    badgeText = '⚪ Baza SQL: tryb lokalny — kliknij „Klucz i opcje SQL”, aby podłączyć chmurę';
+    badgeText = '⚪ Baza SQL (01–100): tryb lokalny — kliknij „Klucz i skrypty SQL”, aby podłączyć chmurę';
     pillText = '⚪ Baza SQL: Tryb lokalny';
     shortStatus = '⚪ Baza SQL: Tryb lokalny';
     if (simBadge) simBadge.textContent = 'LOKAL';
   } else if (sbSqlRuntimeState.status === 'testing') {
     barTheme += 'bg-sky-50/70 border-sky-200 text-slate-800';
     badgeCls += 'text-sky-900';
-    badgeText = '⏳ Łączenie z bazą SQL w Supabase...';
+    badgeText = `⏳ Łączenie z tabelami numerycznymi SQL (${rangeLabel})...`;
     pillText = '⏳ Baza SQL: Łączenie...';
     shortStatus = '⏳ Łączenie z bazą SQL...';
   } else if (sbSqlRuntimeState.status === 'connected') {
     barTheme += 'bg-emerald-50/60 border-emerald-200 text-slate-800';
     badgeCls += 'text-emerald-900';
-    badgeText = `🟢 Baza SQL aktywna (HTTP 200 OK) • Zamówienia w SQL: ${sbSqlRuntimeState.cloudOrdersCount} • Pomysły w SQL: ${sbSqlRuntimeState.cloudIdeasCount}`;
-    pillText = `🟢 Baza SQL aktywna (${sbSqlRuntimeState.cloudOrdersCount} zam. • ${sbSqlRuntimeState.cloudIdeasCount} pom.)`;
-    shortStatus = `🟢 Baza SQL aktywna (${sbSqlRuntimeState.cloudOrdersCount} zamówień • ${sbSqlRuntimeState.cloudIdeasCount} pomysłów)`;
-    if (simBadge) simBadge.textContent = `${sbSqlRuntimeState.cloudOrdersCount}/${sbSqlRuntimeState.cloudIdeasCount}`;
+    badgeText = `🟢 Tabele 01–07 aktywne (${rangeLabel}) • Zamówienia [02]: ${sbSqlRuntimeState.cloudOrdersCount} • Pomysły [07]: ${sbSqlRuntimeState.cloudIdeasCount}`;
+    pillText = `🟢 Tabele SQL 01–07 aktywne (${sbSqlRuntimeState.cloudOrdersCount} zam. • ${sbSqlRuntimeState.cloudIdeasCount} pom.)`;
+    shortStatus = `🟢 SQL 01–07 aktywne (${sbSqlRuntimeState.cloudOrdersCount} zamówień • ${sbSqlRuntimeState.cloudIdeasCount} pomysłów)`;
+    if (simBadge) simBadge.textContent = `7/100`;
   } else {
     barTheme += 'bg-rose-50/80 border-rose-200 text-slate-900';
     badgeCls += 'text-rose-800';
-    badgeText = `🔴 Błąd połączenia z bazą SQL ${sbSqlRuntimeState.lastHttpStatus ? '(HTTP ' + sbSqlRuntimeState.lastHttpStatus + ')' : ''}`;
+    badgeText = `🔴 Błąd połączenia z tabelami 01–07 ${sbSqlRuntimeState.lastHttpStatus ? '(HTTP ' + sbSqlRuntimeState.lastHttpStatus + ')' : ''}`;
     pillText = `🔴 Baza SQL: Błąd ${sbSqlRuntimeState.lastHttpStatus || ''}`;
     shortStatus = `🔴 Baza SQL: Błąd połączenia`;
     if (simBadge) simBadge.textContent = 'ERR';
   }
 
   if (bar) bar.className = barTheme;
-  if (badge) {
-    badge.className = badgeCls;
-    badge.textContent = badgeText;
-  }
+  if (badge) { badge.className = badgeCls; badge.textContent = badgeText; }
   if (topPill) topPill.textContent = pillText;
   if (minStripStatus) minStripStatus.textContent = shortStatus;
 
@@ -7073,14 +7298,17 @@ function updateSupabaseConnectionUi() {
       diagBox.innerHTML = `
         <div class="font-bold text-rose-700">❌ Diagnoza odpowiedzi z serwera Supabase:</div>
         <div class="font-mono bg-rose-50 p-2 rounded border border-rose-200 text-rose-900 whitespace-pre-wrap">${escapeXml(sbSqlRuntimeState.lastErrorText || 'Nieznany błąd połączenia')}</div>
-        ${sbSqlRuntimeState.needsRlsFix ? `
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-slate-700">Klucz działa, ale tabela wymaga nadania uprawnień (GRANT / RLS) w Supabase.</span>
+        <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-700">Upewnij się, że w Supabase uruchomiono Skrypt 1 dla tabel 01–100.</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copyFullMigrationSql()" class="px-3 py-1.5 rounded bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-[11px] transition">
+              📦 Kopiuj Skrypt 1 (Migracja 01–07)
+            </button>
             <button type="button" onclick="copySupabaseRlsRepairSql()" class="px-3 py-1.5 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-[11px] transition">
-              📋 Kopiuj skrypt naprawczy SQL
+              🛠️ Kopiuj skrypt uprawnień RLS
             </button>
           </div>
-        ` : ''}
+        </div>
       `;
     } else {
       diagBox.className = 'hidden';
@@ -7089,90 +7317,12 @@ function updateSupabaseConnectionUi() {
   }
 }
 
-function buildSupabaseHeaders(apiKey, method, includeBearer) {
-  const headers = {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-    'apikey': apiKey
-  };
-  if (includeBearer) headers['Authorization'] = `Bearer ${apiKey}`;
-  if (method === 'POST') headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
-  else if (method === 'PATCH') headers['Prefer'] = 'return=representation';
-  return headers;
-}
-
-function formatSupabaseErrorExplanation(status, rawErrText, apiKey) {
-  let parsed = null;
-  try { parsed = JSON.parse(rawErrText); } catch (e) {}
-  const msg = (parsed && (parsed.message || parsed.error_description || parsed.error)) || rawErrText || `HTTP ${status}`;
-  const code = (parsed && parsed.code) || '';
-  const hint = (parsed && parsed.hint) || '';
-
-  sbSqlRuntimeState.needsRlsFix = false;
-  if (code === '42501' || /row-level security|permission denied/i.test(msg)) {
-    sbSqlRuntimeState.needsRlsFix = true;
-    return `Brak uprawnień tabeli SQL (${code || status}): ${msg}. Kliknij „Kopiuj skrypt naprawczy SQL” i uruchom go w Supabase -> SQL Editor.`;
-  }
-  if (status === 401) {
-    return `Odrzucono klucz API (HTTP 401): ${msg}${hint ? ' (' + hint + ')' : ''}.`;
-  }
-  if (status === 404 || code === '42P01' || code === 'PGRST205') {
-    return `Nie znaleziono tabeli w bazie SQL (${code || 'HTTP 404'}): ${msg}.`;
-  }
-  return `Kod HTTP ${status}${code ? ' (' + code + ')' : ''}: ${msg}${hint ? ' — ' + hint : ''}`;
-}
-
-async function sbRestRequest(tableName, method = 'GET', payload = null, extraQuery = '') {
-  const apiKey = getSupabasePublishableKey();
-  if (!apiKey) return { ok: false, skipped: true, reason: 'NO_KEY' };
-
-  const url = `${SUPABASE_REST_CONFIG.baseRestUrl}/${tableName}${extraQuery}`;
-  const isJwtKey = apiKey.startsWith('eyJ');
-
-  try {
-    let resp = await fetch(url, {
-      method,
-      headers: buildSupabaseHeaders(apiKey, method, isJwtKey),
-      body: payload ? JSON.stringify(payload) : undefined
-    });
-
-    if (resp.status === 401 && !isJwtKey) {
-      const retryResp = await fetch(url, {
-        method,
-        headers: buildSupabaseHeaders(apiKey, method, true),
-        body: payload ? JSON.stringify(payload) : undefined
-      });
-      if (retryResp.ok) resp = retryResp;
-    }
-
-    if (!resp.ok) {
-      const errText = await resp.text();
-      return {
-        ok: false,
-        status: resp.status,
-        error: errText,
-        friendlyError: formatSupabaseErrorExplanation(resp.status, errText, apiKey)
-      };
-    }
-
-    const text = await resp.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : []; } catch (e) { data = text; }
-    return { ok: true, status: resp.status, data };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      error: String(err),
-      friendlyError: `Błąd połączenia z ${SUPABASE_REST_CONFIG.baseRestUrl}: ${String(err)}`
-    };
-  }
-}
-
+// Zapis zamówienia bezpośrednio do tabel numerycznych 02, 03, 04, 05, 06
 async function pushOrderToSupabaseSql(rec, emailObj) {
   if (!rec || !getSupabasePublishableKey()) return false;
+  await ensureSlotNamingDetected();
 
-  const orderRow = {
+  const orderPayload = {
     order_number: rec.orderNumber,
     created_at_label: rec.createdAt,
     status: rec.status || 'NOWE_DEMO',
@@ -7196,7 +7346,24 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     raw_payload: rec
   };
 
-  const customerRow = {
+  // Tabela 02: Nagłówki zamówień
+  const slot02Row = {
+    record_key: rec.orderNumber,
+    parent_key: orderPayload.active_store_at_order,
+    category: orderPayload.customer_type,
+    status: orderPayload.status,
+    title: `Zamówienie ${rec.orderNumber} — ${rec.customer?.firstName || ''} ${rec.customer?.lastName || ''}`.trim(),
+    subtitle: `${rec.createdAt} • ${orderPayload.display_mode_at_order} • ${orderPayload.auth_mode}`,
+    author: rec.customer?.email || 'klient@domena.pl',
+    num_value: orderPayload.total_gross,
+    num_value_2: orderPayload.total_net,
+    is_active: true,
+    event_date: new Date().toISOString(),
+    payload: orderPayload
+  };
+
+  // Tabela 03: Klienci i dane firm B2B / GUS
+  const customerPayload = {
     order_number: rec.orderNumber,
     first_name: rec.customer?.firstName || '',
     last_name: rec.customer?.lastName || '',
@@ -7217,95 +7384,170 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     gus_fetched_at: rec.company?.gusFetchedAt || '',
     gus_request_id: rec.company?.gusRequestId || ''
   };
+  const slot03Row = {
+    record_key: `CUST-${rec.orderNumber}`,
+    parent_key: rec.orderNumber,
+    category: rec.customerType === 'company' ? 'FIRMA_B2B' : 'OSOBA_PRYWATNA',
+    status: customerPayload.vat_status || (rec.customerType === 'company' ? 'FAKTURA_VAT' : 'PARAGON'),
+    title: customerPayload.company_name || `${customerPayload.first_name} ${customerPayload.last_name}`.trim() || 'Klient',
+    subtitle: `${customerPayload.delivery_street}, ${customerPayload.delivery_postal_code} ${customerPayload.delivery_city}`,
+    author: customerPayload.email,
+    is_active: true,
+    payload: customerPayload
+  };
 
-  const itemsRows = (rec.items || []).map(it => ({
-    order_number: rec.orderNumber,
-    product_id: it.id || '',
-    sku: it.sku || it.product?.sku || '',
-    store_code: it.store || it.product?.store || '',
-    dept_code: it.dept || it.product?.dept || '',
-    brand: it.brand || it.product?.brand || '',
-    product_name: it.name || it.product?.name || '',
-    qty: Number(it.qty || 1),
-    unit_net: Number(it.unitNet || 0),
-    unit_gross: Number(it.unitGross || 0),
-    line_net: Number(it.lineNet || 0),
-    line_gross: Number(it.lineGross || 0),
-    addon_carry_or_kit: Boolean(rec.pricingContext?.pdpAddonsSelected?.carryOrStarterKit),
-    addon_warranty_5y: Boolean(rec.pricingContext?.pdpAddonsSelected?.extendedWarranty5y)
-  }));
+  // Tabela 04: Pozycje zamówienia (SKU)
+  const slot04Rows = (rec.items || []).map((it, idx) => {
+    const skuVal = it.sku || it.product?.sku || it.id || `SKU-${idx + 1}`;
+    const itemPayload = {
+      order_number: rec.orderNumber,
+      line_no: idx + 1,
+      product_id: it.id || '',
+      sku: skuVal,
+      store_code: it.store || it.product?.store || '',
+      dept_code: it.dept || it.product?.dept || '',
+      brand: it.brand || it.product?.brand || '',
+      product_name: it.name || it.product?.name || '',
+      qty: Number(it.qty || 1),
+      unit_net: Number(it.unitNet || 0),
+      unit_gross: Number(it.unitGross || 0),
+      line_net: Number(it.lineNet || 0),
+      line_gross: Number(it.lineGross || 0),
+      addon_carry_or_kit: Boolean(rec.pricingContext?.pdpAddonsSelected?.carryOrStarterKit),
+      addon_warranty_5y: Boolean(rec.pricingContext?.pdpAddonsSelected?.extendedWarranty5y)
+    };
+    return {
+      record_key: `${rec.orderNumber}-ITEM-${idx + 1}-${skuVal}`,
+      parent_key: rec.orderNumber,
+      category: itemPayload.store_code || 'megamedia',
+      status: skuVal,
+      title: itemPayload.product_name,
+      subtitle: `${itemPayload.brand} • SKU: ${skuVal} • Ilość: ${itemPayload.qty} szt.`,
+      author: customerPayload.email,
+      num_value: itemPayload.line_gross,
+      num_value_2: itemPayload.qty,
+      is_active: true,
+      payload: itemPayload
+    };
+  });
 
-  const fulfillmentRow = {
+  // Tabela 05: Dostawa i płatność
+  const fulfillPayload = {
     order_number: rec.orderNumber,
     delivery_method: rec.delivery?.method || rec.deliveryMethod || '',
-    delivery_label: rec.delivery?.label || '',
+    delivery_label: rec.delivery?.label || getDeliveryLabel(rec.deliveryMethod),
     locker_point: rec.delivery?.lockerPoint || rec.lockerPoint || '',
     delivery_notes: rec.delivery?.notes || rec.deliveryNotes || '',
+    delivery_fee_net: Number(rec.deliveryFeeNet || 0),
+    delivery_fee_gross: Number(rec.deliveryFeeGross || 0),
     payment_method: rec.payment?.method || rec.paymentMethod || '',
-    payment_label: rec.payment?.label || '',
+    payment_label: rec.payment?.label || getPaymentLabel(rec.paymentMethod),
     blik_code_entered: Boolean(rec.payment?.blikCodeEntered),
     installment_months: rec.payment?.installmentMonths || null,
     installment_monthly_gross: rec.payment?.installmentMonthlyGross || null,
     payment_fee_net: Number(rec.paymentFeeNet || 0),
     payment_fee_gross: Number(rec.paymentFeeGross || 0)
   };
+  const slot05Row = {
+    record_key: `FULFILL-${rec.orderNumber}`,
+    parent_key: rec.orderNumber,
+    category: fulfillPayload.delivery_method || 'courier',
+    status: fulfillPayload.payment_method || 'blik',
+    title: fulfillPayload.delivery_label,
+    subtitle: `Płatność: ${fulfillPayload.payment_label}`,
+    author: customerPayload.email,
+    num_value: fulfillPayload.delivery_fee_gross,
+    num_value_2: fulfillPayload.payment_fee_gross,
+    is_active: true,
+    payload: fulfillPayload
+  };
 
-  const emailRows = (rec.emailDispatchLog || []).map(log => ({
-    order_number: rec.orderNumber,
-    recipient_email: log.recipient || 'biuro@megamedia.pl',
-    recipient_role: log.role || 'Powiadomienie',
-    dispatch_mode: log.mode || 'TEST_SANDBOX_AUTO',
-    trigger_source: log.trigger || 'AUTO_ON_ORDER_SUBMIT',
-    status_label: log.status || 'WYSŁANO_TEST',
-    sent_at: log.sentAt || '',
-    subject: log.subject || (emailObj ? emailObj.subject : '')
-  }));
+  // Tabela 06: Logi wysyłek e-mail
+  const slot06Rows = (rec.emailDispatchLog || []).map((log, idx) => {
+    const cleanRecip = (log.recipient || 'biuro').replace(/[^a-zA-Z0-9]/g, '_');
+    const cleanTime = (log.sentAt || '').replace(/[^0-9]/g, '') || String(idx + 1);
+    const mailPayload = {
+      order_number: rec.orderNumber,
+      recipient_email: log.recipient || 'biuro@megamedia.pl',
+      recipient_role: log.role || 'Powiadomienie',
+      dispatch_mode: log.mode || 'TEST_SANDBOX_AUTO',
+      trigger_source: log.trigger || 'AUTO_ON_ORDER_SUBMIT',
+      status_label: log.status || 'WYSŁANO_TEST',
+      sent_at: log.sentAt || '',
+      subject: log.subject || (emailObj ? emailObj.subject : '')
+    };
+    return {
+      record_key: `${rec.orderNumber}-MAIL-${idx + 1}-${cleanRecip}-${cleanTime}`,
+      parent_key: rec.orderNumber,
+      category: mailPayload.dispatch_mode,
+      status: mailPayload.status_label,
+      title: `Do: ${mailPayload.recipient_email} (${mailPayload.recipient_role})`,
+      subtitle: mailPayload.subject,
+      author: mailPayload.recipient_email,
+      num_value: idx + 1,
+      is_active: true,
+      payload: mailPayload
+    };
+  });
 
-  const resOrder = await sbRestRequest('orders', 'POST', orderRow);
+  const resOrder = await sbRestRequest(getSlotTableName(2), 'POST', slot02Row);
   if (!resOrder.ok) {
     sbSqlRuntimeState.status = 'error';
     sbSqlRuntimeState.lastHttpStatus = resOrder.status;
     sbSqlRuntimeState.lastErrorText = resOrder.friendlyError || resOrder.error;
     sbSqlRuntimeState.keyDrawerOpen = true;
     updateSupabaseConnectionUi();
-    showToast('Błąd zapisu zamówienia do SQL — sprawdź komunikat na pasku SQL');
+    showToast(`Błąd zapisu zamówienia do ${getSlotTableName(2)} — sprawdź pasek SQL`);
     return false;
   }
 
   await Promise.all([
-    sbRestRequest('order_customers', 'POST', customerRow),
-    sbRestRequest('order_fulfillment_payments', 'POST', fulfillmentRow),
-    itemsRows.length ? sbRestRequest('order_items', 'POST', itemsRows) : Promise.resolve({ ok: true }),
-    emailRows.length ? sbRestRequest('order_email_logs', 'POST', emailRows) : Promise.resolve({ ok: true })
+    sbRestRequest(getSlotTableName(3), 'POST', slot03Row),
+    sbRestRequest(getSlotTableName(5), 'POST', slot05Row),
+    slot04Rows.length ? sbRestRequest(getSlotTableName(4), 'POST', slot04Rows) : Promise.resolve({ ok: true }),
+    slot06Rows.length ? sbRestRequest(getSlotTableName(6), 'POST', slot06Rows) : Promise.resolve({ ok: true })
   ]);
 
-  sbSqlRuntimeState.status = 'connected';
-  sbSqlRuntimeState.cloudOrdersCount += 1;
-  sbSqlRuntimeState.lastSyncTime = new Date().toLocaleTimeString('pl-PL');
-  updateSupabaseConnectionUi();
+  await pullLiveDataFromSupabaseSql(false);
   return true;
 }
 
+// Zapis pomysłu / adnotacji / zadania do Tabeli 07
 async function pushIdeaToSupabaseSql(ideaObj) {
   if (!ideaObj || !getSupabasePublishableKey()) return false;
-  const row = {
+  await ensureSlotNamingDetected();
+
+  const ideaPayload = {
     idea_id: ideaObj.id,
     created_at_label: ideaObj.createdAt,
     author: ideaObj.author,
     area: ideaObj.area,
     store_context: ideaObj.storeContext,
     viewport_context: ideaObj.viewportContext,
-    app_version: app.version || '1.1.0',
+    app_version: app.version || '1.2.0',
     idea_text: ideaObj.text
   };
-  const res = await sbRestRequest('dev_ideas', 'POST', row);
+  const slot07Row = {
+    record_key: ideaObj.id,
+    parent_key: app.version || '1.2.0',
+    category: ideaObj.area || 'Nowa funkcjonalność',
+    status: 'ZGLOSZONE',
+    title: ideaObj.text,
+    subtitle: `${ideaObj.createdAt} • sklep: ${ideaObj.storeContext || 'megamedia'} • widok: ${ideaObj.viewportContext || 'auto'}`,
+    author: ideaObj.author || 'Tester',
+    num_value: 1.20,
+    is_active: true,
+    payload: ideaPayload
+  };
+
+  const res = await sbRestRequest(getSlotTableName(7), 'POST', slot07Row);
   if (!res.ok) {
     sbSqlRuntimeState.status = 'error';
     sbSqlRuntimeState.lastHttpStatus = res.status;
     sbSqlRuntimeState.lastErrorText = res.friendlyError || res.error;
     sbSqlRuntimeState.keyDrawerOpen = true;
     updateSupabaseConnectionUi();
-    showToast('Nie udało się zapisać pomysłu w chmurze SQL');
+    showToast(`Nie udało się zapisać wpisu w ${getSlotTableName(7)}`);
     return false;
   }
   sbSqlRuntimeState.status = 'connected';
@@ -7321,18 +7563,18 @@ async function sendTestPingToSupabaseSql() {
     sbSqlRuntimeState.sandboxHidden = false;
     applyBottomSandboxVisibilityUi();
     updateSupabaseConnectionUi();
-    showToast('Najpierw wklej klucz z Supabase i kliknij „Połącz i przetestuj SQL”');
+    showToast('Najpierw wklej klucz z Supabase i kliknij „Zapisz i przetestuj SQL”');
     return;
   }
   const nowStr = new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const testIdea = {
     id: 'TEST-SQL-' + Date.now(),
     createdAt: nowStr,
-    author: 'Piotr Perkowski (Test v1.1.0)',
+    author: 'Piotr Perkowski (Test v1.2.0)',
     area: 'Test połączenia SQL',
     storeContext: app.store,
     viewportContext: app.viewport,
-    text: 'Testowy zapis połączenia ze strony GitHub Pages do tabeli dev_ideas w Supabase — zakończony sukcesem!'
+    text: `Testowy zapis z portalu v1.2.0 do tabeli numerycznej ${getSlotTableName(7)} — zakończony sukcesem!`
   };
   const list = getDevIdeasList();
   list.unshift(testIdea);
@@ -7342,10 +7584,8 @@ async function sendTestPingToSupabaseSql() {
   const ok = await pushIdeaToSupabaseSql(testIdea);
   if (ok) {
     await pullLiveDataFromSupabaseSql(false);
-    if (sbSqlRuntimeState.viewerOpen) {
-      await refreshAllSqlTablesForViewer(false);
-    }
-    showToast('✅ Wpis testowy zapisany w bazie SQL (dev_ideas)!');
+    if (sbSqlRuntimeState.viewerOpen) await refreshAllSqlTablesForViewer(false);
+    showToast(`✅ Wpis testowy zapisany w tabeli ${getSlotTableName(7)}!`);
   }
 }
 
@@ -7354,24 +7594,20 @@ async function syncLocalRecordsToSupabaseSql() {
     showToast('Najpierw podłącz klucz bazy SQL z Supabase');
     return;
   }
-  const localOrders = app.tempOrdersDb || [];
-  const localIdeas = getDevIdeasList() || [];
+  await ensureSlotNamingDetected();
+  await ensureTable01DirectorySeeded(sbSqlRuntimeState.slotsCache[1]);
+
   let pushedOrders = 0;
   let pushedIdeas = 0;
-
-  for (const ord of localOrders) {
-    const ok = await pushOrderToSupabaseSql(ord, buildCustomerThankYouEmail(ord));
-    if (ok) pushedOrders++;
+  for (const ord of (app.tempOrdersDb || [])) {
+    if (await pushOrderToSupabaseSql(ord, buildCustomerThankYouEmail(ord))) pushedOrders++;
   }
-  for (const idea of localIdeas) {
-    const ok = await pushIdeaToSupabaseSql(idea);
-    if (ok) pushedIdeas++;
+  for (const idea of (getDevIdeasList() || [])) {
+    if (await pushIdeaToSupabaseSql(idea)) pushedIdeas++;
   }
   await pullLiveDataFromSupabaseSql(false);
-  if (sbSqlRuntimeState.viewerOpen) {
-    await refreshAllSqlTablesForViewer(false);
-  }
-  showToast(`Zsynchronizowano z chmurą SQL: ${pushedOrders} zamówień i ${pushedIdeas} pomysłów!`);
+  if (sbSqlRuntimeState.viewerOpen) await refreshAllSqlTablesForViewer(false);
+  showToast(`Zsynchronizowano z tabelami 02–07: ${pushedOrders} zamówień i ${pushedIdeas} pomysłów!`);
 }
 
 async function pullLiveDataFromSupabaseSql(notifyUser = false) {
@@ -7386,11 +7622,13 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
 
   sbSqlRuntimeState.status = 'testing';
   updateSupabaseConnectionUi();
+  await ensureSlotNamingDetected();
 
-  let ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&order=created_at.desc&limit=50');
-  if (!ordersRes.ok && ordersRes.status === 400) {
-    ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&limit=50');
-  }
+  const [dirRes, ordersRes, ideasRes] = await Promise.all([
+    sbRestRequest(getSlotTableName(1), 'GET', null, '?select=*&order=num_value.asc&limit=100'),
+    sbRestRequest(getSlotTableName(2), 'GET', null, '?select=*&order=created_at.desc&limit=50'),
+    sbRestRequest(getSlotTableName(7), 'GET', null, '?select=*&order=created_at.desc&limit=100')
+  ]);
 
   if (!ordersRes.ok) {
     sbSqlRuntimeState.status = 'error';
@@ -7398,55 +7636,56 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
     sbSqlRuntimeState.lastErrorText = ordersRes.friendlyError || ordersRes.error;
     sbSqlRuntimeState.keyDrawerOpen = true;
     updateSupabaseConnectionUi();
-    if (notifyUser) showToast(`Błąd połączenia SQL (${ordersRes.status || 'sieć'})`);
+    if (notifyUser) showToast(`Błąd połączenia z ${getSlotTableName(2)} (${ordersRes.status || 'sieć'})`);
     return false;
   }
 
-  let ideasRes = await sbRestRequest('dev_ideas', 'GET', null, '?select=*&order=created_at.desc&limit=100');
-  if (!ideasRes.ok && ideasRes.status === 400) {
-    ideasRes = await sbRestRequest('dev_ideas', 'GET', null, '?select=*&limit=100');
-  }
-
+  let dirRows = (dirRes.ok && Array.isArray(dirRes.data)) ? dirRes.data : [];
+  dirRows = await ensureTable01DirectorySeeded(dirRows);
   const cloudOrders = Array.isArray(ordersRes.data) ? ordersRes.data : [];
   const cloudIdeas = (ideasRes.ok && Array.isArray(ideasRes.data)) ? ideasRes.data : [];
 
-  sbSqlRuntimeState.tablesCache.orders = cloudOrders;
-  sbSqlRuntimeState.tablesCache.dev_ideas = cloudIdeas;
+  sbSqlRuntimeState.slotsCache[1] = dirRows;
+  sbSqlRuntimeState.slotsCache[2] = cloudOrders;
+  sbSqlRuntimeState.slotsCache[7] = cloudIdeas;
 
   if (cloudOrders.length > 0) {
-    const mappedOrders = cloudOrders.map(row => {
-      if (row.raw_payload && typeof row.raw_payload === 'object') {
-        return { ...row.raw_payload, status: row.status || row.raw_payload.status || 'NOWE_DEMO' };
-      }
+    app.tempOrdersDb = cloudOrders.map(row => {
+      const p = row.payload || {};
+      const raw = p.raw_payload && typeof p.raw_payload === 'object' ? p.raw_payload : null;
+      const effectiveStatus = row.status || p.status || (raw && raw.status) || 'NOWE_DEMO';
+      if (raw) return { ...raw, status: effectiveStatus };
       return {
-        orderNumber: row.order_number,
-        createdAt: row.created_at_label || row.created_at || '-',
-        status: row.status || 'NOWE_DEMO',
-        authMode: row.auth_mode || 'guest',
-        customerType: row.customer_type || 'private',
-        customer: { firstName: 'Klient', lastName: 'SQL', email: '-', phone: '-', street: '-', postalCode: '-', city: '-' },
+        orderNumber: p.order_number || row.record_key || `ORD-${row.id}`,
+        createdAt: p.created_at_label || row.created_at || '-',
+        status: effectiveStatus,
+        authMode: p.auth_mode || 'guest',
+        customerType: p.customer_type || row.category || 'private',
+        customer: { firstName: 'Klient', lastName: 'SQL', email: row.author || '-', phone: '-', street: '-', postalCode: '-', city: '-' },
         deliveryMethod: 'courier',
         paymentMethod: 'blik',
         items: [],
-        totalGross: Number(row.total_gross || 0),
-        totalNet: Number(row.total_net || 0)
+        totalGross: Number(p.total_gross ?? row.num_value ?? 0),
+        totalNet: Number(p.total_net ?? row.num_value_2 ?? 0)
       };
     });
-    app.tempOrdersDb = mappedOrders;
     syncDemoOrdersStorage();
     if (app.pageView === 'demoOrders') renderDemoOrdersPage();
   }
 
   if (cloudIdeas.length > 0) {
-    const mappedIdeas = cloudIdeas.map(r => ({
-      id: r.idea_id || ('IDEA-SQL-' + (r.id || Math.random())),
-      createdAt: r.created_at_label || r.created_at || '-',
-      author: r.author || 'Tester',
-      area: r.area || 'Nowa funkcjonalność',
-      storeContext: r.store_context || 'megamedia',
-      viewportContext: r.viewport_context || 'auto',
-      text: r.idea_text || ''
-    }));
+    const mappedIdeas = cloudIdeas.map(r => {
+      const p = r.payload || {};
+      return {
+        id: p.idea_id || r.record_key || ('IDEA-SQL-' + (r.id || Math.random())),
+        createdAt: p.created_at_label || r.created_at || '-',
+        author: p.author || r.author || 'Tester',
+        area: p.area || r.category || 'Nowa funkcjonalność',
+        storeContext: p.store_context || 'megamedia',
+        viewportContext: p.viewport_context || 'auto',
+        text: p.idea_text || r.title || ''
+      };
+    });
     saveDevIdeasList(mappedIdeas);
     renderDevIdeasList();
   }
@@ -7460,82 +7699,78 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
   updateSupabaseConnectionUi();
 
   if (notifyUser) {
-    showToast(`🟢 Baza SQL odpowiada! Zamówienia: ${cloudOrders.length}, Pomysły: ${cloudIdeas.length}.`);
+    showToast(`🟢 Połączono z tabelami 01–07! Zamówienia [02]: ${cloudOrders.length}, Pomysły [07]: ${cloudIdeas.length}.`);
   }
   return true;
 }
 
 // ============================================================================
-// JASNE OKNO PODGLĄDU NA ŻYWO WSZYSTKICH 6 TABEL BAZY SQL (BEZ ZACIEMNIANIA!)
+// JASNE OKNO PODGLĄDU TABEL NUMERYCZNYCH 01–07 ORAZ PULI REZERWOWEJ 08–100
 // ============================================================================
 function ensureSqlTablesModalInjected() {
   if (document.getElementById('sqlLiveViewerBackdrop')) return;
-
   const backdrop = document.createElement('div');
   backdrop.id = 'sqlLiveViewerBackdrop';
   backdrop.className = 'hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-[155] items-center justify-center p-2.5 sm:p-5';
   backdrop.onclick = function() { closeSqlTablesPreviewModal(); };
 
+  let slotOptionsHtml = '<option value="">🔎 Podejrzyj slot 08–100...</option>';
+  for (let s = 8; s <= 100; s++) {
+    slotOptionsHtml += `<option value="${s}">Slot ${String(s).padStart(3, '0')}</option>`;
+  }
+
   backdrop.innerHTML = `
-    <div
-      onclick="event.stopPropagation()"
-      class="bg-white rounded-xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-900"
-    >
-      <!-- Jasny nagłówek okna podglądu SQL -->
+    <div onclick="event.stopPropagation()" class="bg-white rounded-xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-900">
       <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-0.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">Supabase PostgreSQL</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">Tabele numeryczne 01–100</span>
             <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">
-              📊 Podgląd tabel bazy danych SQL na żywo
+              📊 Podgląd bazy SQL na żywo (01: Spis nazw • 02–07: Moduły aktywne)
             </h3>
           </div>
           <p id="sqlViewerSubtitle" class="text-[11px] text-slate-500">
-            Bezpośredni odczyt wierszy i kolumn z Twoich 6 tabel w chmurze (${SUPABASE_REST_CONFIG.baseRestUrl})
+            Bezpośredni odczyt z tabel numerycznych w Supabase (${SUPABASE_REST_CONFIG.baseRestUrl})
           </p>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onclick="refreshAllSqlTablesForViewer(true)"
-            class="px-3 py-1.5 rounded-[7px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs transition flex items-center gap-1"
-          >
-            <span>↻ Odśwież tabele</span>
+          <button type="button" onclick="toggleSqlViewerUnpackMode()" id="sqlViewerModeBtn" class="px-3 py-1.5 rounded-[7px] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs transition">
+            🔍 Widok: Pola biznesowe
           </button>
-          <a
-            href="${SUPABASE_REST_CONFIG.dashboardEditorUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-1.5 rounded-[7px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-xs transition flex items-center gap-1"
-            title="Otwórz pełny panel Supabase Table Editor w nowej karcie"
-          >
-            <span>↗ Panel Supabase</span>
+          <button type="button" onclick="refreshAllSqlTablesForViewer(true)" class="px-3 py-1.5 rounded-[7px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs transition">
+            ↻ Odśwież 01–07
+          </button>
+          <a href="${SUPABASE_REST_CONFIG.dashboardEditorUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-[7px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-xs transition">
+            ↗ Panel Supabase
           </a>
-          <button
-            type="button"
-            onclick="closeSqlTablesPreviewModal()"
-            class="w-8 h-8 rounded-[7px] bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center transition"
-            title="Zamknij podgląd (Esc)"
-          >✕</button>
+          <button type="button" onclick="closeSqlTablesPreviewModal()" class="w-8 h-8 rounded-[7px] bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center transition">✕</button>
         </div>
       </div>
 
-      <!-- Zakładki 6 tabel SQL z licznikami wierszy -->
-      <div id="sqlViewerTabsBar" class="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      <div class="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div id="sqlViewerTabsBar" class="flex items-center gap-1.5"></div>
+        <select id="sqlViewerReserveSelect" onchange="if(this.value) selectSqlViewerTab(Number(this.value))" class="h-8 px-2.5 rounded-[7px] border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-700 shrink-0">
+          ${slotOptionsHtml}
+        </select>
+      </div>
 
-      <!-- Główna tabela z danymi na jasnym tle -->
       <div id="sqlViewerTableBody" class="flex-1 overflow-auto p-4 sm:p-5 bg-[#F8FAFC]"></div>
 
-      <!-- Jasna stopka okna -->
       <div class="px-4 sm:px-6 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
         <div id="sqlViewerFooterInfo">Ostatni odczyt z bazy: —</div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="copyFullMigrationSql()" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1B3E6D] font-bold transition">
+            📦 Skrypt 1: Migracja do 01–07
+          </button>
+          <button type="button" onclick="copyDropOldTablesSql()" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold transition">
+            🗑️ Skrypt 2: Wykasuj stare tabele
+          </button>
           <button type="button" onclick="sendTestPingToSupabaseSql()" class="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold transition">
-            + Dodaj próbny wiersz (dev_ideas)
+            + Dodaj próbny wiersz (Tabela 07)
           </button>
           <button type="button" onclick="closeSqlTablesPreviewModal()" class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
-            Zamknij podgląd
+            Zamknij
           </button>
         </div>
       </div>
@@ -7544,13 +7779,22 @@ function ensureSqlTablesModalInjected() {
   document.body.appendChild(backdrop);
 }
 
-async function openSqlTablesPreviewModal(preferredTable = '') {
+function toggleSqlViewerUnpackMode() {
+  sbSqlRuntimeState.viewerUnpackPayload = !sbSqlRuntimeState.viewerUnpackPayload;
+  const btn = document.getElementById('sqlViewerModeBtn');
+  if (btn) {
+    btn.textContent = sbSqlRuntimeState.viewerUnpackPayload ? '🔍 Widok: Pola biznesowe' : '🧱 Widok: Surowe kolumny SQL';
+  }
+  renderSqlViewerModalContent();
+}
+
+async function openSqlTablesPreviewModal(preferredSlot = null) {
   ensureSqlTablesModalInjected();
   closeAllegroCategoriesMenu();
   closeHeaderPopovers();
 
-  if (preferredTable) {
-    sbSqlRuntimeState.viewerActiveTable = preferredTable;
+  if (preferredSlot) {
+    sbSqlRuntimeState.viewerActiveSlot = Number(preferredSlot) || 2;
     sbSqlRuntimeState.viewerAutoSelectedOnce = true;
   }
 
@@ -7572,16 +7816,28 @@ function closeSqlTablesPreviewModal() {
   }
 }
 
-function selectSqlViewerTab(tableName) {
-  sbSqlRuntimeState.viewerActiveTable = tableName;
+async function selectSqlViewerTab(slotNum) {
+  const s = Number(slotNum) || 1;
+  sbSqlRuntimeState.viewerActiveSlot = s;
   sbSqlRuntimeState.viewerAutoSelectedOnce = true;
+  const sel = document.getElementById('sqlViewerReserveSelect');
+  if (sel && s <= 7) sel.value = '';
+  if (s >= 8 && !sbSqlRuntimeState.slotsCache[s] && getSupabasePublishableKey()) {
+    sbSqlRuntimeState.viewerLoading = true;
+    renderSqlViewerModalContent();
+    const res = await fetchSlotRows(s);
+    if (res.ok && Array.isArray(res.data)) sbSqlRuntimeState.slotsCache[s] = res.data;
+    sbSqlRuntimeState.viewerLoading = false;
+  }
   renderSqlViewerModalContent();
 }
 
-async function fetchSingleTableRows(tableName) {
-  let res = await sbRestRequest(tableName, 'GET', null, '?select=*&order=created_at.desc&limit=100');
+async function fetchSlotRows(slotNum) {
+  const tName = getSlotTableName(slotNum);
+  const orderClause = slotNum === 1 ? 'order=num_value.asc&limit=100' : 'order=created_at.desc&limit=100';
+  let res = await sbRestRequest(tName, 'GET', null, `?select=*&${orderClause}`);
   if (!res.ok && res.status === 400) {
-    res = await sbRestRequest(tableName, 'GET', null, '?select=*&limit=100');
+    res = await sbRestRequest(tName, 'GET', null, '?select=*&limit=100');
   }
   return res;
 }
@@ -7595,51 +7851,74 @@ async function refreshAllSqlTablesForViewer(notifyToast = false) {
 
   sbSqlRuntimeState.viewerLoading = true;
   renderSqlViewerModalContent();
+  await ensureSlotNamingDetected();
 
-  const results = await Promise.all(
-    SQL_TABLES_META.map(t => fetchSingleTableRows(t.id))
-  );
+  const slotsToFetch = [1, 2, 3, 4, 5, 6, 7];
+  if (sbSqlRuntimeState.viewerActiveSlot >= 8) slotsToFetch.push(sbSqlRuntimeState.viewerActiveSlot);
 
+  const results = await Promise.all(slotsToFetch.map(s => fetchSlotRows(s)));
   let anyOk = false;
-  SQL_TABLES_META.forEach((t, idx) => {
+  slotsToFetch.forEach((s, idx) => {
     const r = results[idx];
     if (r.ok && Array.isArray(r.data)) {
-      sbSqlRuntimeState.tablesCache[t.id] = r.data;
+      sbSqlRuntimeState.slotsCache[s] = r.data;
       anyOk = true;
     }
   });
 
-  sbSqlRuntimeState.viewerLoading = false;
-
   if (anyOk) {
+    sbSqlRuntimeState.slotsCache[1] = await ensureTable01DirectorySeeded(sbSqlRuntimeState.slotsCache[1]);
     sbSqlRuntimeState.status = 'connected';
     sbSqlRuntimeState.lastHttpStatus = 200;
-    sbSqlRuntimeState.cloudOrdersCount = (sbSqlRuntimeState.tablesCache.orders || []).length;
-    sbSqlRuntimeState.cloudIdeasCount = (sbSqlRuntimeState.tablesCache.dev_ideas || []).length;
+    sbSqlRuntimeState.cloudOrdersCount = (sbSqlRuntimeState.slotsCache[2] || []).length;
+    sbSqlRuntimeState.cloudIdeasCount = (sbSqlRuntimeState.slotsCache[7] || []).length;
     sbSqlRuntimeState.lastSyncTime = new Date().toLocaleTimeString('pl-PL');
 
-    // Jeśli domyślna tabela (orders) jest pusta, a np. dev_ideas ma już rekord, przełącz automatycznie przy pierwszym otwarciu
     if (!sbSqlRuntimeState.viewerAutoSelectedOnce) {
-      const currentRows = sbSqlRuntimeState.tablesCache[sbSqlRuntimeState.viewerActiveTable] || [];
-      if (currentRows.length === 0) {
-        const firstNonEmpty = SQL_TABLES_META.find(t => (sbSqlRuntimeState.tablesCache[t.id] || []).length > 0);
-        if (firstNonEmpty) {
-          sbSqlRuntimeState.viewerActiveTable = firstNonEmpty.id;
-        }
+      const curRows = sbSqlRuntimeState.slotsCache[sbSqlRuntimeState.viewerActiveSlot] || [];
+      if (curRows.length === 0) {
+        const firstDataSlot = [2, 7, 1].find(s => (sbSqlRuntimeState.slotsCache[s] || []).length > 0);
+        if (firstDataSlot) sbSqlRuntimeState.viewerActiveSlot = firstDataSlot;
       }
       sbSqlRuntimeState.viewerAutoSelectedOnce = true;
     }
     updateSupabaseConnectionUi();
-    if (notifyToast) showToast('Odświeżono zawartość wszystkich 6 tabel SQL!');
+    if (notifyToast) showToast('Odświeżono zawartość tabel numerycznych 01–07!');
   }
 
+  sbSqlRuntimeState.viewerLoading = false;
   renderSqlViewerModalContent();
 }
 
-function formatSqlCellValue(colName, val) {
-  if (val === null || val === undefined || val === '') {
-    return '<span class="text-slate-300">—</span>';
+function unpackRowForBusinessView(slotNum, row) {
+  if (!sbSqlRuntimeState.viewerUnpackPayload || !row || typeof row !== 'object') return row;
+  if (slotNum === 1) {
+    return {
+      slot: row.num_value,
+      tabela_sql: row.record_key,
+      status: row.status,
+      nazwa_tabeli: row.title,
+      opis_przeznaczenia: row.subtitle,
+      dawna_tabela: row.payload?.legacy_table || '—',
+      wersja: row.payload?.assigned_in_version || '—'
+    };
   }
+  const p = (row.payload && typeof row.payload === 'object') ? { ...row.payload } : {};
+  const rawSnap = p.raw_payload;
+  delete p.raw_payload;
+  const flat = {
+    id: row.id,
+    record_key: row.record_key,
+    status: row.status,
+    ...p,
+    created_at: row.created_at
+  };
+  if (rawSnap) flat.raw_payload = rawSnap;
+  return flat;
+}
+
+function formatSqlCellValue(colName, val) {
+  if (val === null || val === undefined || val === '') return '<span class="text-slate-300">—</span>';
   if (typeof val === 'boolean') {
     return val
       ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px]">TAK</span>'
@@ -7655,15 +7934,15 @@ function formatSqlCellValue(colName, val) {
     `;
   }
   const str = String(val);
-  if (colName === 'order_number' || colName === 'sku' || colName === 'idea_id') {
+  if (['order_number', 'sku', 'idea_id', 'record_key', 'tabela_sql'].includes(colName)) {
     return `<span class="font-mono font-bold text-[#1B3E6D] whitespace-nowrap">${escapeXml(str)}</span>`;
   }
-  if (colName === 'status' || colName === 'status_label' || colName === 'sync_status') {
-    return `<span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#1B3E6D] font-bold text-[10px] whitespace-nowrap">${escapeXml(str)}</span>`;
+  if (['status', 'status_label', 'sync_status'].includes(colName)) {
+    const isFree = str === 'WOLNA';
+    const cls = isFree ? 'bg-slate-100 border-slate-200 text-slate-500' : 'bg-emerald-50 border-emerald-200 text-emerald-800';
+    return `<span class="px-2 py-0.5 rounded-full border font-bold text-[10px] whitespace-nowrap ${cls}">${escapeXml(str)}</span>`;
   }
-  if (str.length > 90) {
-    return `<div class="max-w-sm whitespace-normal leading-snug text-slate-800">${escapeXml(str)}</div>`;
-  }
+  if (str.length > 90) return `<div class="max-w-sm whitespace-normal leading-snug text-slate-800">${escapeXml(str)}</div>`;
   return `<span class="text-slate-800 whitespace-nowrap">${escapeXml(str)}</span>`;
 }
 
@@ -7674,18 +7953,19 @@ function renderSqlViewerModalContent() {
   if (!tabsBar || !bodyEl) return;
 
   const hasKey = Boolean(getSupabasePublishableKey());
-  const activeMeta = SQL_TABLES_META.find(t => t.id === sbSqlRuntimeState.viewerActiveTable) || SQL_TABLES_META[0];
+  const activeMeta = getSlotMeta(sbSqlRuntimeState.viewerActiveSlot);
 
-  tabsBar.innerHTML = SQL_TABLES_META.map(t => {
-    const cnt = (sbSqlRuntimeState.tablesCache[t.id] || []).length;
-    const isAct = t.id === activeMeta.id;
+  tabsBar.innerHTML = SQL_SLOTS_META.map(t => {
+    const cnt = (sbSqlRuntimeState.slotsCache[t.slot] || []).length;
+    const isAct = t.slot === activeMeta.slot;
     return `
       <button
         type="button"
-        onclick="selectSqlViewerTab('${t.id}')"
-        class="px-3 py-2 rounded-[8px] border text-xs font-bold transition flex items-center gap-2 shrink-0 ${isAct ? 'bg-[#1B3E6D] text-white border-[#1B3E6D] shadow-2xs' : 'bg-slate-50 hover:bg-orange-50 text-slate-700 border-slate-200'}"
+        onclick="selectSqlViewerTab(${t.slot})"
+        title="${escapeXml(t.moduleName)} (${getSlotTableName(t.slot)})"
+        class="px-2.5 py-1.5 rounded-[8px] border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isAct ? 'bg-[#1B3E6D] text-white border-[#1B3E6D] shadow-2xs' : 'bg-slate-50 hover:bg-orange-50 text-slate-700 border-slate-200'}"
       >
-        <span>${t.icon} ${t.label}</span>
+        <span>${t.icon} ${t.shortLabel}</span>
         <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isAct ? 'bg-white/20 text-white' : (cnt > 0 ? 'bg-emerald-100 text-emerald-800 font-extrabold' : 'bg-slate-200 text-slate-600')}">
           ${cnt}
         </span>
@@ -7694,9 +7974,9 @@ function renderSqlViewerModalContent() {
   }).join('');
 
   if (footerInfo) {
-    const totalAll = SQL_TABLES_META.reduce((s, t) => s + (sbSqlRuntimeState.tablesCache[t.id] || []).length, 0);
+    const operationalTotal = [2, 3, 4, 5, 6, 7].reduce((s, slot) => s + (sbSqlRuntimeState.slotsCache[slot] || []).length, 0);
     footerInfo.textContent = sbSqlRuntimeState.lastSyncTime
-      ? `Ostatnia synchronizacja: ${sbSqlRuntimeState.lastSyncTime} • Łącznie wierszy we wszystkich 6 tabelach: ${totalAll}`
+      ? `Ostatnia synchronizacja: ${sbSqlRuntimeState.lastSyncTime} • Tabele 02–07 łącznie: ${operationalTotal} rekordów (Tabela 01: ${(sbSqlRuntimeState.slotsCache[1] || []).length} definicji nazw)`
       : 'Brak odczytu z chmury';
   }
 
@@ -7705,7 +7985,7 @@ function renderSqlViewerModalContent() {
       <div class="bg-white rounded-xl border border-amber-200 p-8 text-center space-y-3 max-w-lg mx-auto my-6">
         <div class="text-3xl">🔑</div>
         <h4 class="font-display font-extrabold text-base text-slate-900">Brak zapisanego klucza połączenia z bazą SQL</h4>
-        <p class="text-xs text-slate-600">Zamknij to okno, kliknij na dole strony przycisk <strong>„🔑 Klucz i opcje SQL”</strong> i wklej klucz z Supabase.</p>
+        <p class="text-xs text-slate-600">Zamknij to okno, kliknij na dole strony przycisk <strong>„🔑 Klucz i skrypty SQL”</strong> i wklej klucz z Supabase.</p>
       </div>
     `;
     return;
@@ -7714,38 +7994,35 @@ function renderSqlViewerModalContent() {
   if (sbSqlRuntimeState.viewerLoading) {
     bodyEl.innerHTML = `
       <div class="bg-white rounded-xl border border-slate-200 p-10 text-center space-y-2">
-        <div class="text-sm font-bold text-[#1B3E6D]">⏳ Pobieranie aktualnych wierszy z tabeli <code class="font-mono">${activeMeta.label}</code>...</div>
-        <div class="text-xs text-slate-500">Łączenie z ${SUPABASE_REST_CONFIG.baseRestUrl}</div>
+        <div class="text-sm font-bold text-[#1B3E6D]">⏳ Pobieranie wierszy z tabeli <code class="font-mono">${activeMeta.tableCode}</code>...</div>
+        <div class="text-xs text-slate-500">${escapeXml(activeMeta.moduleName)}</div>
       </div>
     `;
     return;
   }
 
-  const rows = sbSqlRuntimeState.tablesCache[activeMeta.id] || [];
-  if (rows.length === 0) {
+  const rawRows = sbSqlRuntimeState.slotsCache[activeMeta.slot] || [];
+  if (rawRows.length === 0) {
     bodyEl.innerHTML = `
       <div class="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-3 max-w-xl mx-auto my-4">
         <div class="text-3xl">${activeMeta.icon}</div>
-        <div class="inline-block px-2.5 py-0.5 rounded bg-slate-100 font-mono text-xs font-bold text-slate-700">${activeMeta.label} — ${activeMeta.desc}</div>
+        <div class="inline-block px-2.5 py-0.5 rounded bg-slate-100 font-mono text-xs font-bold text-slate-700">${activeMeta.tableCode} — ${escapeXml(activeMeta.moduleName)}</div>
         <h4 class="font-display font-extrabold text-base text-slate-900">Tabela jest obecnie pusta (0 wierszy)</h4>
-        <p class="text-xs text-slate-500 leading-relaxed">
-          ${activeMeta.id.startsWith('order')
-            ? 'Złóż dowolne testowe zamówienie w sklepie (dodaj produkt do koszyka i kliknij „Zamawiam i płacę”), a dane automatycznie pojawią się w tej tabeli.'
-            : 'Dodaj pomysł w formularzu na dole strony lub kliknij „+ Dodaj próbny wiersz (dev_ideas)” w stopce tego okna.'}
-        </p>
+        <p class="text-xs text-slate-500 leading-relaxed">${escapeXml(activeMeta.desc)}</p>
       </div>
     `;
     return;
   }
 
-  // Zbieramy kolumny z pobranych wierszy
-  const cols = Object.keys(rows[0]);
+  const displayRows = rawRows.map(r => unpackRowForBusinessView(activeMeta.slot, r));
+  const cols = Object.keys(displayRows[0]);
 
   bodyEl.innerHTML = `
     <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div>
-        <span class="font-display font-extrabold text-slate-900">${activeMeta.icon} Tabela <code class="font-mono text-[#1B3E6D]">${activeMeta.label}</code></span>
-        <span class="text-slate-500 ml-1.5">— ${activeMeta.desc} (${rows.length} ${rows.length === 1 ? 'wiersz' : 'wierszy'})</span>
+        <span class="font-display font-extrabold text-slate-900">${activeMeta.icon} ${escapeXml(activeMeta.moduleName)}</span>
+        <code class="ml-1.5 px-2 py-0.5 rounded bg-slate-200/80 font-mono text-[11px] font-bold text-[#1B3E6D]">${activeMeta.tableCode}</code>
+        <span class="text-slate-500 ml-1.5">(${displayRows.length} ${displayRows.length === 1 ? 'wiersz' : 'wierszy'})</span>
       </div>
     </div>
     <div class="bg-white rounded-[8px] border border-slate-200 shadow-2xs overflow-x-auto">
@@ -7757,7 +8034,7 @@ function renderSqlViewerModalContent() {
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          ${rows.map((row, rIdx) => `
+          ${displayRows.map((row, rIdx) => `
             <tr class="hover:bg-orange-50/40 transition align-top">
               <td class="py-2 px-3 border-r border-slate-100 text-center font-mono text-[11px] text-slate-400">${rIdx + 1}</td>
               ${cols.map(c => `<td class="py-2 px-3 border-r border-slate-50">${formatSqlCellValue(c, row[c])}</td>`).join('')}
@@ -7769,40 +8046,76 @@ function renderSqlViewerModalContent() {
   `;
 }
 
-// Podpinamy automatyczny zapis zamówienia do Supabase SQL
+// Podpięcie ścieżki sklepu pod tabele numeryczne 02–07 oraz eksport SQL
+const _origGenerateExchangePayload = generateExchangePayload;
+generateExchangePayload = function(format, ordersList) {
+  if (format === 'sql') {
+    const list = Array.isArray(ordersList) ? ordersList : [];
+    if (!list.length) return `-- Brak rekordów do eksportu SQL (${getSlotTableName(2)})`;
+    const targetTbl = getSlotTableName(2);
+    return list.map(o => {
+      const payloadJson = JSON.stringify(o).replace(/'/g, "''");
+      return `INSERT INTO public.${targetTbl} (record_key, parent_key, category, status, title, author, num_value, num_value_2, is_active, payload)\nVALUES (${escapeSql(o.orderNumber)}, ${escapeSql(o.pricingContext?.activeStoreAtOrder || 'megamedia')}, ${escapeSql(o.customerType || 'private')}, ${escapeSql(o.status || 'NOWE_DEMO')}, ${escapeSql('Zamówienie ' + o.orderNumber)}, ${escapeSql(o.customer?.email || '')}, ${Number(o.totalGross || 0)}, ${Number(o.totalNet || 0)}, TRUE, '${payloadJson}'::jsonb)\nON CONFLICT (record_key) DO UPDATE SET status = EXCLUDED.status, num_value = EXCLUDED.num_value, payload = EXCLUDED.payload;`;
+    }).join('\n\n');
+  }
+  return _origGenerateExchangePayload(format, ordersList);
+};
+
 const _origSaveOrderToTempDb = saveOrderToTempDb;
 saveOrderToTempDb = function(record) {
   _origSaveOrderToTempDb(record);
   pushOrderToSupabaseSql(record, app.checkout.lastOrderEmailPreview).then(ok => {
-    if (ok) showToast(`✅ Zapisano zamówienie ${record.orderNumber} w bazie SQL (Supabase)!`);
+    if (ok) showToast(`✅ Zapisano zamówienie ${record.orderNumber} w tabelach SQL 02–06!`);
   });
 };
 
-// Podpinamy aktualizację statusu zamówienia w widoku #zamowienia-demo również do tabeli SQL orders
 const _origUpdateDemoOrderStatus = updateDemoOrderStatus;
 updateDemoOrderStatus = function(orderNum, newStatus) {
   _origUpdateDemoOrderStatus(orderNum, newStatus);
   if (getSupabasePublishableKey()) {
-    const query = `?order_number=eq.${encodeURIComponent(orderNum)}`;
-    sbRestRequest('orders', 'PATCH', { status: newStatus }, query).then(res => {
-      if (res.ok) showToast(`Zaktualizowano status ${orderNum} -> ${newStatus} w bazie SQL!`);
+    ensureSlotNamingDetected().then(() => {
+      const rec = app.tempOrdersDb.find(r => r.orderNumber === orderNum);
+      const patchBody = { status: newStatus };
+      if (rec) {
+        patchBody.payload = { order_number: orderNum, status: newStatus, total_gross: rec.totalGross, total_net: rec.totalNet, raw_payload: rec };
+      }
+      const query = `?record_key=eq.${encodeURIComponent(orderNum)}`;
+      sbRestRequest(getSlotTableName(2), 'PATCH', patchBody, query).then(res => {
+        if (res.ok) showToast(`Zaktualizowano status ${orderNum} -> ${newStatus} w tabeli ${getSlotTableName(2)}!`);
+      });
     });
   }
 };
 
-// Podpinamy automatyczny zapis nowego pomysłu do tabeli SQL dev_ideas
+const _origTriggerOfficeEmailNotification = triggerOfficeEmailNotification;
+triggerOfficeEmailNotification = function(record, emailObj, autoOpenMailClient = false) {
+  _origTriggerOfficeEmailNotification(record, emailObj, autoOpenMailClient);
+  if (record && getSupabasePublishableKey()) {
+    pushOrderToSupabaseSql(record, emailObj);
+  }
+};
+
 const _origSubmitDevIdea = submitDevIdea;
 submitDevIdea = function(ev) {
   _origSubmitDevIdea(ev);
   const latest = getDevIdeasList()[0];
   if (latest && getSupabasePublishableKey()) {
     pushIdeaToSupabaseSql(latest).then(ok => {
-      if (ok) showToast('✅ Zapisano pomysł również we wspólnej bazie SQL (dev_ideas)!');
+      if (ok) showToast(`✅ Zapisano pomysł w tabeli SQL ${getSlotTableName(7)}!`);
     });
   }
 };
 
-// Jasny, lekki pasek statusu SQL również na górze widoku #zamowienia-demo (zamiast ciemnego bloku!)
+const _origDeleteDevIdea = deleteDevIdea;
+deleteDevIdea = function(ideaId) {
+  _origDeleteDevIdea(ideaId);
+  if (ideaId && getSupabasePublishableKey()) {
+    ensureSlotNamingDetected().then(() => {
+      sbRestRequest(getSlotTableName(7), 'DELETE', null, `?record_key=eq.${encodeURIComponent(ideaId)}`);
+    });
+  }
+};
+
 const _origRenderDemoOrdersPage = renderDemoOrdersPage;
 renderDemoOrdersPage = function() {
   _origRenderDemoOrdersPage();
@@ -7813,11 +8126,14 @@ renderDemoOrdersPage = function() {
     quickBar.className = 'allegro-card px-4 py-2.5 bg-emerald-50/80 border border-emerald-200 text-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs';
     quickBar.innerHTML = `
       <div class="flex items-center gap-2">
-        <span id="demoTopSqlStatusPill" class="font-bold text-emerald-900">⚪ Baza SQL: Sprawdzanie...</span>
+        <span id="demoTopSqlStatusPill" class="font-bold text-emerald-900">⚪ Tabele SQL 01–07: Sprawdzanie...</span>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="openSqlTablesPreviewModal()" class="px-3 py-1 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
-          📊 Podgląd wszystkich 6 tabel SQL
+        <button type="button" onclick="openSqlTablesPreviewModal(1)" class="px-2.5 py-1 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-[11px] transition">
+          🗂️ Tabela 01 (Spis nazw)
+        </button>
+        <button type="button" onclick="openSqlTablesPreviewModal(2)" class="px-3 py-1 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
+          📊 Podgląd tabel SQL 02–07
         </button>
         <button type="button" onclick="pullLiveDataFromSupabaseSql(true)" class="px-2.5 py-1 rounded-[6px] bg-white hover:bg-slate-100 border border-emerald-300 text-emerald-900 font-bold text-[11px] transition">
           ↻ Odśwież z chmury SQL
@@ -7829,34 +8145,24 @@ renderDemoOrdersPage = function() {
   }
 };
 
-// Wstrzykujemy jasny, kompaktowy pasek bazy SQL oraz dyskretną belkę po ukryciu panelu dolnego
 function injectSupabaseKeyBar() {
   const sandboxSec = document.getElementById('devFeedbackAndSandboxSection');
   if (!sandboxSec) return;
 
-  // 1. Dyskretna jasna belka widoczna tylko wtedy, gdy użytkownik kliknie „🙈 Ukryj panel bazy”
   if (!document.getElementById('minimizedSandboxStrip')) {
     const minStrip = document.createElement('div');
     minStrip.id = 'minimizedSandboxStrip';
     minStrip.className = 'hidden allegro-card px-4 py-2.5 bg-white/95 border border-slate-200 items-center justify-between gap-3 text-xs';
     minStrip.innerHTML = `
       <div class="flex items-center gap-2 min-w-0">
-        <button type="button" onclick="openVersionRegistryModal()" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-mono font-extrabold text-[10px] transition">v1.1.0 • Piotr Perkowski</button>
-        <span id="minimizedSandboxStatusText" class="font-semibold text-slate-700 truncate">🟢 Baza SQL aktywna</span>
+        <button type="button" onclick="openVersionRegistryModal()" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-mono font-extrabold text-[10px] transition">v1.2.0 • Piotr Perkowski</button>
+        <span id="minimizedSandboxStatusText" class="font-semibold text-slate-700 truncate">🟢 SQL 01–07 aktywne</span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onclick="openSqlTablesPreviewModal()"
-          class="px-3 py-1.5 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition"
-        >
-          📊 Podgląd bazy SQL
+        <button type="button" onclick="openSqlTablesPreviewModal()" class="px-3 py-1.5 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
+          📊 Podgląd bazy SQL (01–07)
         </button>
-        <button
-          type="button"
-          onclick="toggleBottomSandboxVisibility(false)"
-          class="px-3 py-1.5 rounded-[6px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-[11px] transition"
-        >
+        <button type="button" onclick="toggleBottomSandboxVisibility(false)" class="px-3 py-1.5 rounded-[6px] bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-[11px] transition">
           👁️ Pokaż panel bazy i pomysłów ▾
         </button>
       </div>
@@ -7864,7 +8170,6 @@ function injectSupabaseKeyBar() {
     sandboxSec.parentNode.insertBefore(minStrip, sandboxSec.nextSibling);
   }
 
-  // 2. Jasny, zwijany pasek połączenia SQL wewnątrz sekcji testowej (zero ciemnego tła!)
   if (!document.getElementById('supabaseSqlConnectBar')) {
     const hasSavedKey = Boolean(getSupabasePublishableKey());
     sbSqlRuntimeState.keyDrawerOpen = !hasSavedKey;
@@ -7873,50 +8178,43 @@ function injectSupabaseKeyBar() {
     bar.id = 'supabaseSqlConnectBar';
     bar.className = 'p-3 sm:p-3.5 rounded-[8px] bg-emerald-50/60 border border-emerald-200 space-y-3 text-xs';
     bar.innerHTML = `
-      <!-- Zawsze widoczny, lekki i jasny wiersz statusu -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div id="sbSqlConnectionBadge" class="font-display font-bold text-xs sm:text-[13px] text-emerald-900">
-            ⚪ Baza SQL: Sprawdzanie połączenia...
+            ⚪ Tabele SQL 01–07: Sprawdzanie połączenia...
           </div>
         </div>
-
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <button
-            type="button"
-            onclick="openSqlTablesPreviewModal()"
-            class="h-8 px-3 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition flex items-center gap-1 shadow-2xs"
-          >
-            <span>📊 Podgląd tabel SQL</span>
+          <button type="button" onclick="openSqlTablesPreviewModal(1)" class="h-8 px-3 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-[11px] transition">
+            🗂️ Tabela 01 (Spis nazw)
           </button>
-          <button
-            type="button"
-            onclick="pullLiveDataFromSupabaseSql(true)"
-            class="h-8 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-[11px] transition"
-          >
+          <button type="button" onclick="openSqlTablesPreviewModal(2)" class="h-8 px-3 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
+            📊 Tabele 02–07
+          </button>
+          <button type="button" onclick="pullLiveDataFromSupabaseSql(true)" class="h-8 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-[11px] transition">
             ↻ Odśwież
           </button>
-          <button
-            type="button"
-            id="sbToggleKeyDrawerBtn"
-            onclick="toggleSupabaseKeyDrawer()"
-            class="h-8 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[11px] transition"
-          >
-            🔑 Klucz i opcje SQL ▾
+          <button type="button" id="sbToggleKeyDrawerBtn" onclick="toggleSupabaseKeyDrawer()" class="h-8 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[11px] transition">
+            🔑 Klucz i skrypty SQL ▾
           </button>
         </div>
       </div>
 
-      <!-- Zwijana szuflada ustawień klucza (domyślnie schowana po połączeniu, aby nie zaciemniać strony) -->
       <div id="sbKeyConfigCollapsible" class="hidden pt-3 border-t border-slate-200/80 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <span class="font-mono">Endpoint REST: <strong class="text-slate-700">${SUPABASE_REST_CONFIG.baseRestUrl}</strong></span>
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" onclick="sendTestPingToSupabaseSql()" class="px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold transition">
-              ⚡ Wyślij wpis testowy
+              ⚡ Wyślij wpis testowy [07]
             </button>
             <button type="button" onclick="syncLocalRecordsToSupabaseSql()" class="px-2.5 py-1 rounded bg-slate-200/80 hover:bg-slate-300 text-slate-800 font-semibold transition">
-              📤 Wyślij lokalne do SQL
+              📤 Wyślij lokalne do 02–07
+            </button>
+            <button type="button" onclick="copyFullMigrationSql()" class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 hover:bg-blue-100 text-[#1B3E6D] font-bold transition">
+              📦 Skrypt 1: Migracja 01–07
+            </button>
+            <button type="button" onclick="copyDropOldTablesSql()" class="px-2.5 py-1 rounded bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-800 font-bold transition">
+              🗑️ Skrypt 2: Wykasuj stare tabele
             </button>
             <button type="button" onclick="copySupabaseRlsRepairSql()" class="px-2.5 py-1 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition">
               🛠️ Skrypt uprawnień SQL
@@ -7926,77 +8224,30 @@ function injectSupabaseKeyBar() {
 
         <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
           <div class="flex-1 flex items-center gap-1.5 min-w-0">
-            <input
-              id="sbPublishableKeyInput"
-              type="password"
-              spellcheck="false"
-              autocomplete="off"
-              oninput="handleLiveKeyInputPreview(this.value)"
-              value="${escapeXml(getSupabasePublishableKey())}"
-              placeholder="Wklej klucz sb_publishable_... lub eyJ... z Supabase..."
-              class="h-9 w-full px-3 rounded-[6px] bg-white border border-slate-300 text-slate-900 text-xs font-mono focus:outline-none focus:border-[#F58220]"
-            />
-            <button
-              type="button"
-              id="sbToggleMaskBtn"
-              onclick="toggleSupabaseKeyMask()"
-              class="h-9 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[11px] shrink-0 transition"
-            >
-              👁️ Pokaż znaki
-            </button>
-            <button
-              type="button"
-              onclick="clearSupabasePublishableKey()"
-              class="h-9 px-2.5 rounded-[6px] bg-white hover:bg-rose-50 border border-slate-300 text-rose-700 font-semibold text-[11px] shrink-0 transition"
-            >
-              🗑️ Wyczyść
-            </button>
+            <input id="sbPublishableKeyInput" type="password" spellcheck="false" autocomplete="off" oninput="handleLiveKeyInputPreview(this.value)" value="${escapeXml(getSupabasePublishableKey())}" placeholder="Wklej klucz sb_publishable_... lub eyJ... z Supabase..." class="h-9 w-full px-3 rounded-[6px] bg-white border border-slate-300 text-slate-900 text-xs font-mono focus:outline-none focus:border-[#F58220]" />
+            <button type="button" id="sbToggleMaskBtn" onclick="toggleSupabaseKeyMask()" class="h-9 px-2.5 rounded-[6px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[11px] shrink-0 transition">👁️ Pokaż znaki</button>
+            <button type="button" onclick="clearSupabasePublishableKey()" class="h-9 px-2.5 rounded-[6px] bg-white hover:bg-rose-50 border border-slate-300 text-rose-700 font-semibold text-[11px] shrink-0 transition">🗑️ Wyczyść</button>
           </div>
-
-          <button
-            type="button"
-            onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value)"
-            class="h-9 px-4 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs transition shrink-0"
-          >
+          <button type="button" onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value)" class="h-9 px-4 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs transition shrink-0">
             🔌 Zapisz i przetestuj SQL
           </button>
         </div>
-
         <div id="sbKeyInspectorLine" class="text-[11px] leading-relaxed"></div>
       </div>
 
-      <!-- Diagnoza błędów (widoczna wyłącznie w razie błędu) -->
       <div id="sbSqlDiagnosticBanner" class="hidden"></div>
     `;
     sandboxSec.insertBefore(bar, sandboxSec.children[1] || null);
   }
 
-  // Przywróć zapisany stan ukrycia dolnego panelu
-  try {
-    sbSqlRuntimeState.sandboxHidden = localStorage.getItem(SUPABASE_REST_CONFIG.sandboxHiddenStorageKey) === '1';
-  } catch (e) {}
+  try { sbSqlRuntimeState.sandboxHidden = localStorage.getItem(SUPABASE_REST_CONFIG.sandboxHiddenStorageKey) === '1'; } catch (e) {}
   applyBottomSandboxVisibilityUi();
   updateSupabaseConnectionUi();
 }
 
-document.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape' && sbSqlRuntimeState.viewerOpen) {
-    closeSqlTablesPreviewModal();
-  }
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  injectSupabaseKeyBar();
-  ensureSqlTablesModalInjected();
-  if (getSupabasePublishableKey()) {
-    pullLiveDataFromSupabaseSql(false);
-  }
-});
-
-
 // ============================================================================
 // MODUŁ REJESTRU WERSJI PLIKÓW GIT, DZIENNIKA ZMIAN FUNKCJONALNYCH I PLANU PRAC
-// Właściciel i Autor Wydań: Piotr Perkowski • Schemat X.Y.Z (Trójstopniowy)
+// Wydanie: v1.2.0 • Właściciel i Autor Wydań: Piotr Perkowski • Schemat X.Y.Z
 // ============================================================================
 const PORTAL_VERSION_SCHEME_TIERS = [
   {
@@ -8015,7 +8266,7 @@ const PORTAL_VERSION_SCHEME_TIERS = [
     colorCls: 'bg-amber-100 text-amber-950 border-amber-300',
     dotCls: 'bg-[#F58220]',
     example: '1.1.0 → 1.2.0, 1.3.0',
-    desc: 'Nowe moduły i funkcje użytkowe, rozbudowa ścieżki zakupowej, nowe widoki, raporty i narzędzia pracy.'
+    desc: 'Nowe moduły i funkcje użytkowe, unifikacja bazy SQL, rozbudowa ścieżki zakupowej i narzędzia pracy.'
   },
   {
     tier: 3,
@@ -8023,16 +8274,32 @@ const PORTAL_VERSION_SCHEME_TIERS = [
     badge: 'Pozycja 3 • Incydentalna / Korekta',
     colorCls: 'bg-sky-100 text-sky-900 border-sky-300',
     dotCls: 'bg-sky-600',
-    example: '1.1.0 → 1.1.1, 1.1.2',
+    example: '1.2.0 → 1.2.1, 1.2.2',
     desc: 'Drobne poprawki działania i korekty techniczne niewpływające na przebudowę ani układ portalu.'
   }
 ];
 
-// Każdy wygenerowany plik HTML gotowy do wklejenia w Git (index.html) stanowi oficjalną wersję w tym rejestrze
 const PORTAL_VERSION_REGISTRY = [
   {
-    version: '1.1.0',
+    version: '1.2.0',
     isCurrent: true,
+    releasedAt: '28.11.2026, godz. 20:48',
+    author: 'Piotr Perkowski',
+    tier: 2,
+    gitTargetFile: 'index.html',
+    generatedPackageName: 'prototyp_rwd_megamedia_megamajster_v1.2.0.html',
+    headline: 'Przejście bazy SQL na układ tabel numerycznych 01–100: spis nazw w Tabeli 01 oraz przeniesienie 6 starych tabel do 02–07',
+    functionalChanges: [
+      'Przeznaczono Tabelę 01 (tabela_001 / tabela_01) na centralny spis nazw i przeznaczenia wszystkich 100 tabel numerycznych (01–07 aktywne, 08–100 wolna rezerwa rozwojowa).',
+      'Przeniesiono obsługę wszystkich 6 dotychczasowych tabel nazwanych do tabel numerycznych: 02 (nagłówki zamówień), 03 (klienci i dane B2B/GUS), 04 (pozycje koszyka SKU), 05 (dostawa i płatność), 06 (logi wysyłek e-mail), 07 (pomysły testerów, notatki i plan prac).',
+      'Zaktualizowano konektor REST API strony (automatyczna detekcja formatu nazw, zapis idempotentny on_conflict=record_key oraz eksport SQL INSERT wskazujący bezpośrednio na tabelę 02).',
+      'Rozbudowano okno „Podgląd bazy SQL” o podgląd Tabeli 01 (spis nazw), tabel 02–07 oraz selektor podglądu dowolnego slotu rezerwowego 08–100 wraz z rozpakowaniem pól biznesowych.',
+      'Dodano wbudowane przyciski kopiowania Skryptu 1 (migracja danych do 01–07) oraz Skryptu 2 (bezpieczne wykasowanie starych tabel z nazwami słownymi).'
+    ]
+  },
+  {
+    version: '1.1.0',
+    isCurrent: false,
     releasedAt: '28.11.2026, godz. 16:51',
     author: 'Piotr Perkowski',
     tier: 2,
@@ -8040,11 +8307,9 @@ const PORTAL_VERSION_REGISTRY = [
     generatedPackageName: 'prototyp_rwd_megamedia_megamajster_v1.1.0.html',
     headline: 'System kontroli wersji i dziennika zmian funkcjonalnych w górnym pasku, podgląd tabel SQL na żywo oraz ukrywanie zaplecza',
     functionalChanges: [
-      'Dodano w górnym pasku technicznym stałe oznaczenie wersji (v1.1.0), nazwisko autora wydania (Piotr Perkowski) oraz bezpośredni przycisk otwierający Rejestr Zmian i Plan Prac.',
-      'Wprowadzono trójstopniową klasyfikację istotności zmian (X.Y.Z): 1. pozycja — zmiany strategiczne portalu, 2. pozycja — istotne zmiany funkcjonalne (1.1, 1.2, 1.3...), 3. pozycja — korekty incydentalne (1.1.1, 1.1.2...).',
-      'Uruchomiono dwuczęściowe Centrum Kontroli Projektu: zakładkę „Co zostało zrobione” (historia wszystkich plików wdrożeniowych Git z gotowym opisem do Commita) oraz zakładkę „Co robić dalej” (interaktywny plan zadań na kolejne wersje).',
-      'Dodano jasne okno „Podgląd bazy SQL” prezentujące na żywo zawartość wszystkich 6 tabel w chmurze Supabase (zamówienia, klienci, pozycje koszyka, dostawy i płatności, logi e-mail, pomysły) bez konieczności opuszczania strony sklepu.',
-      'Zastąpiono ciemny blok konfiguracyjny bazy lekkim, jasnym paskiem oraz dodano przycisk „Ukryj panel bazy”, pozwalający całkowicie schować zaplecze testowe podczas prezentacji sklepu.'
+      'Dodano w górnym pasku technicznym stałe oznaczenie wersji, nazwisko autora wydania (Piotr Perkowski) oraz bezpośredni przycisk otwierający Rejestr Zmian i Plan Prac.',
+      'Wprowadzono trójstopniową klasyfikację istotności zmian (X.Y.Z): 1. pozycja — zmiany strategiczne portalu, 2. pozycja — istotne zmiany funkcjonalne, 3. pozycja — korekty incydentalne.',
+      'Dodano jasne okno „Podgląd bazy SQL” oraz przycisk „Ukryj panel bazy”, pozwalający schować zaplecze testowe podczas prezentacji sklepu.'
     ]
   },
   {
@@ -8057,10 +8322,8 @@ const PORTAL_VERSION_REGISTRY = [
     generatedPackageName: 'Wersja bazowa ekosystemu i bazy chmurowej SQL',
     headline: 'Fundament dwusklepowego portalu Megamedia.pl + Megamajster.pl w układzie Allegro Standard z bazą SQL w chmurze',
     functionalChanges: [
-      'Uruchomiono kompletny układ rynkowy łączący dwa sklepy: megamedia.pl (Dom, AGD i RTV) oraz megamajster.pl (Narzędzia, Systemy 18V, Warsztat i Ogród) ze wspólnym koszykiem i przełącznikiem cen Brutto / Netto.',
-      'Wdrożono symulator responsywności RWD na górnym pasku (Smartfon 390px, Tablet 820px, Laptop 1280px, Desktop 1440px, Pełne okno Auto).',
-      'Zbudowano pełną ścieżkę zakupową: katalog z filtrami, karty produktów z kalkulatorem rat 0%, porównywarkę parametrów, szybkie zamówienia B2B po kodach SKU oraz 5-etapowy proces zamówienia z pobieraniem danych firmy po NIP z rejestru GUS/MF.',
-      'Połączono portal z relacyjną bazą danych PostgreSQL w chmurze (Supabase) — zamówienia testowe oraz zgłaszane pomysły zapisują się we wspólnej bazie online dla całego zespołu z możliwością eksportu do JSON, XML, CSV, UBL 2.1 i SQL.'
+      'Uruchomiono kompletny układ rynkowy łączący megamedia.pl i megamajster.pl ze wspólnym koszykiem, przełącznikiem Brutto/Netto, symulatorem RWD oraz 5-etapowym checkoutem z GUS/MF.',
+      'Połączono portal z relacyjną bazą danych PostgreSQL w chmurze (Supabase) z eksportem do JSON, XML, CSV, UBL 2.1 i SQL.'
     ]
   }
 ];
@@ -8068,53 +8331,53 @@ const PORTAL_VERSION_REGISTRY = [
 const DEFAULT_NEXT_STEPS_PLAN = [
   {
     id: 'PLAN-1',
-    targetVersion: '1.1.1',
+    targetVersion: '1.2.1',
     tier: 3,
-    area: 'Weryfikacja bazy SQL',
-    title: 'Złożenie pełnego zamówienia testowego z koszyka (w tym na firmę z NIP) i sprawdzenie zapisu we wszystkich 5 tabelach zamówieniowych w oknie „Podgląd bazy SQL”.',
+    area: 'Weryfikacja tabel 01–07 i czyszczenie',
+    title: 'Złożenie zamówienia testowego (w tym na firmę z NIP), sprawdzenie zapisu w tabelach 02–06 oraz uruchomienie Skryptu 2 kasującego 6 starych tabel z nazwami.',
     done: false,
     addedBy: 'Piotr Perkowski',
-    addedAt: '28.11.2026, 16:51'
+    addedAt: '28.11.2026, 20:48'
   },
   {
     id: 'PLAN-2',
-    targetVersion: '1.2.0',
+    targetVersion: '1.3.0',
     tier: 2,
-    area: 'Asortyment i Katalog',
-    title: 'Rozbudowa drzewa kategorii oraz kartotek przykładowych produktów pod docelową strukturę handlową Megamedia.pl i Megamajster.pl.',
+    area: 'Katalog w bazie SQL (Tabele 08 i 09)',
+    title: 'Przydzielenie tabeli 08 pod drzewo kategorii oraz tabeli 09 pod kartotekę produktów, cen i stanów magazynowych ładowanych dynamicznie z chmury SQL.',
     done: false,
     addedBy: 'Piotr Perkowski',
-    addedAt: '28.11.2026, 16:51'
+    addedAt: '28.11.2026, 20:48'
   },
   {
     id: 'PLAN-3',
-    targetVersion: '1.2.0',
+    targetVersion: '1.3.0',
     tier: 2,
-    area: 'Strefa Klienta i B2B',
-    title: 'Rozwinięcie panelu Moje Konto / Konto B2B (historia zamówień z bazy SQL, faktury VAT, indywidualne warunki handlowe).',
+    area: 'Koszyk i rabaty pakietowe',
+    title: 'Przenoszenie rabatu zestawowego -10% z konfiguratora kuchennego oraz usług dodatkowych z karty produktu (wniesienie, gwarancja 5 lat) wprost do sumy koszyka.',
     done: false,
     addedBy: 'Piotr Perkowski',
-    addedAt: '28.11.2026, 16:51'
+    addedAt: '28.11.2026, 20:48'
   },
   {
     id: 'PLAN-4',
-    targetVersion: '1.3.0',
+    targetVersion: '1.4.0',
     tier: 2,
-    area: 'Integracja z systemem firmowym',
-    title: 'Przygotowanie specyfikacji i łącznika wymiany zamówień oraz stanów magazynowych między tabelami SQL chmury a docelowym systemem ERP/SQL Megamedia Sp. z o.o.',
+    area: 'Integracja z systemem firmowym ERP',
+    title: 'Przygotowanie mapowania słowników i łącznika wymiany zamówień między tabelami 02–06 w chmurze a docelowym systemem ERP/SQL Megamedia Sp. z o.o.',
     done: false,
     addedBy: 'Piotr Perkowski',
-    addedAt: '28.11.2026, 16:51'
+    addedAt: '28.11.2026, 20:48'
   }
 ];
 
-const VERSION_PLAN_STORAGE_KEY = 'megamedia_version_action_plan_v1';
+const VERSION_PLAN_STORAGE_KEY = 'megamedia_version_action_plan_v2';
 const VERSION_NOTES_STORAGE_KEY = 'megamedia_version_deploy_notes_v1';
 
 const versionModalState = {
   open: false,
-  activeTab: 'changelog', // 'changelog' (Co zostało zrobione) | 'roadmap' (Co robić dalej)
-  tierFilter: 'all'       // 'all' | 1 | 2 | 3
+  activeTab: 'changelog',
+  tierFilter: 'all'
 };
 
 function getVersionActionPlan() {
@@ -8132,15 +8395,12 @@ function getVersionActionPlan() {
 }
 
 function saveVersionActionPlan(list) {
-  try {
-    localStorage.setItem(VERSION_PLAN_STORAGE_KEY, JSON.stringify(list));
-  } catch (e) {}
+  try { localStorage.setItem(VERSION_PLAN_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
 }
 
 function getVersionDeployNotes() {
   try {
-    const raw = localStorage.getItem(VERSION_NOTES_STORAGE_KEY);
-    const parsed = JSON.parse(raw || '[]');
+    const parsed = JSON.parse(localStorage.getItem(VERSION_NOTES_STORAGE_KEY) || '[]');
     return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     return [];
@@ -8148,9 +8408,7 @@ function getVersionDeployNotes() {
 }
 
 function saveVersionDeployNotes(notes) {
-  try {
-    localStorage.setItem(VERSION_NOTES_STORAGE_KEY, JSON.stringify(notes));
-  } catch (e) {}
+  try { localStorage.setItem(VERSION_NOTES_STORAGE_KEY, JSON.stringify(notes)); } catch (e) {}
 }
 
 function getTierMeta(tierNum) {
@@ -8159,21 +8417,19 @@ function getTierMeta(tierNum) {
 
 function buildGitCommitMessageForVersion(verObj) {
   if (!verObj) return '';
-  const lines = [
+  return [
     `Wersja ${verObj.version} (${verObj.releasedAt}) — Autor: ${verObj.author}`,
     ``,
     `${verObj.headline}`,
     ``,
     `Zmiany funkcjonalne:`,
     ...(verObj.functionalChanges || []).map((ch, i) => `${i + 1}. ${ch}`)
-  ];
-  return lines.join('\n');
+  ].join('\n');
 }
 
 function copyVersionCommitMessage(verStr) {
   const vObj = PORTAL_VERSION_REGISTRY.find(v => v.version === verStr) || PORTAL_VERSION_REGISTRY[0];
-  const msg = buildGitCommitMessageForVersion(vObj);
-  navigator.clipboard?.writeText(msg);
+  navigator.clipboard?.writeText(buildGitCommitMessageForVersion(vObj));
   showToast(`📋 Skopiowano gotowy opis wersji ${vObj.version} do wklejenia przy zapisie (Commit) na GitHubie!`);
 }
 
@@ -8185,41 +8441,25 @@ function exportFullVersionHistoryMarkdown() {
     `**Główny Autor i Właściciel Wydań:** Piotr Perkowski`,
     `**Aktualna wersja wdrożeniowa:** ${PORTAL_VERSION_REGISTRY[0].version} (${PORTAL_VERSION_REGISTRY[0].releasedAt})`,
     ``,
-    `## Zasady trójstopniowej numeracji wersji (X.Y.Z)`,
-    `- **Pozycja 1 (X.y.z — Bardzo istotne / Strategiczne):** przebudowa architektury portalu (np. 1.x.x -> 2.0.0)`,
-    `- **Pozycja 2 (x.Y.z — Istotne / Funkcjonalne):** nowe moduły i funkcje biznesowe (np. 1.1.0 -> 1.2.0, 1.3.0)`,
-    `- **Pozycja 3 (x.y.Z — Incydentalne / Korekty):** drobne poprawki bez przebudowy portalu (np. 1.1.0 -> 1.1.1)`,
-    ``,
     `---`,
     `## ✅ CO ZOSTAŁO ZROBIONE — Historia Wydanych Plików (Git)`
   ];
-
   PORTAL_VERSION_REGISTRY.forEach(v => {
     const tm = getTierMeta(v.tier);
-    lines.push(``);
-    lines.push(`### Wersja ${v.version} — ${v.releasedAt} | Autor: ${v.author}`);
+    lines.push(``, `### Wersja ${v.version} — ${v.releasedAt} | Autor: ${v.author}`);
     lines.push(`- **Stopień istotności:** ${tm.badge}`);
     lines.push(`- **Plik wdrożeniowy:** \`${v.generatedPackageName}\` → \`${v.gitTargetFile}\``);
     lines.push(`- **Zakres wydania:** ${v.headline}`);
-    (v.functionalChanges || []).forEach(ch => {
-      lines.push(`  - ${ch}`);
-    });
+    (v.functionalChanges || []).forEach(ch => lines.push(`  - ${ch}`));
   });
-
   if (notes.length > 0) {
     lines.push(``, `### Dodatkowe notatki wdrożeniowe`);
-    notes.forEach(n => {
-      lines.push(`- **[${n.version}] ${n.createdAt} (${n.author}):** ${n.text}`);
-    });
+    notes.forEach(n => lines.push(`- **[${n.version}] ${n.createdAt} (${n.author}):** ${n.text}`));
   }
-
   lines.push(``, `---`, `## 🎯 CO ROBIĆ DALEJ — Plan Prac na Kolejne Wersje`);
-  plan.forEach(item => {
-    lines.push(`- [${item.done ? 'x' : ' '}] **[Cel: v${item.targetVersion} • ${item.area}]** ${item.title}`);
-  });
+  plan.forEach(item => lines.push(`- [${item.done ? 'x' : ' '}] **[Cel: v${item.targetVersion} • ${item.area}]** ${item.title}`));
 
-  const mdContent = lines.join('\n');
-  const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -8239,21 +8479,14 @@ async function addManualDeployNote(ev) {
   if (!text) return;
 
   const nowStr = new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const noteObj = {
-    id: 'NOTE-' + Date.now(),
-    version: verSel?.value || PORTAL_VERSION_REGISTRY[0].version,
-    createdAt: nowStr,
-    author: 'Piotr Perkowski',
-    text
-  };
+  const noteObj = { id: 'NOTE-' + Date.now(), version: verSel?.value || PORTAL_VERSION_REGISTRY[0].version, createdAt: nowStr, author: 'Piotr Perkowski', text };
   const notes = getVersionDeployNotes();
   notes.unshift(noteObj);
   saveVersionDeployNotes(notes);
   if (inp) inp.value = '';
   renderVersionRegistryModalContent();
 
-  // Zapisz również w tabeli SQL dev_ideas jako wpis dziennika wersji, jeśli chmura jest podłączona
-  if (typeof getSupabasePublishableKey === 'function' && getSupabasePublishableKey()) {
+  if (getSupabasePublishableKey()) {
     await pushIdeaToSupabaseSql({
       id: noteObj.id,
       createdAt: noteObj.createdAt,
@@ -8264,12 +8497,11 @@ async function addManualDeployNote(ev) {
       text: `[ADNOTACJA WDROŻENIOWA v${noteObj.version}] ${noteObj.text}`
     });
   }
-  showToast('Dodano notatkę wdrożeniową do dziennika wersji!');
+  showToast('Dodano notatkę wdrożeniową (zapisano również w Tabeli 07)!');
 }
 
 function deleteManualDeployNote(noteId) {
-  const notes = getVersionDeployNotes().filter(n => n.id !== noteId);
-  saveVersionDeployNotes(notes);
+  saveVersionDeployNotes(getVersionDeployNotes().filter(n => n.id !== noteId));
   renderVersionRegistryModalContent();
 }
 
@@ -8281,13 +8513,11 @@ async function addNextStepPlanItem(ev) {
   const title = (titleInp?.value || '').trim();
   if (!title) return;
 
-  const targetVal = targetSel?.value || '1.2.0|2';
-  const [targetVersion, tierStr] = targetVal.split('|');
+  const [targetVersion, tierStr] = (targetSel?.value || '1.3.0|2').split('|');
   const nowStr = new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-
   const newItem = {
     id: 'PLAN-' + Date.now(),
-    targetVersion: targetVersion || '1.2.0',
+    targetVersion: targetVersion || '1.3.0',
     tier: Number(tierStr || 2),
     area: (areaInp?.value || '').trim() || 'Rozwój funkcjonalny',
     title,
@@ -8295,14 +8525,13 @@ async function addNextStepPlanItem(ev) {
     addedBy: 'Piotr Perkowski',
     addedAt: nowStr
   };
-
   const list = getVersionActionPlan();
   list.unshift(newItem);
   saveVersionActionPlan(list);
   if (titleInp) titleInp.value = '';
   renderVersionRegistryModalContent();
 
-  if (typeof getSupabasePublishableKey === 'function' && getSupabasePublishableKey()) {
+  if (getSupabasePublishableKey()) {
     await pushIdeaToSupabaseSql({
       id: newItem.id,
       createdAt: nowStr,
@@ -8317,14 +8546,12 @@ async function addNextStepPlanItem(ev) {
 }
 
 function togglePlanItemDone(itemId) {
-  const list = getVersionActionPlan().map(it => it.id === itemId ? { ...it, done: !it.done } : it);
-  saveVersionActionPlan(list);
+  saveVersionActionPlan(getVersionActionPlan().map(it => it.id === itemId ? { ...it, done: !it.done } : it));
   renderVersionRegistryModalContent();
 }
 
 function deletePlanItem(itemId) {
-  const list = getVersionActionPlan().filter(it => it.id !== itemId);
-  saveVersionActionPlan(list);
+  saveVersionActionPlan(getVersionActionPlan().filter(it => it.id !== itemId));
   renderVersionRegistryModalContent();
 }
 
@@ -8335,36 +8562,31 @@ function copyOpenTasksAsPrompt() {
     return;
   }
   const highestTier = Math.min(...openTasks.map(t => t.tier || 2));
-  const suggestedVer = highestTier === 1 ? '2.0.0' : (highestTier === 2 ? '1.2.0' : '1.1.1');
+  const suggestedVer = highestTier === 1 ? '2.0.0' : (highestTier === 2 ? '1.3.0' : '1.2.1');
   const promptLines = [
     `Przygotuj kolejną wersję pliku do wklejenia na Git (proponowana wersja: ${suggestedVer}, autor: Piotr Perkowski).`,
     `Zakres zmian funkcjonalnych do wykonania:`,
     ...openTasks.map((t, i) => `${i + 1}. [${t.area} • cel v${t.targetVersion}] ${t.title}`)
   ];
   navigator.clipboard?.writeText(promptLines.join('\n'));
-  showToast('📋 Skopiowano listę zadań! Możesz wkleić ją w rozmowie jako dyspozycję do wygenerowania kolejnej wersji.');
+  showToast('📋 Skopiowano listę zadań jako dyspozycję do wygenerowania kolejnej wersji!');
 }
 
 function ensureVersionRegistryModalInjected() {
   if (document.getElementById('versionRegistryBackdrop')) return;
-
   const backdrop = document.createElement('div');
   backdrop.id = 'versionRegistryBackdrop';
   backdrop.className = 'hidden fixed inset-0 bg-slate-900/55 backdrop-blur-[1px] z-[158] items-center justify-center p-2.5 sm:p-5';
   backdrop.onclick = function() { closeVersionRegistryModal(); };
 
   backdrop.innerHTML = `
-    <div
-      onclick="event.stopPropagation()"
-      class="bg-white rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-900"
-    >
-      <!-- Nagłówek Centrum Kontroli Wersji -->
+    <div onclick="event.stopPropagation()" class="bg-white rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-900">
       <div class="px-4 sm:px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-amber-50/60 border-b border-slate-200 flex flex-wrap items-start justify-between gap-3">
         <div class="space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-xs">WERSJA 1.1.0</span>
+            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-xs">WERSJA 1.2.0</span>
             <span class="px-2.5 py-0.5 rounded bg-[#1B3E6D] text-white font-bold text-[11px]">Autor wydania: Piotr Perkowski</span>
-            <span class="text-[11px] font-semibold text-slate-500">📅 28.11.2026, godz. 16:51</span>
+            <span class="text-[11px] font-semibold text-slate-500">📅 28.11.2026, godz. 20:48</span>
           </div>
           <h3 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
             📋 Rejestr Wersji Portalu, Dziennik Zmian Funkcjonalnych i Plan Prac
@@ -8375,31 +8597,16 @@ function ensureVersionRegistryModalInjected() {
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button
-            type="button"
-            onclick="copyVersionCommitMessage('${PORTAL_VERSION_REGISTRY[0].version}')"
-            class="px-3 py-1.5 rounded-[7px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs"
-            title="Skopiuj gotowy opis zmian funkcjonalnych tej wersji do okienka Commit changes na GitHubie"
-          >
+          <button type="button" onclick="copyVersionCommitMessage('1.2.0')" class="px-3 py-1.5 rounded-[7px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs">
             <span>📋 Kopiuj opis do GitHuba</span>
           </button>
-          <button
-            type="button"
-            onclick="exportFullVersionHistoryMarkdown()"
-            class="px-3 py-1.5 rounded-[7px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs transition"
-          >
+          <button type="button" onclick="exportFullVersionHistoryMarkdown()" class="px-3 py-1.5 rounded-[7px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs transition">
             ⬇️ Raport (.md)
           </button>
-          <button
-            type="button"
-            onclick="closeVersionRegistryModal()"
-            class="w-8 h-8 rounded-[7px] bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center transition"
-            title="Zamknij okno (Esc)"
-          >✕</button>
+          <button type="button" onclick="closeVersionRegistryModal()" class="w-8 h-8 rounded-[7px] bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center transition">✕</button>
         </div>
       </div>
 
-      <!-- Legenda Trójstopniowego Podziału Istotności Zmian (X.Y.Z) -->
       <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
         ${PORTAL_VERSION_SCHEME_TIERS.map(t => `
           <div class="p-2 rounded-[7px] bg-white border border-slate-200/90 flex items-start gap-2">
@@ -8412,20 +8619,12 @@ function ensureVersionRegistryModalInjected() {
         `).join('')}
       </div>
 
-      <!-- Pasek zakładek: Co zostało zrobione vs Co robić dalej -->
       <div id="versionRegistryTabsBar" class="px-4 sm:px-6 pt-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
-
-      <!-- Zawartość główna przewijana -->
       <div id="versionRegistryBody" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F8FAFC] space-y-4"></div>
 
-      <!-- Stopka -->
       <div class="px-4 sm:px-6 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-        <div>
-          Nadzór architektoniczny i właściciel wydań: <strong class="text-slate-800">Piotr Perkowski</strong> • Megamedia Sp. z o.o.
-        </div>
-        <button type="button" onclick="closeVersionRegistryModal()" class="px-3.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">
-          Zamknij rejestr
-        </button>
+        <div>Nadzór architektoniczny i właściciel wydań: <strong class="text-slate-800">Piotr Perkowski</strong> • Megamedia Sp. z o.o.</div>
+        <button type="button" onclick="closeVersionRegistryModal()" class="px-3.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">Zamknij rejestr</button>
       </div>
     </div>
   `;
@@ -8438,7 +8637,6 @@ function openVersionRegistryModal(tab = '') {
   closeHeaderPopovers();
   if (tab) versionModalState.activeTab = tab;
   versionModalState.open = true;
-
   const backdrop = document.getElementById('versionRegistryBackdrop');
   backdrop.classList.remove('hidden');
   backdrop.classList.add('flex');
@@ -8448,21 +8646,11 @@ function openVersionRegistryModal(tab = '') {
 function closeVersionRegistryModal() {
   versionModalState.open = false;
   const backdrop = document.getElementById('versionRegistryBackdrop');
-  if (backdrop) {
-    backdrop.classList.add('hidden');
-    backdrop.classList.remove('flex');
-  }
+  if (backdrop) { backdrop.classList.add('hidden'); backdrop.classList.remove('flex'); }
 }
 
-function setVersionModalTab(tabName) {
-  versionModalState.activeTab = tabName;
-  renderVersionRegistryModalContent();
-}
-
-function setVersionTierFilter(filterVal) {
-  versionModalState.tierFilter = filterVal;
-  renderVersionRegistryModalContent();
-}
+function setVersionModalTab(tabName) { versionModalState.activeTab = tabName; renderVersionRegistryModalContent(); }
+function setVersionTierFilter(filterVal) { versionModalState.tierFilter = filterVal; renderVersionRegistryModalContent(); }
 
 function renderVersionRegistryModalContent() {
   const tabsEl = document.getElementById('versionRegistryTabsBar');
@@ -8473,24 +8661,15 @@ function renderVersionRegistryModalContent() {
   const pendingCount = planList.filter(x => !x.done).length;
   const doneCount = planList.filter(x => x.done).length;
   const deployNotes = getVersionDeployNotes();
-
   const isChangelog = versionModalState.activeTab === 'changelog';
 
   tabsEl.innerHTML = `
     <div class="flex items-center gap-1">
-      <button
-        type="button"
-        onclick="setVersionModalTab('changelog')"
-        class="px-4 py-2.5 text-xs sm:text-sm font-display font-extrabold border-b-2 transition flex items-center gap-2 ${isChangelog ? 'border-[#F58220] text-[#F58220] bg-orange-50/40 rounded-t-[6px]' : 'border-transparent text-slate-600 hover:text-slate-900'}"
-      >
+      <button type="button" onclick="setVersionModalTab('changelog')" class="px-4 py-2.5 text-xs sm:text-sm font-display font-extrabold border-b-2 transition flex items-center gap-2 ${isChangelog ? 'border-[#F58220] text-[#F58220] bg-orange-50/40 rounded-t-[6px]' : 'border-transparent text-slate-600 hover:text-slate-900'}">
         <span>✅ Co zostało zrobione (Wersje plików Git)</span>
         <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isChangelog ? 'bg-[#F58220] text-white' : 'bg-slate-200 text-slate-700'}">${PORTAL_VERSION_REGISTRY.length}</span>
       </button>
-      <button
-        type="button"
-        onclick="setVersionModalTab('roadmap')"
-        class="px-4 py-2.5 text-xs sm:text-sm font-display font-extrabold border-b-2 transition flex items-center gap-2 ${!isChangelog ? 'border-[#1B3E6D] text-[#1B3E6D] bg-blue-50/50 rounded-t-[6px]' : 'border-transparent text-slate-600 hover:text-slate-900'}"
-      >
+      <button type="button" onclick="setVersionModalTab('roadmap')" class="px-4 py-2.5 text-xs sm:text-sm font-display font-extrabold border-b-2 transition flex items-center gap-2 ${!isChangelog ? 'border-[#1B3E6D] text-[#1B3E6D] bg-blue-50/50 rounded-t-[6px]' : 'border-transparent text-slate-600 hover:text-slate-900'}">
         <span>🎯 Co robić dalej (Plan kolejnych wersji)</span>
         <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${!isChangelog ? 'bg-[#1B3E6D] text-white' : 'bg-amber-100 text-amber-900 font-bold'}">${pendingCount} do zrobienia</span>
       </button>
@@ -8506,13 +8685,7 @@ function renderVersionRegistryModalContent() {
           { id: 3, label: '3. Incydentalne' }
         ].map(f => {
           const act = String(versionModalState.tierFilter) === String(f.id);
-          return `
-            <button
-              type="button"
-              onclick="setVersionTierFilter('${f.id}')"
-              class="px-2.5 py-1 rounded-full font-bold transition ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}"
-            >${f.label}</button>
-          `;
+          return `<button type="button" onclick="setVersionTierFilter('${f.id}')" class="px-2.5 py-1 rounded-full font-bold transition ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}">${f.label}</button>`;
         }).join('')}
       </div>
     ` : ''}
@@ -8522,14 +8695,10 @@ function renderVersionRegistryModalContent() {
     const filteredVersions = PORTAL_VERSION_REGISTRY.filter(v =>
       versionModalState.tierFilter === 'all' ? true : Number(v.tier) === Number(versionModalState.tierFilter)
     );
-
     bodyEl.innerHTML = `
-      <!-- Lista wygenerowanych wersji plików Git -->
       <div class="space-y-4">
         ${filteredVersions.length === 0 ? `
-          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-xs text-slate-500">
-            Brak wydań o wybranym stopniu istotności — przełącz filtr na „Wszystkie”.
-          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-xs text-slate-500">Brak wydań o wybranym stopniu istotności — przełącz filtr na „Wszystkie”.</div>
         ` : filteredVersions.map(v => {
           const tm = getTierMeta(v.tier);
           const vNotes = deployNotes.filter(n => n.version === v.version);
@@ -8538,182 +8707,98 @@ function renderVersionRegistryModalContent() {
               <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-1 rounded-[6px] ${v.isCurrent ? 'bg-[#F58220] text-white' : 'bg-slate-800 text-white'} font-mono font-extrabold text-sm">
-                      Wersja ${escapeXml(v.version)}
-                    </span>
+                    <span class="px-2.5 py-1 rounded-[6px] ${v.isCurrent ? 'bg-[#F58220] text-white' : 'bg-slate-800 text-white'} font-mono font-extrabold text-sm">Wersja ${escapeXml(v.version)}</span>
                     ${v.isCurrent ? `<span class="px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-extrabold uppercase">Aktualnie wgrana wersja</span>` : ''}
-                    <span class="px-2.5 py-0.5 rounded border text-[11px] font-bold ${tm.colorCls}">
-                      ${escapeXml(tm.badge)}
-                    </span>
+                    <span class="px-2.5 py-0.5 rounded border text-[11px] font-bold ${tm.colorCls}">${escapeXml(tm.badge)}</span>
                   </div>
-                  <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 pt-0.5">
-                    ${escapeXml(v.headline)}
-                  </h4>
+                  <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 pt-0.5">${escapeXml(v.headline)}</h4>
                 </div>
-
                 <div class="text-left sm:text-right text-xs space-y-1 shrink-0">
                   <div class="font-bold text-slate-800">👤 Autor: <span class="text-[#1B3E6D]">${escapeXml(v.author)}</span></div>
                   <div class="text-[11px] text-slate-500 font-mono">🕒 ${escapeXml(v.releasedAt)}</div>
                 </div>
               </div>
-
-              <!-- Wykaz zmian funkcjonalnych (bez żargonu kodowego) -->
               <div class="space-y-1.5">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                  Wprowadzone zmiany funkcjonalne (${v.functionalChanges.length}):
-                </div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Wprowadzone zmiany funkcjonalne (${v.functionalChanges.length}):</div>
                 <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                  ${v.functionalChanges.map(ch => `
-                    <li class="flex items-start gap-2">
-                      <span class="text-emerald-600 font-extrabold mt-0.5">✓</span>
-                      <span>${escapeXml(ch)}</span>
-                    </li>
-                  `).join('')}
+                  ${v.functionalChanges.map(ch => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-extrabold mt-0.5">✓</span><span>${escapeXml(ch)}</span></li>`).join('')}
                 </ul>
               </div>
-
               ${vNotes.length > 0 ? `
                 <div class="pt-2 border-t border-slate-100 space-y-1.5">
                   <div class="text-[11px] font-bold text-amber-800">📌 Dopisane adnotacje wdrożeniowe (${vNotes.length}):</div>
                   ${vNotes.map(n => `
                     <div class="p-2 rounded bg-amber-50/70 border border-amber-200/80 flex items-start justify-between gap-2 text-xs">
-                      <div>
-                        <span class="font-mono text-[10px] text-slate-500">${escapeXml(n.createdAt)} • ${escapeXml(n.author)}:</span>
-                        <span class="font-medium text-slate-800 ml-1">${escapeXml(n.text)}</span>
-                      </div>
+                      <div><span class="font-mono text-[10px] text-slate-500">${escapeXml(n.createdAt)} • ${escapeXml(n.author)}:</span> <span class="font-medium text-slate-800 ml-1">${escapeXml(n.text)}</span></div>
                       <button type="button" onclick="deleteManualDeployNote('${n.id}')" class="text-slate-400 hover:text-rose-600 font-bold px-1">✕</button>
                     </div>
                   `).join('')}
                 </div>
               ` : ''}
-
               <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                <div>
-                  Plik źródłowy: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono">${escapeXml(v.generatedPackageName)}</code> → GitHub: <code class="font-mono font-bold text-[#1B3E6D]">${escapeXml(v.gitTargetFile)}</code>
-                </div>
-                <button
-                  type="button"
-                  onclick="copyVersionCommitMessage('${v.version}')"
-                  class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition"
-                >
-                  📋 Kopiuj opis wersji ${escapeXml(v.version)} do GitHuba
-                </button>
+                <div>Plik źródłowy: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono">${escapeXml(v.generatedPackageName)}</code> → GitHub: <code class="font-mono font-bold text-[#1B3E6D]">${escapeXml(v.gitTargetFile)}</code></div>
+                <button type="button" onclick="copyVersionCommitMessage('${v.version}')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">📋 Kopiuj opis wersji ${escapeXml(v.version)} do GitHuba</button>
               </div>
             </article>
           `;
         }).join('')}
       </div>
 
-      <!-- Formularz dopisywania własnej adnotacji wdrożeniowej (np. po wgraniu na GitHuba) -->
       <form onsubmit="addManualDeployNote(event)" class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs">
-        <div class="font-display font-extrabold text-slate-900">➕ Dopisz własną notatkę wdrożeniową do wersji (zapis lokalny + chmura SQL)</div>
+        <div class="font-display font-extrabold text-slate-900">➕ Dopisz własną notatkę wdrożeniową do wersji (zapis lokalny + Tabela 07 w SQL)</div>
         <div class="flex flex-col sm:flex-row gap-2">
           <select id="verDeployNoteVersion" class="h-9 px-2.5 rounded-[6px] border border-slate-300 bg-slate-50 font-mono font-bold text-xs shrink-0">
             ${PORTAL_VERSION_REGISTRY.map(v => `<option value="${v.version}">Wersja ${v.version}</option>`).join('')}
           </select>
-          <input
-            id="verDeployNoteInput"
-            type="text"
-            required
-            placeholder="np. Plik wklejony na GitHub Pages, sprawdzono z zespołem widok mobilny i koszyk..."
-            class="flex-1 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]"
-          />
-          <button type="submit" class="h-9 px-4 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold shrink-0 transition">
-            Zapisz adnotację
-          </button>
+          <input id="verDeployNoteInput" type="text" required placeholder="np. Wykonano migrację tabel 01–07 i wykasowano stare tabele nazwane..." class="flex-1 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]" />
+          <button type="submit" class="h-9 px-4 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold shrink-0 transition">Zapisz adnotację</button>
         </div>
       </form>
     `;
   } else {
-    // Zakładka 2: Co robić dalej (Plan kolejnych wersji 1.1.x / 1.2.0 / 1.3.0 / 2.0.0)
     bodyEl.innerHTML = `
-      <!-- Dodawanie nowego zadania do planu -->
       <form onsubmit="addNextStepPlanItem(event)" class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 text-xs shadow-2xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="font-display font-extrabold text-sm text-slate-900">
-            ➕ Zaplanuj zmianę funkcjonalną do kolejnej wersji pliku
-          </div>
-          <button
-            type="button"
-            onclick="copyOpenTasksAsPrompt()"
-            class="px-3 py-1.5 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-[11px] transition shadow-2xs"
-          >
-            📋 Kopiuj otwarte zadania jako dyspozycję nowej wersji
-          </button>
+          <div class="font-display font-extrabold text-sm text-slate-900">➕ Zaplanuj zmianę funkcjonalną do kolejnej wersji pliku</div>
+          <button type="button" onclick="copyOpenTasksAsPrompt()" class="px-3 py-1.5 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-[11px] transition shadow-2xs">📋 Kopiuj otwarte zadania jako dyspozycję nowej wersji</button>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <select id="planNewTargetSelect" class="sm:col-span-4 h-9 px-2.5 rounded-[6px] border border-slate-300 bg-slate-50 font-semibold text-xs">
-            <option value="1.2.0|2">Cel: 1.2.0 (Pozycja 2 • Funkcjonalna)</option>
             <option value="1.3.0|2">Cel: 1.3.0 (Pozycja 2 • Funkcjonalna)</option>
-            <option value="1.1.1|3">Cel: 1.1.1 (Pozycja 3 • Korekta incydentalna)</option>
+            <option value="1.4.0|2">Cel: 1.4.0 (Pozycja 2 • Funkcjonalna)</option>
+            <option value="1.2.1|3">Cel: 1.2.1 (Pozycja 3 • Korekta incydentalna)</option>
             <option value="2.0.0|1">Cel: 2.0.0 (Pozycja 1 • Przebudowa strategiczna)</option>
           </select>
-          <input
-            id="planNewAreaInput"
-            type="text"
-            placeholder="Obszar (np. Koszyk, B2B, Katalog)"
-            class="sm:col-span-3 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]"
-          />
-          <input
-            id="planNewTitleInput"
-            type="text"
-            required
-            placeholder="Co należy zrobić w kolejnym kroku? (opis funkcjonalny)..."
-            class="sm:col-span-5 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]"
-          />
+          <input id="planNewAreaInput" type="text" placeholder="Obszar (np. Tabela 08, Koszyk)" class="sm:col-span-3 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]" />
+          <input id="planNewTitleInput" type="text" required placeholder="Co należy zrobić w kolejnym kroku?..." class="sm:col-span-5 h-9 px-3 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]" />
         </div>
         <div class="flex justify-end">
-          <button type="submit" class="px-4 py-1.5 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-xs transition">
-            + Dodaj do planu prac
-          </button>
+          <button type="submit" class="px-4 py-1.5 rounded-[6px] bg-[#1B3E6D] hover:bg-[#143056] text-white font-bold text-xs transition">+ Dodaj do planu prac</button>
         </div>
       </form>
 
-      <!-- Lista zadań: Do zrobienia i Zrealizowane -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <div class="font-display font-extrabold text-sm text-slate-900">
-            🎯 Lista kierunków i zadań rozwojowych (${pendingCount} aktywne • ${doneCount} ukończone)
-          </div>
+          <div class="font-display font-extrabold text-sm text-slate-900">🎯 Lista kierunków i zadań rozwojowych (${pendingCount} aktywne • ${doneCount} ukończone)</div>
           <span class="text-[11px] text-slate-500">Kliknij pole wyboru, aby oznaczyć etap jako zrealizowany</span>
         </div>
-
         <div class="space-y-2">
           ${planList.map(item => {
             const tm = getTierMeta(item.tier);
             return `
               <div class="p-3 rounded-[8px] border transition flex items-start justify-between gap-3 ${item.done ? 'bg-emerald-50/40 border-emerald-200 opacity-75' : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'}">
                 <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
-                  <input
-                    type="checkbox"
-                    ${item.done ? 'checked' : ''}
-                    onchange="togglePlanItemDone('${item.id}')"
-                    class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0"
-                  />
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePlanItemDone('${item.id}')" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0" />
                   <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="px-2 py-0.5 rounded font-mono font-extrabold text-[10px] bg-slate-900 text-amber-300">
-                        Cel: v${escapeXml(item.targetVersion)}
-                      </span>
-                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${tm.colorCls}">
-                        ${escapeXml(tm.badge)}
-                      </span>
-                      <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-bold text-[10px]">
-                        ${escapeXml(item.area)}
-                      </span>
+                      <span class="px-2 py-0.5 rounded font-mono font-extrabold text-[10px] bg-slate-900 text-amber-300">Cel: v${escapeXml(item.targetVersion)}</span>
+                      <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${tm.colorCls}">${escapeXml(tm.badge)}</span>
+                      <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-bold text-[10px]">${escapeXml(item.area)}</span>
                     </div>
-                    <div class="text-xs ${item.done ? 'line-through text-slate-500' : 'text-slate-900 font-medium'} leading-relaxed">
-                      ${escapeXml(item.title)}
-                    </div>
+                    <div class="text-xs ${item.done ? 'line-through text-slate-500' : 'text-slate-900 font-medium'} leading-relaxed">${escapeXml(item.title)}</div>
                   </div>
                 </label>
-                <button
-                  type="button"
-                  onclick="deletePlanItem('${item.id}')"
-                  class="text-slate-400 hover:text-rose-600 font-bold px-1.5 shrink-0"
-                  title="Usuń zadanie z planu"
-                >✕</button>
+                <button type="button" onclick="deletePlanItem('${item.id}')" class="text-slate-400 hover:text-rose-600 font-bold px-1.5 shrink-0" title="Usuń zadanie">✕</button>
               </div>
             `;
           }).join('')}
@@ -8724,13 +8809,19 @@ function renderVersionRegistryModalContent() {
 }
 
 document.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape' && versionModalState.open) {
-    closeVersionRegistryModal();
+  if (ev.key === 'Escape') {
+    if (sbSqlRuntimeState.viewerOpen) closeSqlTablesPreviewModal();
+    if (versionModalState.open) closeVersionRegistryModal();
   }
 });
 
 window.addEventListener('DOMContentLoaded', () => {
+  injectSupabaseKeyBar();
+  ensureSqlTablesModalInjected();
   ensureVersionRegistryModalInjected();
+  if (getSupabasePublishableKey()) {
+    pullLiveDataFromSupabaseSql(false);
+  }
 });
 
   </script>
