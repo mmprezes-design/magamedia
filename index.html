@@ -389,6 +389,7 @@
         <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Układ Allegro Standard
+          <span class="ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[10px]" title="Aktualna wersja prototypu testowego">v1.14</span>
         </span>
         <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700">
           <button onclick="switchStore('megamedia')" id="simStoreMM" class="px-3 py-1.5 rounded-md font-semibold transition bg-[#F58220] text-white">
@@ -996,8 +997,94 @@
         <section id="sisterPromoBanner" class="allegro-card p-5 sm:p-6 overflow-hidden"></section>
 
         <!-- ==================================================================
-             SEKCJA 5: STREFA ZAUFANIA, RANKINGI, PŁATNOŚCI I DANE MEGAMEDIA SP. Z O.O.
+             SEKCJA 5: PANEL ZBIERANIA POMYSŁÓW I ŚRODOWISKO TESTOWE Z BAZĄ TESTOWĄ
+             DO DALSZYCH PRAC ROZWOJOWYCH (MEGAMEDIA SP. Z O.O.)
              ================================================================== -->
+        <section id="devFeedbackAndSandboxSection" class="allegro-card p-5 sm:p-6 border-t-4 border-t-[#F58220] space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
+                🧪 Środowisko Testowe • Wersja v1.14 (Build #14 • 28.11.2026)
+              </div>
+              <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
+                Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
+              </h2>
+              <p class="text-xs text-slate-600 max-w-3xl leading-relaxed">
+                Ten prototyp stanowi interaktywny <strong>panel zbierania pomysłów</strong> oraz <strong>panel testowy z bazą testową</strong> przygotowany na potrzeby dalszych prac rozwojowych ekosystemu <strong>megamedia.pl</strong> oraz <strong>megamajster.pl</strong> (Megamedia Sp. z o.o.). Testuj ścieżkę zakupową, sprawdzaj układ na różnych urządzeniach i dopisuj swoje propozycje funkcji poniżej.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a
+                href="#zamowienia-demo"
+                onclick="event.preventDefault(); openDemoOrdersView();"
+                class="px-3.5 py-2 rounded-[8px] bg-[#1B3E6D] hover:bg-[#143056] text-white text-xs font-bold transition flex items-center gap-1.5"
+              >
+                <span>🗄️ Otwórz bazę testową zamówień</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formularz zgłaszania pomysłów i uwag od testerów + lista zapisanych propozycji -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
+            <form onsubmit="submitDevIdea(event)" class="lg:col-span-5 bg-slate-50 p-4 rounded-[8px] border border-slate-200 space-y-3">
+              <div class="font-display font-extrabold text-sm text-slate-900">💡 Zgłoś pomysł lub uwagę do rozwoju</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1" for="devIdeaAuthor">Twoje imię / dział</label>
+                  <input id="devIdeaAuthor" type="text" placeholder="np. Marek / Sprzedaż B2B" class="w-full h-9 px-2.5 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1" for="devIdeaArea">Obszar portalu</label>
+                  <select id="devIdeaArea" class="w-full h-9 px-2.5 rounded-[6px] border border-slate-300 bg-white font-medium focus:outline-none focus:border-[#F58220]">
+                    <option value="Ścieżka zamówienia">Ścieżka zamówienia / Koszyk</option>
+                    <option value="Katalog i filtry">Katalog, wyszukiwarka i filtry</option>
+                    <option value="Karta produktu (PDP)">Karta produktu (PDP)</option>
+                    <option value="Strefa B2B / GUS / ERP">Strefa B2B / GUS / Eksport ERP</option>
+                    <option value="Widok mobilny RWD">Widok mobilny / Tablet RWD</option>
+                    <option value="Nowa funkcjonalność">Nowa funkcjonalność</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1" for="devIdeaText">Opis pomysłu lub sugestii *</label>
+                <textarea id="devIdeaText" rows="2" required placeholder="Napisz, co warto dodać, uprościć lub rozbudować w kolejnej iteracji..." class="w-full p-2.5 rounded-[6px] border border-slate-300 bg-white focus:outline-none focus:border-[#F58220]"></textarea>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500">Zapisuje się w lokalnej bazie testowej</span>
+                <button type="submit" class="px-4 py-2 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs uppercase transition">
+                  + Dodaj pomysł
+                </button>
+              </div>
+            </form>
+
+            <div class="lg:col-span-7 bg-white p-4 rounded-[8px] border border-slate-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <div class="font-display font-extrabold text-sm text-slate-900">
+                  📋 Zebrane pomysły i uwagi rozwojowe (<span id="devIdeasCount">0</span>)
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyDevIdeasToClipboard()" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+                    📋 Kopiuj listę pomysłów
+                  </button>
+                  <button type="button" onclick="clearDevIdeas()" class="text-[11px] font-bold text-rose-600 hover:underline">
+                    Wyczyść
+                  </button>
+                </div>
+              </div>
+              <div id="devIdeasList" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div>
+              <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
+            </div>
+            <div>
+              Wersja prototypu: <strong class="font-mono text-slate-900">v1.14 (Build #14)</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <!-- ====================================================================
            DOLNY PASEK NAWIGACJI POD KCIUKIEM (SMARTFONY <= 539px szerokości kontenera)
@@ -1890,6 +1977,7 @@ MM-ESP-PRO;1</textarea>
     // 4. STAN GLOBALNY INTERFEJSU
     // ------------------------------------------------------------------------
     const app = {
+      version: 'v1.14',            // Numeracja kolejnych wydań prototypu testowego
       store: 'megamedia',          // 'megamedia' | 'megamajster'
       viewport: 'auto',            // 'auto' | '1440' | '1280' | '820' | '390'
       nettoMode: false,            // false = Brutto, true = Netto (przelicza na żywo oba sklepy!)
@@ -4009,9 +4097,22 @@ MM-ESP-PRO;1</textarea>
       document.getElementById('cartGrandTotal').textContent = fmtPLN(shownTotal);
     }
 
+    function hideComparisonOnCheckoutOrCart() {
+      const bar = document.getElementById('compareStickyBar');
+      if (bar) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+      const modalCmp = document.getElementById('modalCompare');
+      if (modalCmp && !modalCmp.classList.contains('hidden')) {
+        closeModals();
+      }
+    }
+
     function openCartDrawer() {
       closeAllegroCategoriesMenu();
       closeHeaderPopovers();
+      hideComparisonOnCheckoutOrCart();
       updateCartUI();
       document.getElementById('cartOverlay').classList.remove('hidden');
       document.getElementById('sharedCartDrawer').classList.remove('translate-x-full');
@@ -4037,6 +4138,7 @@ MM-ESP-PRO;1</textarea>
       closeCartDrawer();
       closeAllegroCategoriesMenu();
       closeHeaderPopovers();
+      hideComparisonOnCheckoutOrCart();
 
       if (preferredPayment) {
         if (preferredPayment.toLowerCase().includes('blik')) app.checkout.paymentMethod = 'blik';
@@ -4052,6 +4154,7 @@ MM-ESP-PRO;1</textarea>
     }
 
     function goToCheckoutStep(targetStep) {
+      hideComparisonOnCheckoutOrCart();
       app.checkout.step = Math.max(1, Math.min(6, targetStep));
       renderCheckoutPage();
       renderBreadcrumbs();
@@ -4345,6 +4448,108 @@ MM-ESP-PRO;1</textarea>
         sessionStorage.setItem('megamedia_temp_orders_v1', JSON.stringify(app.tempOrdersDb));
       } catch (e) {}
       updateDemoOrdersCounters();
+    }
+
+    const DEV_IDEAS_STORAGE_KEY = 'megamedia_dev_ideas_v1';
+
+    function getDevIdeasList() {
+      try {
+        const raw = localStorage.getItem(DEV_IDEAS_STORAGE_KEY);
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDevIdeasList(list) {
+      try {
+        localStorage.setItem(DEV_IDEAS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function initDevIdeasPanel() {
+      renderDevIdeasList();
+    }
+
+    function submitDevIdea(ev) {
+      if (ev) ev.preventDefault();
+      const authorInp = document.getElementById('devIdeaAuthor');
+      const areaSel = document.getElementById('devIdeaArea');
+      const textInp = document.getElementById('devIdeaText');
+      const text = (textInp?.value || '').trim();
+      if (!text) return;
+
+      const list = getDevIdeasList();
+      list.unshift({
+        id: 'IDEA-' + Date.now(),
+        createdAt: new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        author: (authorInp?.value || '').trim() || 'Tester',
+        area: areaSel?.value || 'Nowa funkcjonalność',
+        storeContext: app.store,
+        viewportContext: app.viewport,
+        text
+      });
+      saveDevIdeasList(list);
+      if (textInp) textInp.value = '';
+      renderDevIdeasList();
+      showToast('Zapisano pomysł w panelu rozwojowym!');
+    }
+
+    function deleteDevIdea(ideaId) {
+      const list = getDevIdeasList().filter(x => x.id !== ideaId);
+      saveDevIdeasList(list);
+      renderDevIdeasList();
+    }
+
+    function clearDevIdeas() {
+      saveDevIdeasList([]);
+      renderDevIdeasList();
+      showToast('Wyczyszczono listę pomysłów');
+    }
+
+    function copyDevIdeasToClipboard() {
+      const list = getDevIdeasList();
+      if (!list.length) {
+        showToast('Lista pomysłów jest pusta');
+        return;
+      }
+      const formatted = list.map((it, idx) =>
+        `${idx + 1}. [${it.area}] (${it.author}, ${it.createdAt}, widok: ${it.storeContext}/${it.viewportContext}): ${it.text}`
+      ).join('\n');
+      navigator.clipboard?.writeText(formatted);
+      showToast('Skopiowano wszystkie zebrane pomysły do schowka!');
+    }
+
+    function renderDevIdeasList() {
+      const list = getDevIdeasList();
+      const cntEl = document.getElementById('devIdeasCount');
+      const boxEl = document.getElementById('devIdeasList');
+      if (cntEl) cntEl.textContent = list.length;
+      if (!boxEl) return;
+
+      if (!list.length) {
+        boxEl.innerHTML = `
+          <div class="p-4 rounded-[6px] bg-slate-50 border border-dashed border-slate-300 text-center text-slate-500 text-xs">
+            Brak zapisanych uwag. Dodaj pierwszy pomysł obok, aby przekazać go do dalszych prac rozwojowych.
+          </div>
+        `;
+        return;
+      }
+
+      boxEl.innerHTML = list.map(it => `
+        <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-200/90 flex items-start justify-between gap-2">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+              <span class="px-1.5 py-0.5 rounded bg-orange-100 text-[#F58220] font-extrabold">${escapeXml(it.area)}</span>
+              <strong class="text-slate-800">${escapeXml(it.author)}</strong>
+              <span class="text-slate-400">• ${escapeXml(it.createdAt)} (${escapeXml(it.storeContext)})</span>
+            </div>
+            <div class="text-xs text-slate-700 leading-snug">${escapeXml(it.text)}</div>
+          </div>
+          <button type="button" onclick="deleteDevIdea('${it.id}')" class="text-slate-400 hover:text-rose-600 font-bold text-xs px-1 shrink-0" title="Usuń wpis">✕</button>
+        </div>
+      `).join('');
     }
 
     function loadDemoOrdersFromStorage() {
@@ -4765,8 +4970,8 @@ ${linesXml}
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold uppercase">
                 🗄️ Zamówienia DEMO (${orders.length})
               </span>
-              <span class="hidden md:inline font-display font-extrabold text-base text-slate-900">
-                Podgląd zamówień testowych
+              <span class="hidden md:inline font-display font-extrabold text-sm lg:text-base text-slate-900">
+                Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
               </span>
 
               <!-- Kompaktowa nawigacja po standardach wymiany danych bezpośrednio na pasku górnym -->
@@ -6236,8 +6441,11 @@ ${linesXml}
 
       const bar = document.getElementById('compareStickyBar');
       document.getElementById('compareBarCount').textContent = count;
-      bar.classList.toggle('hidden', count === 0);
-      bar.classList.toggle('flex', count > 0);
+      const inCartOrCheckout = (app.pageView === 'checkout') ||
+        !document.getElementById('sharedCartDrawer')?.classList.contains('translate-x-full');
+      const shouldShowBar = count > 0 && !inCartOrCheckout;
+      bar.classList.toggle('hidden', !shouldShowBar);
+      bar.classList.toggle('flex', shouldShowBar);
 
       document.getElementById('compareBarIcons').innerHTML = app.compare.map(id => {
         const p = findItem(id);
@@ -6433,6 +6641,7 @@ ${linesXml}
       if (initialHash === 'zamowienia-demo') {
         openDemoOrdersView();
       }
+      initDevIdeasPanel();
       updatePxReadout();
 
       if (window.ResizeObserver) {
@@ -6480,8 +6689,11 @@ ${linesXml}
           document.getElementById('searchAutocompletePanel').classList.add('hidden');
         }
       });
-    });// ============================================================================
+    });
+
+// ============================================================================
 // MODUŁ V1.14: WSPÓLNA BAZA SQL W CHMURZE (SUPABASE REST API) DLA TESTERÓW ONLINE
+// Przyczółek wymiany danych między nowym frontendem a środowiskiem SQL
 // ============================================================================
 const SUPABASE_REST_CONFIG = {
   baseRestUrl: 'https://nbukvzmtwmgtlhaincik.supabase.co/rest/v1',
@@ -6489,7 +6701,11 @@ const SUPABASE_REST_CONFIG = {
 };
 
 function getSupabasePublishableKey() {
-  try { return (localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '').trim(); } catch (e) { return ''; }
+  try {
+    return (localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '').trim();
+  } catch (e) {
+    return '';
+  }
 }
 
 function setSupabasePublishableKey(keyVal) {
@@ -6499,7 +6715,9 @@ function setSupabasePublishableKey(keyVal) {
     else localStorage.removeItem(SUPABASE_REST_CONFIG.storageKeyKey);
   } catch (e) {}
   updateSupabaseConnectionUi();
-  if (clean) pullLiveDataFromSupabaseSql(true);
+  if (clean) {
+    pullLiveDataFromSupabaseSql(true);
+  }
 }
 
 function updateSupabaseConnectionUi() {
@@ -6514,18 +6732,30 @@ function updateSupabaseConnectionUi() {
 
 async function sbRestRequest(tableName, method = 'GET', payload = null, extraQuery = '') {
   const apiKey = getSupabasePublishableKey();
-  if (!apiKey) return { ok: false, skipped: true };
+  if (!apiKey) {
+    return { ok: false, skipped: true, reason: 'NO_KEY' };
+  }
   const url = `${SUPABASE_REST_CONFIG.baseRestUrl}/${tableName}${extraQuery}`;
   const headers = {
     'Content-Type': 'application/json',
     'apikey': apiKey,
     'Authorization': `Bearer ${apiKey}`
   };
-  if (method === 'POST') headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
+  if (method === 'POST') {
+    headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
+  }
   try {
-    const resp = await fetch(url, { method, headers, body: payload ? JSON.stringify(payload) : undefined });
-    if (!resp.ok) return { ok: false, status: resp.status, error: await resp.text() };
-    return { ok: true, data: method === 'GET' ? await resp.json() : await resp.text() };
+    const resp = await fetch(url, {
+      method,
+      headers,
+      body: payload ? JSON.stringify(payload) : undefined
+    });
+    if (!resp.ok) {
+      const errText = await resp.text();
+      return { ok: false, status: resp.status, error: errText };
+    }
+    const data = method === 'GET' ? await resp.json() : await resp.text();
+    return { ok: true, data };
   } catch (err) {
     return { ok: false, error: String(err) };
   }
@@ -6533,6 +6763,7 @@ async function sbRestRequest(tableName, method = 'GET', payload = null, extraQue
 
 async function pushOrderToSupabaseSql(rec, emailObj) {
   if (!rec || !getSupabasePublishableKey()) return false;
+
   const orderRow = {
     order_number: rec.orderNumber,
     created_at_label: rec.createdAt,
@@ -6556,6 +6787,7 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     sync_status: 'SYNCED_SANDBOX',
     raw_payload: rec
   };
+
   const customerRow = {
     order_number: rec.orderNumber,
     first_name: rec.customer?.firstName || '',
@@ -6577,6 +6809,7 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     gus_fetched_at: rec.company?.gusFetchedAt || '',
     gus_request_id: rec.company?.gusRequestId || ''
   };
+
   const itemsRows = (rec.items || []).map(it => ({
     order_number: rec.orderNumber,
     product_id: it.id || '',
@@ -6593,6 +6826,7 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     addon_carry_or_kit: Boolean(rec.pricingContext?.pdpAddonsSelected?.carryOrStarterKit),
     addon_warranty_5y: Boolean(rec.pricingContext?.pdpAddonsSelected?.extendedWarranty5y)
   }));
+
   const fulfillmentRow = {
     order_number: rec.orderNumber,
     delivery_method: rec.delivery?.method || rec.deliveryMethod || '',
@@ -6607,6 +6841,7 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     payment_fee_net: Number(rec.paymentFeeNet || 0),
     payment_fee_gross: Number(rec.paymentFeeGross || 0)
   };
+
   const emailRows = (rec.emailDispatchLog || []).map(log => ({
     order_number: rec.orderNumber,
     recipient_email: log.recipient || 'biuro@megamedia.pl',
@@ -6617,8 +6852,10 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     sent_at: log.sentAt || '',
     subject: log.subject || (emailObj ? emailObj.subject : '')
   }));
+
   const resOrder = await sbRestRequest('orders', 'POST', orderRow);
   if (!resOrder.ok) return false;
+
   await Promise.all([
     sbRestRequest('order_customers', 'POST', customerRow),
     sbRestRequest('order_fulfillment_payments', 'POST', fulfillmentRow),
@@ -6630,16 +6867,18 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
 
 async function pushIdeaToSupabaseSql(ideaObj) {
   if (!ideaObj || !getSupabasePublishableKey()) return false;
-  return (await sbRestRequest('dev_ideas', 'POST', {
+  const row = {
     idea_id: ideaObj.id,
     created_at_label: ideaObj.createdAt,
     author: ideaObj.author,
     area: ideaObj.area,
     store_context: ideaObj.storeContext,
     viewport_context: ideaObj.viewportContext,
-    app_version: 'v1.14',
+    app_version: app.version || 'v1.14',
     idea_text: ideaObj.text
-  })).ok;
+  };
+  const res = await sbRestRequest('dev_ideas', 'POST', row);
+  return res.ok;
 }
 
 async function pullLiveDataFromSupabaseSql(notifyUser = false) {
@@ -6649,21 +6888,24 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
   }
   const ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&order=created_at.desc&limit=50');
   if (ordersRes.ok && Array.isArray(ordersRes.data)) {
-    const mapped = ordersRes.data.map(row => (row.raw_payload && typeof row.raw_payload === 'object')
-      ? { ...row.raw_payload, status: row.status || row.raw_payload.status || 'NOWE_DEMO' }
-      : {
-          orderNumber: row.order_number,
-          createdAt: row.created_at_label || row.created_at,
-          status: row.status || 'NOWE_DEMO',
-          authMode: row.auth_mode || 'guest',
-          customerType: row.customer_type || 'private',
-          customer: { firstName: 'Klient', lastName: 'SQL', email: '-', phone: '-', street: '-', postalCode: '-', city: '-' },
-          deliveryMethod: 'courier',
-          paymentMethod: 'blik',
-          items: [],
-          totalGross: Number(row.total_gross || 0),
-          totalNet: Number(row.total_net || 0)
-        });
+    const mapped = ordersRes.data.map(row => {
+      if (row.raw_payload && typeof row.raw_payload === 'object') {
+        return { ...row.raw_payload, status: row.status || row.raw_payload.status || 'NOWE_DEMO' };
+      }
+      return {
+        orderNumber: row.order_number,
+        createdAt: row.created_at_label || row.created_at,
+        status: row.status || 'NOWE_DEMO',
+        authMode: row.auth_mode || 'guest',
+        customerType: row.customer_type || 'private',
+        customer: { firstName: 'Klient', lastName: 'SQL', email: '-', phone: '-', street: '-', postalCode: '-', city: '-' },
+        deliveryMethod: 'courier',
+        paymentMethod: 'blik',
+        items: [],
+        totalGross: Number(row.total_gross || 0),
+        totalNet: Number(row.total_net || 0)
+      };
+    });
     if (mapped.length > 0) {
       app.tempOrdersDb = mapped;
       syncDemoOrdersStorage();
@@ -6675,6 +6917,7 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
   }
 }
 
+// Podpinamy automatyczny zapis do Supabase SQL po złożeniu zamówienia
 const _origSaveOrderToTempDb = saveOrderToTempDb;
 saveOrderToTempDb = function(record) {
   _origSaveOrderToTempDb(record);
@@ -6683,6 +6926,7 @@ saveOrderToTempDb = function(record) {
   });
 };
 
+// Podpinamy automatyczny zapis nowego pomysłu do tabeli SQL dev_ideas
 const _origSubmitDevIdea = submitDevIdea;
 submitDevIdea = function(ev) {
   _origSubmitDevIdea(ev);
@@ -6690,6 +6934,7 @@ submitDevIdea = function(ev) {
   if (latest) pushIdeaToSupabaseSql(latest);
 };
 
+// Wstrzykujemy pasek podłączenia klucza Publishable / anon do panelu testowego i bazy DEMO
 function injectSupabaseKeyBar() {
   const sandboxSec = document.getElementById('devFeedbackAndSandboxSection');
   if (sandboxSec && !document.getElementById('supabaseSqlConnectBar')) {
@@ -6702,10 +6947,29 @@ function injectSupabaseKeyBar() {
         <div class="font-mono text-[10px] text-slate-300 truncate">Endpoint SQL: ${SUPABASE_REST_CONFIG.baseRestUrl}</div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <input id="sbPublishableKeyInput" type="password" value="${getSupabasePublishableKey()}" placeholder="Wklej Publishable key lub anon key..." class="h-8 w-56 sm:w-64 px-2.5 rounded bg-slate-800 border border-slate-600 text-white text-xs font-mono focus:outline-none focus:border-[#F58220]" />
-        <button type="button" onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value); showToast('Zapisano klucz bazy SQL w przeglądarce!');" class="h-8 px-3 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-xs transition">Połącz z bazą SQL</button>
-        <button type="button" onclick="pullLiveDataFromSupabaseSql(true)" class="h-8 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">↻ Odśwież z chmury</button>
-      </div>`;
+        <input
+          id="sbPublishableKeyInput"
+          type="password"
+          value="${getSupabasePublishableKey()}"
+          placeholder="Wklej Publishable key lub anon key..."
+          class="h-8 w-56 sm:w-64 px-2.5 rounded bg-slate-800 border border-slate-600 text-white text-xs font-mono focus:outline-none focus:border-[#F58220]"
+        />
+        <button
+          type="button"
+          onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value); showToast('Zapisano klucz bazy SQL w przeglądarce!');"
+          class="h-8 px-3 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-xs transition"
+        >
+          Połącz z bazą SQL
+        </button>
+        <button
+          type="button"
+          onclick="pullLiveDataFromSupabaseSql(true)"
+          class="h-8 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition"
+        >
+          ↻ Odśwież z chmury
+        </button>
+      </div>
+    `;
     sandboxSec.insertBefore(bar, sandboxSec.children[1] || null);
     updateSupabaseConnectionUi();
   }
@@ -6713,8 +6977,11 @@ function injectSupabaseKeyBar() {
 
 window.addEventListener('DOMContentLoaded', () => {
   injectSupabaseKeyBar();
-  if (getSupabasePublishableKey()) pullLiveDataFromSupabaseSql(false);
+  if (getSupabasePublishableKey()) {
+    pullLiveDataFromSupabaseSql(false);
+  }
 });
+
   </script>
 </body>
 </html>
