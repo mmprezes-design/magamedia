@@ -389,7 +389,7 @@
         <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Układ Allegro Standard
-          <span class="ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[10px]" title="Aktualna wersja prototypu testowego">v1.14</span>
+          <span class="ml-1 px-1.5 py-0.2 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono font-bold text-[10px]" title="Aktualna wersja prototypu testowego">v1.15</span>
         </span>
         <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700">
           <button onclick="switchStore('megamedia')" id="simStoreMM" class="px-3 py-1.5 rounded-md font-semibold transition bg-[#F58220] text-white">
@@ -1004,7 +1004,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
-                🧪 Środowisko Testowe • Wersja v1.14 (Build #14 • 28.11.2026)
+                🧪 Środowisko Testowe • Wersja v1.15 (Build #15 • 28.11.2026)
               </div>
               <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
                 Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
@@ -1080,7 +1080,7 @@
               <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
             </div>
             <div>
-              Wersja prototypu: <strong class="font-mono text-slate-900">v1.14 (Build #14)</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+              Wersja prototypu: <strong class="font-mono text-slate-900">v1.15 (Build #15)</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
             </div>
           </div>
         </section>
@@ -1977,7 +1977,7 @@ MM-ESP-PRO;1</textarea>
     // 4. STAN GLOBALNY INTERFEJSU
     // ------------------------------------------------------------------------
     const app = {
-      version: 'v1.14',            // Numeracja kolejnych wydań prototypu testowego
+      version: 'v1.15',            // Numeracja kolejnych wydań prototypu testowego
       store: 'megamedia',          // 'megamedia' | 'megamajster'
       viewport: 'auto',            // 'auto' | '1440' | '1280' | '820' | '390'
       nettoMode: false,            // false = Brutto, true = Netto (przelicza na żywo oba sklepy!)
@@ -6692,42 +6692,338 @@ ${linesXml}
     });
 
 // ============================================================================
-// MODUŁ V1.14: WSPÓLNA BAZA SQL W CHMURZE (SUPABASE REST API) DLA TESTERÓW ONLINE
-// Przyczółek wymiany danych między nowym frontendem a środowiskiem SQL
+// MODUŁ V1.15: WSPÓLNA BAZA SQL W CHMURZE (SUPABASE REST API) DLA TESTERÓW ONLINE
+// Pełna obsługa kluczy sb_publishable_ oraz eyJ (anon), auto-czyszczenie .env.local,
+// szeroki panel klucza z inspektorem długości i weryfikacją HTTP 200 OK na żywo
 // ============================================================================
 const SUPABASE_REST_CONFIG = {
   baseRestUrl: 'https://nbukvzmtwmgtlhaincik.supabase.co/rest/v1',
   storageKeyKey: 'megamedia_supabase_publishable_key_v1'
 };
 
+const sbSqlRuntimeState = {
+  status: 'idle', // 'idle' | 'testing' | 'connected' | 'error'
+  lastHttpStatus: null,
+  lastErrorText: '',
+  lastErrorCode: '',
+  lastSyncTime: '',
+  cloudOrdersCount: 0,
+  cloudIdeasCount: 0,
+  keyMasked: false,
+  needsRlsFix: false
+};
+
+const SUPABASE_RLS_REPAIR_SQL = `-- Skrypt naprawczy uprawnień dla środowiska testowego Megamedia (wklej w Supabase -> SQL Editor -> Run)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+
+DO $$
+DECLARE
+  t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['orders','order_customers','order_items','order_fulfillment_payments','order_email_logs','dev_ideas']
+  LOOP
+    IF to_regclass('public.' || t) IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
+      EXECUTE format('DROP POLICY IF EXISTS "allow_anon_all_%s" ON public.%I;', t, t);
+      EXECUTE format('CREATE POLICY "allow_anon_all_%s" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);', t, t);
+    END IF;
+  END LOOP;
+END $$;`;
+
+function sanitizeSupabaseKey(rawInput) {
+  if (!rawInput) return '';
+  let s = String(rawInput).trim();
+
+  // 1. Wyciągnij klucz sb_publishable_... nawet jeśli wklejono cały plik .env.local
+  const pubMatch = s.match(/sb_publishable_[A-Za-z0-9_-]+/);
+  if (pubMatch) return pubMatch[0];
+
+  // 2. Wyciągnij klasyczny klucz JWT anon (eyJ...) z .env.local lub ze zmiennej
+  const jwtMatch = s.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+  if (jwtMatch) return jwtMatch[0];
+
+  // 3. Wykryj omyłkowo wklejony klucz prywatny sb_secret_...
+  const secMatch = s.match(/sb_secret_[A-Za-z0-9_-]+/);
+  if (secMatch) return secMatch[0];
+
+  // 4. Ogólne czyszczenie prefiksów NAZWA_ZMIENNEJ=, cudzysłowów i białych znaków
+  if (s.includes('=')) {
+    const lines = s.split(/\r?\n/);
+    const keyLine = lines.find(l => /KEY\s*=/i.test(l)) || lines[lines.length - 1];
+    const eqIdx = keyLine.indexOf('=');
+    if (eqIdx !== -1) {
+      s = keyLine.slice(eqIdx + 1).trim();
+    }
+  }
+  s = s.replace(/^["'`]+|["'`]+$/g, '').replace(/\s+/g, '');
+  return s;
+}
+
+function inspectSupabaseKeyInfo(keyStr) {
+  const k = String(keyStr || '').trim();
+  if (!k) {
+    return {
+      validFormat: false,
+      kind: 'empty',
+      label: 'Brak wklejonego klucza',
+      warning: '',
+      preview: '—',
+      length: 0
+    };
+  }
+  const preview = k.length > 22
+    ? `${k.slice(0, 18)}…${k.slice(-5)}`
+    : k;
+
+  if (k.startsWith('sb_secret_')) {
+    return {
+      validFormat: false,
+      kind: 'secret',
+      label: '⛔ Wykryto klucz prywatny sb_secret_ (nie używaj go na stronie publicznej!)',
+      warning: 'Wklej klucz publiczny zaczynający się od sb_publishable_... albo klasyczny anon (eyJ...).',
+      preview,
+      length: k.length
+    };
+  }
+
+  if (k.startsWith('sb_publishable_')) {
+    const tooShort = k.length < 40;
+    return {
+      validFormat: !tooShort,
+      kind: 'publishable',
+      label: 'Nowy klucz Publishable (sb_publishable_...)',
+      warning: tooShort
+        ? `Uwaga: klucz ma tylko ${k.length} znaków (pełny klucz sb_publishable_ ma zwykle ok. 46 znaków). Sprawdź, czy końcówka nie została ucięta przy kopiowaniu z okienka .env.local!`
+        : '',
+      preview,
+      length: k.length
+    };
+  }
+
+  if (k.startsWith('eyJ')) {
+    const parts = k.split('.');
+    const tooShort = parts.length !== 3 || k.length < 140;
+    return {
+      validFormat: !tooShort,
+      kind: 'jwt_anon',
+      label: 'Klasyczny klucz Legacy anon JWT (eyJ...)',
+      warning: tooShort
+        ? `Uwaga: klucz JWT wygląda na niepełny (${k.length} znaków, segmentów: ${parts.length}/3). Skopiuj go przyciskiem Copy w Project Settings -> API Keys.`
+        : '',
+      preview,
+      length: k.length
+    };
+  }
+
+  return {
+    validFormat: false,
+    kind: 'unknown',
+    label: 'Nierozpoznany format klucza',
+    warning: 'Prawidłowy klucz z Supabase powinien zaczynać się od sb_publishable_... (ok. 46 znaków) lub eyJ... (ok. 208 znaków).',
+    preview,
+    length: k.length
+  };
+}
+
 function getSupabasePublishableKey() {
   try {
-    return (localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '').trim();
+    const raw = localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '';
+    const cleaned = sanitizeSupabaseKey(raw);
+    if (cleaned !== raw && cleaned) {
+      localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, cleaned);
+    }
+    return cleaned;
   } catch (e) {
     return '';
   }
 }
 
-function setSupabasePublishableKey(keyVal) {
-  const clean = String(keyVal || '').trim();
+async function setSupabasePublishableKey(rawVal) {
+  const cleaned = sanitizeSupabaseKey(rawVal);
+  const inp = document.getElementById('sbPublishableKeyInput');
+  if (inp) inp.value = cleaned;
+
+  const info = inspectSupabaseKeyInfo(cleaned);
+  if (info.kind === 'secret') {
+    sbSqlRuntimeState.status = 'error';
+    sbSqlRuntimeState.lastErrorText = info.warning;
+    updateSupabaseConnectionUi();
+    showToast('Nie zapisano: użyj klucza sb_publishable_ zamiast sb_secret_!');
+    return;
+  }
+
   try {
-    if (clean) localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, clean);
+    if (cleaned) localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, cleaned);
     else localStorage.removeItem(SUPABASE_REST_CONFIG.storageKeyKey);
   } catch (e) {}
-  updateSupabaseConnectionUi();
-  if (clean) {
-    pullLiveDataFromSupabaseSql(true);
+
+  if (!cleaned) {
+    sbSqlRuntimeState.status = 'idle';
+    sbSqlRuntimeState.lastErrorText = '';
+    sbSqlRuntimeState.lastHttpStatus = null;
+    updateSupabaseConnectionUi();
+    showToast('Wyczyszczono klucz bazy SQL — aktywny tryb lokalny');
+    return;
   }
+
+  await pullLiveDataFromSupabaseSql(true);
+}
+
+function clearSupabasePublishableKey() {
+  setSupabasePublishableKey('');
+}
+
+function toggleSupabaseKeyMask() {
+  sbSqlRuntimeState.keyMasked = !sbSqlRuntimeState.keyMasked;
+  const inp = document.getElementById('sbPublishableKeyInput');
+  const btn = document.getElementById('sbToggleMaskBtn');
+  if (inp) inp.type = sbSqlRuntimeState.keyMasked ? 'password' : 'text';
+  if (btn) btn.textContent = sbSqlRuntimeState.keyMasked ? '👁️ Pokaż' : '🙈 Ukryj';
+}
+
+function copySupabaseRlsRepairSql() {
+  navigator.clipboard?.writeText(SUPABASE_RLS_REPAIR_SQL);
+  showToast('Skopiowano skrypt naprawczy SQL! Wklej go w Supabase -> SQL Editor i kliknij Run.');
+}
+
+function handleLiveKeyInputPreview(val) {
+  const cleaned = sanitizeSupabaseKey(val);
+  renderSupabaseKeyInspector(cleaned);
+}
+
+function renderSupabaseKeyInspector(keyVal) {
+  const box = document.getElementById('sbKeyInspectorLine');
+  if (!box) return;
+  const info = inspectSupabaseKeyInfo(keyVal);
+  if (info.kind === 'empty') {
+    box.innerHTML = `<span class="text-slate-400">Możesz wkleić sam klucz <code class="text-amber-300">sb_publishable_...</code> (lub <code class="text-amber-300">eyJ...</code>), a nawet całą zawartość ramki <code class="text-slate-200">.env.local</code> z Supabase — system sam wytnie czysty klucz.</span>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="text-slate-300">Format: <strong class="${info.validFormat ? 'text-emerald-300' : 'text-amber-300'}">${escapeXml(info.label)}</strong></span>
+      <span class="text-slate-400">•</span>
+      <span class="text-slate-300">Długość: <strong class="font-mono text-white">${info.length} zn.</strong></span>
+      <span class="text-slate-400">•</span>
+      <span class="text-slate-300">Podgląd: <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono">${escapeXml(info.preview)}</code></span>
+    </div>
+    ${info.warning ? `<div class="mt-1 text-amber-300 font-semibold">⚠️ ${escapeXml(info.warning)}</div>` : ''}
+  `;
 }
 
 function updateSupabaseConnectionUi() {
-  const hasKey = Boolean(getSupabasePublishableKey());
+  const currentKey = getSupabasePublishableKey();
   const badge = document.getElementById('sbSqlConnectionBadge');
-  if (badge) {
-    badge.textContent = hasKey
-      ? '🟢 Połączono z bazą SQL (Supabase REST)'
-      : '🟡 Tryb lokalny + gotowy adres REST (wklej klucz Publishable / anon)';
+  const diagBox = document.getElementById('sbSqlDiagnosticBanner');
+  const topPill = document.getElementById('demoTopSqlStatusPill');
+
+  renderSupabaseKeyInspector(currentKey);
+
+  let badgeHtml = '';
+  let badgeClass = 'font-bold text-sm ';
+  let pillHtml = '';
+
+  if (!currentKey || sbSqlRuntimeState.status === 'idle') {
+    badgeClass += 'text-amber-300';
+    badgeHtml = '⚪ Tryb lokalny — wklej klucz z Supabase i kliknij „Połącz i przetestuj SQL”';
+    pillHtml = '⚪ SQL: Tryb lokalny (kliknij, aby podłączyć)';
+  } else if (sbSqlRuntimeState.status === 'testing') {
+    badgeClass += 'text-sky-300';
+    badgeHtml = '⏳ Trwa weryfikacja połączenia z bazą SQL w Supabase...';
+    pillHtml = '⏳ SQL: Sprawdzanie...';
+  } else if (sbSqlRuntimeState.status === 'connected') {
+    badgeClass += 'text-emerald-400';
+    badgeHtml = `🟢 Połączono i zweryfikowano z bazą SQL (HTTP 200 OK) • Zamówienia w SQL: ${sbSqlRuntimeState.cloudOrdersCount} • Pomysły w SQL: ${sbSqlRuntimeState.cloudIdeasCount}`;
+    pillHtml = `🟢 SQL Chmura OK (${sbSqlRuntimeState.cloudOrdersCount} zam.)`;
+  } else {
+    badgeClass += 'text-rose-400';
+    badgeHtml = `🔴 Błąd połączenia z bazą SQL ${sbSqlRuntimeState.lastHttpStatus ? '(HTTP ' + sbSqlRuntimeState.lastHttpStatus + ')' : ''}`;
+    pillHtml = `🔴 SQL: Błąd ${sbSqlRuntimeState.lastHttpStatus || ''} (sprawdź na dole)`;
   }
+
+  if (badge) {
+    badge.className = badgeClass;
+    badge.textContent = badgeHtml;
+  }
+  if (topPill) {
+    topPill.textContent = pillHtml;
+  }
+
+  if (diagBox) {
+    if (sbSqlRuntimeState.status === 'connected') {
+      diagBox.className = 'p-2.5 rounded-[6px] bg-emerald-950/60 border border-emerald-700/70 text-emerald-200 text-[11px] flex flex-wrap items-center justify-between gap-2';
+      diagBox.innerHTML = `
+        <span>✅ Połączenie z tabelami SQL działa prawidłowo! Ostatnia synchronizacja: <strong class="font-mono">${sbSqlRuntimeState.lastSyncTime || 'teraz'}</strong>. Wszystkie nowe zamówienia i pomysły zapisują się bezpośrednio w Supabase.</span>
+      `;
+    } else if (sbSqlRuntimeState.status === 'error') {
+      diagBox.className = 'p-3 rounded-[6px] bg-rose-950/70 border border-rose-700 text-rose-100 text-[11px] space-y-2';
+      diagBox.innerHTML = `
+        <div class="font-bold text-rose-300">❌ Diagnoza odpowiedzi z serwera Supabase:</div>
+        <div class="font-mono bg-slate-950/70 p-2 rounded border border-rose-800/70 text-rose-200 whitespace-pre-wrap">${escapeXml(sbSqlRuntimeState.lastErrorText || 'Nieznany błąd połączenia')}</div>
+        ${sbSqlRuntimeState.needsRlsFix ? `
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-amber-200">Wskazówka: Klucz działa, ale baza wymaga nadania uprawnień odczytu/zapisu dla roli publicznej (RLS / GRANT).</span>
+            <button type="button" onclick="copySupabaseRlsRepairSql()" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition">
+              📋 Kopiuj skrypt naprawczy SQL (do SQL Editor)
+            </button>
+          </div>
+        ` : `
+          <div class="text-slate-300">
+            💡 <strong>Jak pobrać pełny klucz bez ucinania znaków:</strong> W panelu Supabase wejdź w lewym menu w <strong>Project Settings (koło zębate) → API Keys</strong> i kliknij przycisk <strong>Copy</strong> obok klucza <code>Publishable key</code> (<code>sb_publishable_...</code>) lub w zakładce <em>Legacy API keys</em> obok klucza <code>anon public</code> (<code>eyJ...</code>). Następnie wklej go powyżej i kliknij <strong>Połącz i przetestuj SQL</strong>.
+          </div>
+        `}
+      `;
+    } else {
+      diagBox.className = 'hidden';
+      diagBox.innerHTML = '';
+    }
+  }
+}
+
+function buildSupabaseHeaders(apiKey, method, includeBearer) {
+  const headers = {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+    'apikey': apiKey
+  };
+  if (includeBearer) {
+    headers['Authorization'] = `Bearer ${apiKey}`;
+  }
+  if (method === 'POST') {
+    headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
+  } else if (method === 'PATCH') {
+    headers['Prefer'] = 'return=representation';
+  }
+  return headers;
+}
+
+function formatSupabaseErrorExplanation(status, rawErrText, apiKey) {
+  let parsed = null;
+  try { parsed = JSON.parse(rawErrText); } catch (e) {}
+  const msg = (parsed && (parsed.message || parsed.error_description || parsed.error)) || rawErrText || `HTTP ${status}`;
+  const code = (parsed && parsed.code) || '';
+  const hint = (parsed && parsed.hint) || '';
+
+  sbSqlRuntimeState.needsRlsFix = false;
+
+  if (code === '42501' || /row-level security|permission denied/i.test(msg)) {
+    sbSqlRuntimeState.needsRlsFix = true;
+    return `Brak uprawnień tabeli SQL (${code || status}): ${msg}. Kliknij poniżej „Kopiuj skrypt naprawczy SQL” i uruchom go w Supabase -> SQL Editor.`;
+  }
+  if (status === 401) {
+    const info = inspectSupabaseKeyInfo(apiKey);
+    let extra = '';
+    if (info.kind === 'publishable' && info.length < 40) {
+      extra = ` [Wklejony klucz ma tylko ${info.length} znaków — wygląda na ucięty przy kopiowaniu!]`;
+    }
+    return `Odrzucono klucz API (HTTP 401): ${msg}${hint ? ' (' + hint + ')' : ''}.${extra}`;
+  }
+  if (status === 404 || code === '42P01' || code === 'PGRST205') {
+    return `Nie znaleziono tabeli w bazie SQL (${code || 'HTTP 404'}): ${msg}. Upewnij się, że w Supabase -> SQL Editor wykonano skrypt tworzący tabele (orders, dev_ideas itd.).`;
+  }
+  return `Kod HTTP ${status}${code ? ' (' + code + ')' : ''}: ${msg}${hint ? ' — ' + hint : ''}`;
 }
 
 async function sbRestRequest(tableName, method = 'GET', payload = null, extraQuery = '') {
@@ -6735,29 +7031,54 @@ async function sbRestRequest(tableName, method = 'GET', payload = null, extraQue
   if (!apiKey) {
     return { ok: false, skipped: true, reason: 'NO_KEY' };
   }
+
   const url = `${SUPABASE_REST_CONFIG.baseRestUrl}/${tableName}${extraQuery}`;
-  const headers = {
-    'Content-Type': 'application/json',
-    'apikey': apiKey,
-    'Authorization': `Bearer ${apiKey}`
-  };
-  if (method === 'POST') {
-    headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
-  }
+  const isJwtKey = apiKey.startsWith('eyJ');
+
+  // Dla nowego klucza sb_publishable_ NIE wysyłamy nagłówka Authorization: Bearer (bo nie jest tokenem JWT!).
+  // Dla klasycznego klucza eyJ... wysyłamy zarówno apikey, jak i Authorization: Bearer.
+  const primaryIncludeBearer = isJwtKey;
+
   try {
-    const resp = await fetch(url, {
+    let resp = await fetch(url, {
       method,
-      headers,
+      headers: buildSupabaseHeaders(apiKey, method, primaryIncludeBearer),
       body: payload ? JSON.stringify(payload) : undefined
     });
+
+    // Automatyczny fallback: jeśli sb_publishable_ bez Bearer zwróci 401, sprawdzamy również wariant z Bearer
+    if (resp.status === 401 && !isJwtKey) {
+      const retryResp = await fetch(url, {
+        method,
+        headers: buildSupabaseHeaders(apiKey, method, true),
+        body: payload ? JSON.stringify(payload) : undefined
+      });
+      if (retryResp.ok) {
+        resp = retryResp;
+      }
+    }
+
     if (!resp.ok) {
       const errText = await resp.text();
-      return { ok: false, status: resp.status, error: errText };
+      return {
+        ok: false,
+        status: resp.status,
+        error: errText,
+        friendlyError: formatSupabaseErrorExplanation(resp.status, errText, apiKey)
+      };
     }
-    const data = method === 'GET' ? await resp.json() : await resp.text();
-    return { ok: true, data };
+
+    const text = await resp.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : []; } catch (e) { data = text; }
+    return { ok: true, status: resp.status, data };
   } catch (err) {
-    return { ok: false, error: String(err) };
+    return {
+      ok: false,
+      status: 0,
+      error: String(err),
+      friendlyError: `Błąd sieci lub połączenia przeglądarki z ${SUPABASE_REST_CONFIG.baseRestUrl}: ${String(err)}`
+    };
   }
 }
 
@@ -6854,7 +7175,14 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
   }));
 
   const resOrder = await sbRestRequest('orders', 'POST', orderRow);
-  if (!resOrder.ok) return false;
+  if (!resOrder.ok) {
+    sbSqlRuntimeState.status = 'error';
+    sbSqlRuntimeState.lastHttpStatus = resOrder.status;
+    sbSqlRuntimeState.lastErrorText = resOrder.friendlyError || resOrder.error;
+    updateSupabaseConnectionUi();
+    showToast('Błąd zapisu zamówienia do SQL — sprawdź komunikat na pasku SQL');
+    return false;
+  }
 
   await Promise.all([
     sbRestRequest('order_customers', 'POST', customerRow),
@@ -6862,6 +7190,11 @@ async function pushOrderToSupabaseSql(rec, emailObj) {
     itemsRows.length ? sbRestRequest('order_items', 'POST', itemsRows) : Promise.resolve({ ok: true }),
     emailRows.length ? sbRestRequest('order_email_logs', 'POST', emailRows) : Promise.resolve({ ok: true })
   ]);
+
+  sbSqlRuntimeState.status = 'connected';
+  sbSqlRuntimeState.cloudOrdersCount += 1;
+  sbSqlRuntimeState.lastSyncTime = new Date().toLocaleTimeString('pl-PL');
+  updateSupabaseConnectionUi();
   return true;
 }
 
@@ -6874,27 +7207,120 @@ async function pushIdeaToSupabaseSql(ideaObj) {
     area: ideaObj.area,
     store_context: ideaObj.storeContext,
     viewport_context: ideaObj.viewportContext,
-    app_version: app.version || 'v1.14',
+    app_version: app.version || 'v1.15',
     idea_text: ideaObj.text
   };
   const res = await sbRestRequest('dev_ideas', 'POST', row);
-  return res.ok;
+  if (!res.ok) {
+    sbSqlRuntimeState.status = 'error';
+    sbSqlRuntimeState.lastHttpStatus = res.status;
+    sbSqlRuntimeState.lastErrorText = res.friendlyError || res.error;
+    updateSupabaseConnectionUi();
+    showToast('Nie udało się zapisać pomysłu w chmurze SQL — sprawdź pasek SQL');
+    return false;
+  }
+  sbSqlRuntimeState.status = 'connected';
+  sbSqlRuntimeState.cloudIdeasCount += 1;
+  sbSqlRuntimeState.lastSyncTime = new Date().toLocaleTimeString('pl-PL');
+  updateSupabaseConnectionUi();
+  return true;
+}
+
+async function sendTestPingToSupabaseSql() {
+  if (!getSupabasePublishableKey()) {
+    showToast('Najpierw wklej klucz z Supabase i kliknij „Połącz i przetestuj SQL”');
+    return;
+  }
+  const nowStr = new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const testIdea = {
+    id: 'TEST-SQL-' + Date.now(),
+    createdAt: nowStr,
+    author: 'System Testowy v1.15',
+    area: 'Test połączenia SQL',
+    storeContext: app.store,
+    viewportContext: app.viewport,
+    text: 'Testowy zapis połączenia ze strony GitHub Pages do tabeli dev_ideas w Supabase — zakończony sukcesem!'
+  };
+  const list = getDevIdeasList();
+  list.unshift(testIdea);
+  saveDevIdeasList(list);
+  renderDevIdeasList();
+
+  const ok = await pushIdeaToSupabaseSql(testIdea);
+  if (ok) {
+    await pullLiveDataFromSupabaseSql(false);
+    showToast('✅ Test zapisu i odczytu SQL zakończony sukcesem! Sprawdź tabelę dev_ideas w Supabase.');
+  }
+}
+
+async function syncLocalRecordsToSupabaseSql() {
+  if (!getSupabasePublishableKey()) {
+    showToast('Najpierw podłącz klucz bazy SQL z Supabase');
+    return;
+  }
+  const localOrders = app.tempOrdersDb || [];
+  const localIdeas = getDevIdeasList() || [];
+  let pushedOrders = 0;
+  let pushedIdeas = 0;
+
+  for (const ord of localOrders) {
+    const ok = await pushOrderToSupabaseSql(ord, buildCustomerThankYouEmail(ord));
+    if (ok) pushedOrders++;
+  }
+  for (const idea of localIdeas) {
+    const ok = await pushIdeaToSupabaseSql(idea);
+    if (ok) pushedIdeas++;
+  }
+  await pullLiveDataFromSupabaseSql(false);
+  showToast(`Zsynchronizowano z chmurą SQL: ${pushedOrders} zamówień i ${pushedIdeas} pomysłów!`);
 }
 
 async function pullLiveDataFromSupabaseSql(notifyUser = false) {
-  if (!getSupabasePublishableKey()) {
-    if (notifyUser) showToast('Wpisz najpierw klucz Publishable / anon z ustawień Supabase');
-    return;
+  const key = getSupabasePublishableKey();
+  if (!key) {
+    sbSqlRuntimeState.status = 'idle';
+    updateSupabaseConnectionUi();
+    if (notifyUser) showToast('Wklej najpierw klucz Publishable (sb_publishable_...) lub anon (eyJ...) z Supabase');
+    return false;
   }
-  const ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&order=created_at.desc&limit=50');
-  if (ordersRes.ok && Array.isArray(ordersRes.data)) {
-    const mapped = ordersRes.data.map(row => {
+
+  sbSqlRuntimeState.status = 'testing';
+  updateSupabaseConnectionUi();
+
+  // 1. Pobieramy zamówienia z tabeli orders (z bezpiecznym fallbackiem gdyby kolumna created_at miała inną nazwę)
+  let ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&order=created_at.desc&limit=50');
+  if (!ordersRes.ok && ordersRes.status === 400) {
+    ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&limit=50');
+  }
+
+  if (!ordersRes.ok) {
+    sbSqlRuntimeState.status = 'error';
+    sbSqlRuntimeState.lastHttpStatus = ordersRes.status;
+    sbSqlRuntimeState.lastErrorText = ordersRes.friendlyError || ordersRes.error;
+    updateSupabaseConnectionUi();
+    if (notifyUser) {
+      showToast(`Błąd połączenia SQL (${ordersRes.status || 'sieć'}) — zobacz dokładną diagnozę w pasku SQL`);
+    }
+    return false;
+  }
+
+  // 2. Pobieramy pomysły rozwojowe z tabeli dev_ideas
+  let ideasRes = await sbRestRequest('dev_ideas', 'GET', null, '?select=*&order=created_at.desc&limit=100');
+  if (!ideasRes.ok && ideasRes.status === 400) {
+    ideasRes = await sbRestRequest('dev_ideas', 'GET', null, '?select=*&limit=100');
+  }
+
+  const cloudOrders = Array.isArray(ordersRes.data) ? ordersRes.data : [];
+  const cloudIdeas = (ideasRes.ok && Array.isArray(ideasRes.data)) ? ideasRes.data : [];
+
+  if (cloudOrders.length > 0) {
+    const mappedOrders = cloudOrders.map(row => {
       if (row.raw_payload && typeof row.raw_payload === 'object') {
         return { ...row.raw_payload, status: row.status || row.raw_payload.status || 'NOWE_DEMO' };
       }
       return {
         orderNumber: row.order_number,
-        createdAt: row.created_at_label || row.created_at,
+        createdAt: row.created_at_label || row.created_at || '-',
         status: row.status || 'NOWE_DEMO',
         authMode: row.auth_mode || 'guest',
         customerType: row.customer_type || 'private',
@@ -6906,24 +7332,58 @@ async function pullLiveDataFromSupabaseSql(notifyUser = false) {
         totalNet: Number(row.total_net || 0)
       };
     });
-    if (mapped.length > 0) {
-      app.tempOrdersDb = mapped;
-      syncDemoOrdersStorage();
-      if (app.pageView === 'demoOrders') renderDemoOrdersPage();
-    }
-    if (notifyUser) showToast(`Pobrano ${ordersRes.data.length} zamówień z bazy SQL w chmurze!`);
-  } else if (notifyUser) {
-    showToast('Sprawdź klucz Publishable / anon w Supabase (nie udało się odczytać danych)');
+    app.tempOrdersDb = mappedOrders;
+    syncDemoOrdersStorage();
+    if (app.pageView === 'demoOrders') renderDemoOrdersPage();
   }
+
+  if (cloudIdeas.length > 0) {
+    const mappedIdeas = cloudIdeas.map(r => ({
+      id: r.idea_id || ('IDEA-SQL-' + (r.id || Math.random())),
+      createdAt: r.created_at_label || r.created_at || '-',
+      author: r.author || 'Tester',
+      area: r.area || 'Nowa funkcjonalność',
+      storeContext: r.store_context || 'megamedia',
+      viewportContext: r.viewport_context || 'auto',
+      text: r.idea_text || ''
+    }));
+    saveDevIdeasList(mappedIdeas);
+    renderDevIdeasList();
+  }
+
+  sbSqlRuntimeState.status = 'connected';
+  sbSqlRuntimeState.lastHttpStatus = 200;
+  sbSqlRuntimeState.lastErrorText = '';
+  sbSqlRuntimeState.cloudOrdersCount = cloudOrders.length;
+  sbSqlRuntimeState.cloudIdeasCount = cloudIdeas.length;
+  sbSqlRuntimeState.lastSyncTime = new Date().toLocaleTimeString('pl-PL');
+  updateSupabaseConnectionUi();
+
+  if (notifyUser) {
+    showToast(`🟢 Połączono z bazą SQL! Pobrano: ${cloudOrders.length} zamówień i ${cloudIdeas.length} pomysłów.`);
+  }
+  return true;
 }
 
-// Podpinamy automatyczny zapis do Supabase SQL po złożeniu zamówienia
+// Podpinamy automatyczny zapis zamówienia do Supabase SQL
 const _origSaveOrderToTempDb = saveOrderToTempDb;
 saveOrderToTempDb = function(record) {
   _origSaveOrderToTempDb(record);
   pushOrderToSupabaseSql(record, app.checkout.lastOrderEmailPreview).then(ok => {
-    if (ok) showToast(`Zapisano ${record.orderNumber} w bazie SQL (Supabase)!`);
+    if (ok) showToast(`✅ Zapisano zamówienie ${record.orderNumber} w bazie SQL (Supabase)!`);
   });
+};
+
+// Podpinamy aktualizację statusu zamówienia w widoku #zamowienia-demo również do tabeli SQL orders
+const _origUpdateDemoOrderStatus = updateDemoOrderStatus;
+updateDemoOrderStatus = function(orderNum, newStatus) {
+  _origUpdateDemoOrderStatus(orderNum, newStatus);
+  if (getSupabasePublishableKey()) {
+    const query = `?order_number=eq.${encodeURIComponent(orderNum)}`;
+    sbRestRequest('orders', 'PATCH', { status: newStatus }, query).then(res => {
+      if (res.ok) showToast(`Zaktualizowano status ${orderNum} -> ${newStatus} w bazie SQL!`);
+    });
+  }
 };
 
 // Podpinamy automatyczny zapis nowego pomysłu do tabeli SQL dev_ideas
@@ -6931,44 +7391,140 @@ const _origSubmitDevIdea = submitDevIdea;
 submitDevIdea = function(ev) {
   _origSubmitDevIdea(ev);
   const latest = getDevIdeasList()[0];
-  if (latest) pushIdeaToSupabaseSql(latest);
+  if (latest && getSupabasePublishableKey()) {
+    pushIdeaToSupabaseSql(latest).then(ok => {
+      if (ok) showToast('✅ Zapisano pomysł również we wspólnej bazie SQL (dev_ideas)!');
+    });
+  }
 };
 
-// Wstrzykujemy pasek podłączenia klucza Publishable / anon do panelu testowego i bazy DEMO
+// Dodajemy szybki wskaźnik statusu SQL również na górze widoku #zamowienia-demo
+const _origRenderDemoOrdersPage = renderDemoOrdersPage;
+renderDemoOrdersPage = function() {
+  _origRenderDemoOrdersPage();
+  const container = document.getElementById('viewDemoOrders');
+  if (container && !document.getElementById('demoTopSqlQuickBar')) {
+    const quickBar = document.createElement('div');
+    quickBar.id = 'demoTopSqlQuickBar';
+    quickBar.className = 'allegro-card px-4 py-2.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 text-xs';
+    quickBar.innerHTML = `
+      <div class="flex items-center gap-2">
+        <span id="demoTopSqlStatusPill" class="font-bold text-amber-300">⚪ SQL: Sprawdzanie statusu...</span>
+        <span class="hidden sm:inline text-slate-400 font-mono text-[11px]">(${SUPABASE_REST_CONFIG.baseRestUrl})</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="pullLiveDataFromSupabaseSql(true)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-[11px] transition">
+          ↻ Odśwież z chmury SQL
+        </button>
+        <button type="button" onclick="document.getElementById('supabaseSqlConnectBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' })" class="px-2.5 py-1 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-[11px] transition">
+          ⚙️ Konfiguracja klucza SQL ↓
+        </button>
+      </div>
+    `;
+    container.insertBefore(quickBar, container.firstChild);
+    updateSupabaseConnectionUi();
+  }
+};
+
+// Wstrzykujemy szeroki, czytelny panel podłączenia klucza i diagnostyki SQL na dole strony
 function injectSupabaseKeyBar() {
   const sandboxSec = document.getElementById('devFeedbackAndSandboxSection');
   if (sandboxSec && !document.getElementById('supabaseSqlConnectBar')) {
     const bar = document.createElement('div');
     bar.id = 'supabaseSqlConnectBar';
-    bar.className = 'p-3.5 rounded-[8px] bg-slate-900 text-white border border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs';
+    bar.className = 'p-4 rounded-[8px] bg-slate-900 text-white border-2 border-slate-700 space-y-3 text-xs shadow-lg';
     bar.innerHTML = `
-      <div class="space-y-0.5 min-w-0">
-        <div id="sbSqlConnectionBadge" class="font-bold text-amber-300">🟡 Tryb lokalny + gotowy adres REST (wklej klucz Publishable / anon)</div>
-        <div class="font-mono text-[10px] text-slate-300 truncate">Endpoint SQL: ${SUPABASE_REST_CONFIG.baseRestUrl}</div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div class="space-y-0.5 min-w-0">
+          <div id="sbSqlConnectionBadge" class="font-bold text-sm text-amber-300">
+            ⚪ Tryb lokalny — wklej klucz z Supabase i kliknij „Połącz i przetestuj SQL”
+          </div>
+          <div class="font-mono text-[11px] text-slate-400 break-all">
+            Endpoint REST SQL: <span class="text-slate-200">${SUPABASE_REST_CONFIG.baseRestUrl}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onclick="sendTestPingToSupabaseSql()"
+            class="h-8 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition"
+            title="Wysyła próbny rekord do tabeli dev_ideas w Supabase, aby potwierdzić zapis w Table Editor"
+          >
+            ⚡ Wyślij wpis testowy do SQL
+          </button>
+          <button
+            type="button"
+            onclick="syncLocalRecordsToSupabaseSql()"
+            class="h-8 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-[11px] transition"
+            title="Wysyła dotychczasowe lokalne zamówienia i pomysły z przeglądarki do tabel w Supabase"
+          >
+            📤 Wyślij lokalne do SQL
+          </button>
+          <button
+            type="button"
+            onclick="copySupabaseRlsRepairSql()"
+            class="h-8 px-2.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-[11px] transition"
+            title="Kopiuje pomocniczy skrypt SQL nadający uprawnienia odczytu i zapisu tabelom w Supabase"
+          >
+            🛠️ Skrypt uprawnień SQL
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <input
-          id="sbPublishableKeyInput"
-          type="password"
-          value="${getSupabasePublishableKey()}"
-          placeholder="Wklej Publishable key lub anon key..."
-          class="h-8 w-56 sm:w-64 px-2.5 rounded bg-slate-800 border border-slate-600 text-white text-xs font-mono focus:outline-none focus:border-[#F58220]"
-        />
-        <button
-          type="button"
-          onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value); showToast('Zapisano klucz bazy SQL w przeglądarce!');"
-          class="h-8 px-3 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-xs transition"
-        >
-          Połącz z bazą SQL
-        </button>
-        <button
-          type="button"
-          onclick="pullLiveDataFromSupabaseSql(true)"
-          class="h-8 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition"
-        >
-          ↻ Odśwież z chmury
-        </button>
+
+      <!-- Szerokie, jawne pole klucza bez ucinania widoczności -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+        <div class="flex-1 flex items-center gap-1.5 min-w-0">
+          <input
+            id="sbPublishableKeyInput"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            oninput="handleLiveKeyInputPreview(this.value)"
+            value="${escapeXml(getSupabasePublishableKey())}"
+            placeholder="Wklej tutaj klucz sb_publishable_... lub eyJ... (albo całą zawartość .env.local z Supabase)..."
+            class="h-10 w-full px-3 rounded-[6px] bg-slate-950 border border-slate-600 text-emerald-300 text-xs font-mono focus:outline-none focus:border-[#F58220]"
+          />
+          <button
+            type="button"
+            id="sbToggleMaskBtn"
+            onclick="toggleSupabaseKeyMask()"
+            class="h-10 px-2.5 rounded-[6px] bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-[11px] shrink-0 transition"
+          >
+            🙈 Ukryj
+          </button>
+          <button
+            type="button"
+            onclick="clearSupabasePublishableKey()"
+            class="h-10 px-2.5 rounded-[6px] bg-slate-800 hover:bg-rose-900/60 border border-slate-600 text-slate-300 hover:text-rose-200 font-semibold text-[11px] shrink-0 transition"
+            title="Wyczyść zapisany klucz"
+          >
+            🗑️ Wyczyść
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value)"
+            class="h-10 px-4 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs transition shadow-sm"
+          >
+            🔌 Połącz i przetestuj SQL
+          </button>
+          <button
+            type="button"
+            onclick="pullLiveDataFromSupabaseSql(true)"
+            class="h-10 px-3.5 rounded-[6px] bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition"
+          >
+            ↻ Odśwież z chmury
+          </button>
+        </div>
       </div>
+
+      <!-- Inspektor wklejonego klucza na żywo (pokazuje długość, typ i początek/koniec) -->
+      <div id="sbKeyInspectorLine" class="text-[11px] leading-relaxed"></div>
+
+      <!-- Ramka dokładnej diagnozy odpowiedzi z serwera Supabase (bez potrzeby otwierania konsoli F12) -->
+      <div id="sbSqlDiagnosticBanner" class="hidden"></div>
     `;
     sandboxSec.insertBefore(bar, sandboxSec.children[1] || null);
     updateSupabaseConnectionUi();
