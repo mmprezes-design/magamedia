@@ -6480,7 +6480,241 @@ ${linesXml}
           document.getElementById('searchAutocompletePanel').classList.add('hidden');
         }
       });
-    });
+    });// ============================================================================
+// MODUŁ V1.14: WSPÓLNA BAZA SQL W CHMURZE (SUPABASE REST API) DLA TESTERÓW ONLINE
+// ============================================================================
+const SUPABASE_REST_CONFIG = {
+  baseRestUrl: 'https://nbukvzmtwmgtlhaincik.supabase.co/rest/v1',
+  storageKeyKey: 'megamedia_supabase_publishable_key_v1'
+};
+
+function getSupabasePublishableKey() {
+  try { return (localStorage.getItem(SUPABASE_REST_CONFIG.storageKeyKey) || '').trim(); } catch (e) { return ''; }
+}
+
+function setSupabasePublishableKey(keyVal) {
+  const clean = String(keyVal || '').trim();
+  try {
+    if (clean) localStorage.setItem(SUPABASE_REST_CONFIG.storageKeyKey, clean);
+    else localStorage.removeItem(SUPABASE_REST_CONFIG.storageKeyKey);
+  } catch (e) {}
+  updateSupabaseConnectionUi();
+  if (clean) pullLiveDataFromSupabaseSql(true);
+}
+
+function updateSupabaseConnectionUi() {
+  const hasKey = Boolean(getSupabasePublishableKey());
+  const badge = document.getElementById('sbSqlConnectionBadge');
+  if (badge) {
+    badge.textContent = hasKey
+      ? '🟢 Połączono z bazą SQL (Supabase REST)'
+      : '🟡 Tryb lokalny + gotowy adres REST (wklej klucz Publishable / anon)';
+  }
+}
+
+async function sbRestRequest(tableName, method = 'GET', payload = null, extraQuery = '') {
+  const apiKey = getSupabasePublishableKey();
+  if (!apiKey) return { ok: false, skipped: true };
+  const url = `${SUPABASE_REST_CONFIG.baseRestUrl}/${tableName}${extraQuery}`;
+  const headers = {
+    'Content-Type': 'application/json',
+    'apikey': apiKey,
+    'Authorization': `Bearer ${apiKey}`
+  };
+  if (method === 'POST') headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
+  try {
+    const resp = await fetch(url, { method, headers, body: payload ? JSON.stringify(payload) : undefined });
+    if (!resp.ok) return { ok: false, status: resp.status, error: await resp.text() };
+    return { ok: true, data: method === 'GET' ? await resp.json() : await resp.text() };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}
+
+async function pushOrderToSupabaseSql(rec, emailObj) {
+  if (!rec || !getSupabasePublishableKey()) return false;
+  const orderRow = {
+    order_number: rec.orderNumber,
+    created_at_label: rec.createdAt,
+    status: rec.status || 'NOWE_DEMO',
+    auth_mode: rec.authMode || 'guest',
+    is_logged_in: Boolean(rec.isLoggedIn),
+    customer_type: rec.customerType || 'private',
+    active_store_at_order: rec.pricingContext?.activeStoreAtOrder || app.store,
+    display_mode_at_order: rec.pricingContext?.displayModeAtOrder || (app.nettoMode ? 'NETTO' : 'BRUTTO'),
+    vat_rate: rec.pricingContext?.vatRate || 0.23,
+    subtotal_net: Number(rec.subtotalNet || 0),
+    subtotal_gross: Number(rec.subtotalGross || 0),
+    delivery_fee_net: Number(rec.deliveryFeeNet || 0),
+    delivery_fee_gross: Number(rec.deliveryFeeGross || 0),
+    payment_fee_net: Number(rec.paymentFeeNet || 0),
+    payment_fee_gross: Number(rec.paymentFeeGross || 0),
+    total_net: Number(rec.totalNet || 0),
+    total_gross: Number(rec.totalGross || 0),
+    accept_terms: Boolean(rec.consents?.acceptTerms),
+    accept_newsletter: Boolean(rec.consents?.acceptNewsletter),
+    sync_status: 'SYNCED_SANDBOX',
+    raw_payload: rec
+  };
+  const customerRow = {
+    order_number: rec.orderNumber,
+    first_name: rec.customer?.firstName || '',
+    last_name: rec.customer?.lastName || '',
+    email: rec.customer?.email || '',
+    phone: rec.customer?.phone || '',
+    delivery_street: rec.customer?.street || '',
+    delivery_postal_code: rec.customer?.postalCode || '',
+    delivery_city: rec.customer?.city || '',
+    nip: rec.company?.nip || rec.nip || '',
+    company_name: rec.company?.companyName || rec.companyName || '',
+    regon: rec.company?.regon || '',
+    krs: rec.company?.krs || '',
+    vat_status: rec.company?.vatStatus || '',
+    company_address: rec.company?.address || '',
+    company_postal_code: rec.company?.postalCode || '',
+    company_city: rec.company?.city || '',
+    gus_source: rec.company?.gusSource || '',
+    gus_fetched_at: rec.company?.gusFetchedAt || '',
+    gus_request_id: rec.company?.gusRequestId || ''
+  };
+  const itemsRows = (rec.items || []).map(it => ({
+    order_number: rec.orderNumber,
+    product_id: it.id || '',
+    sku: it.sku || it.product?.sku || '',
+    store_code: it.store || it.product?.store || '',
+    dept_code: it.dept || it.product?.dept || '',
+    brand: it.brand || it.product?.brand || '',
+    product_name: it.name || it.product?.name || '',
+    qty: Number(it.qty || 1),
+    unit_net: Number(it.unitNet || 0),
+    unit_gross: Number(it.unitGross || 0),
+    line_net: Number(it.lineNet || 0),
+    line_gross: Number(it.lineGross || 0),
+    addon_carry_or_kit: Boolean(rec.pricingContext?.pdpAddonsSelected?.carryOrStarterKit),
+    addon_warranty_5y: Boolean(rec.pricingContext?.pdpAddonsSelected?.extendedWarranty5y)
+  }));
+  const fulfillmentRow = {
+    order_number: rec.orderNumber,
+    delivery_method: rec.delivery?.method || rec.deliveryMethod || '',
+    delivery_label: rec.delivery?.label || '',
+    locker_point: rec.delivery?.lockerPoint || rec.lockerPoint || '',
+    delivery_notes: rec.delivery?.notes || rec.deliveryNotes || '',
+    payment_method: rec.payment?.method || rec.paymentMethod || '',
+    payment_label: rec.payment?.label || '',
+    blik_code_entered: Boolean(rec.payment?.blikCodeEntered),
+    installment_months: rec.payment?.installmentMonths || null,
+    installment_monthly_gross: rec.payment?.installmentMonthlyGross || null,
+    payment_fee_net: Number(rec.paymentFeeNet || 0),
+    payment_fee_gross: Number(rec.paymentFeeGross || 0)
+  };
+  const emailRows = (rec.emailDispatchLog || []).map(log => ({
+    order_number: rec.orderNumber,
+    recipient_email: log.recipient || 'biuro@megamedia.pl',
+    recipient_role: log.role || 'Powiadomienie',
+    dispatch_mode: log.mode || 'TEST_SANDBOX_AUTO',
+    trigger_source: log.trigger || 'AUTO_ON_ORDER_SUBMIT',
+    status_label: log.status || 'WYSŁANO_TEST',
+    sent_at: log.sentAt || '',
+    subject: log.subject || (emailObj ? emailObj.subject : '')
+  }));
+  const resOrder = await sbRestRequest('orders', 'POST', orderRow);
+  if (!resOrder.ok) return false;
+  await Promise.all([
+    sbRestRequest('order_customers', 'POST', customerRow),
+    sbRestRequest('order_fulfillment_payments', 'POST', fulfillmentRow),
+    itemsRows.length ? sbRestRequest('order_items', 'POST', itemsRows) : Promise.resolve({ ok: true }),
+    emailRows.length ? sbRestRequest('order_email_logs', 'POST', emailRows) : Promise.resolve({ ok: true })
+  ]);
+  return true;
+}
+
+async function pushIdeaToSupabaseSql(ideaObj) {
+  if (!ideaObj || !getSupabasePublishableKey()) return false;
+  return (await sbRestRequest('dev_ideas', 'POST', {
+    idea_id: ideaObj.id,
+    created_at_label: ideaObj.createdAt,
+    author: ideaObj.author,
+    area: ideaObj.area,
+    store_context: ideaObj.storeContext,
+    viewport_context: ideaObj.viewportContext,
+    app_version: 'v1.14',
+    idea_text: ideaObj.text
+  })).ok;
+}
+
+async function pullLiveDataFromSupabaseSql(notifyUser = false) {
+  if (!getSupabasePublishableKey()) {
+    if (notifyUser) showToast('Wpisz najpierw klucz Publishable / anon z ustawień Supabase');
+    return;
+  }
+  const ordersRes = await sbRestRequest('orders', 'GET', null, '?select=*&order=created_at.desc&limit=50');
+  if (ordersRes.ok && Array.isArray(ordersRes.data)) {
+    const mapped = ordersRes.data.map(row => (row.raw_payload && typeof row.raw_payload === 'object')
+      ? { ...row.raw_payload, status: row.status || row.raw_payload.status || 'NOWE_DEMO' }
+      : {
+          orderNumber: row.order_number,
+          createdAt: row.created_at_label || row.created_at,
+          status: row.status || 'NOWE_DEMO',
+          authMode: row.auth_mode || 'guest',
+          customerType: row.customer_type || 'private',
+          customer: { firstName: 'Klient', lastName: 'SQL', email: '-', phone: '-', street: '-', postalCode: '-', city: '-' },
+          deliveryMethod: 'courier',
+          paymentMethod: 'blik',
+          items: [],
+          totalGross: Number(row.total_gross || 0),
+          totalNet: Number(row.total_net || 0)
+        });
+    if (mapped.length > 0) {
+      app.tempOrdersDb = mapped;
+      syncDemoOrdersStorage();
+      if (app.pageView === 'demoOrders') renderDemoOrdersPage();
+    }
+    if (notifyUser) showToast(`Pobrano ${ordersRes.data.length} zamówień z bazy SQL w chmurze!`);
+  } else if (notifyUser) {
+    showToast('Sprawdź klucz Publishable / anon w Supabase (nie udało się odczytać danych)');
+  }
+}
+
+const _origSaveOrderToTempDb = saveOrderToTempDb;
+saveOrderToTempDb = function(record) {
+  _origSaveOrderToTempDb(record);
+  pushOrderToSupabaseSql(record, app.checkout.lastOrderEmailPreview).then(ok => {
+    if (ok) showToast(`Zapisano ${record.orderNumber} w bazie SQL (Supabase)!`);
+  });
+};
+
+const _origSubmitDevIdea = submitDevIdea;
+submitDevIdea = function(ev) {
+  _origSubmitDevIdea(ev);
+  const latest = getDevIdeasList()[0];
+  if (latest) pushIdeaToSupabaseSql(latest);
+};
+
+function injectSupabaseKeyBar() {
+  const sandboxSec = document.getElementById('devFeedbackAndSandboxSection');
+  if (sandboxSec && !document.getElementById('supabaseSqlConnectBar')) {
+    const bar = document.createElement('div');
+    bar.id = 'supabaseSqlConnectBar';
+    bar.className = 'p-3.5 rounded-[8px] bg-slate-900 text-white border border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs';
+    bar.innerHTML = `
+      <div class="space-y-0.5 min-w-0">
+        <div id="sbSqlConnectionBadge" class="font-bold text-amber-300">🟡 Tryb lokalny + gotowy adres REST (wklej klucz Publishable / anon)</div>
+        <div class="font-mono text-[10px] text-slate-300 truncate">Endpoint SQL: ${SUPABASE_REST_CONFIG.baseRestUrl}</div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <input id="sbPublishableKeyInput" type="password" value="${getSupabasePublishableKey()}" placeholder="Wklej Publishable key lub anon key..." class="h-8 w-56 sm:w-64 px-2.5 rounded bg-slate-800 border border-slate-600 text-white text-xs font-mono focus:outline-none focus:border-[#F58220]" />
+        <button type="button" onclick="setSupabasePublishableKey(document.getElementById('sbPublishableKeyInput').value); showToast('Zapisano klucz bazy SQL w przeglądarce!');" class="h-8 px-3 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold text-xs transition">Połącz z bazą SQL</button>
+        <button type="button" onclick="pullLiveDataFromSupabaseSql(true)" class="h-8 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">↻ Odśwież z chmury</button>
+      </div>`;
+    sandboxSec.insertBefore(bar, sandboxSec.children[1] || null);
+    updateSupabaseConnectionUi();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  injectSupabaseKeyBar();
+  if (getSupabasePublishableKey()) pullLiveDataFromSupabaseSql(false);
+});
   </script>
 </body>
 </html>
