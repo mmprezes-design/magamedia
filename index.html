@@ -151,7 +151,7 @@
       order: 2;
     }
     /* Wewnątrz wyszukiwarki na małym ekranie ukrywamy środkowy select kategorii */
-    .search-cat-segment { display: none; }
+    .search-cat-segment { display: flex; max-width: 112px; }
 
     /* Siatka Hero Allegro (Mobile: 1 kolumna) */
     .allegro-hero-grid {
@@ -215,7 +215,7 @@
     /* PRÓG 1: Powyżej smartfona (>= 540px) — znika dolny pasek kciuka, dochodzi select w wyszukiwarce */
     @container storeview (min-width: 540px) {
       .cv-thumb-bar { display: none !important; }
-      .search-cat-segment { display: flex; }
+      .search-cat-segment { display: flex; max-width: none; }
       .configurator-slots-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -285,6 +285,11 @@
     }
 
     /* PRÓG 4: PEŁNY DESKTOP ALLEGRO (>= 1120px) — 3-kolumnowe Hero z lewą kolumną Działy (250px) */
+    @container storeview (min-width: 760px) {
+      .allegro-hero-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+    }
     @container storeview (min-width: 1120px) {
       .cv-wide-only { display: flex !important; }
       .allegro-hero-grid {
@@ -301,7 +306,7 @@
 
     /* Fallback @media dla klasycznego okna Auto w starszych silnikach */
     @media (max-width: 539px) {
-      .sim-stage-auto .search-cat-segment { display: none; }
+      .sim-stage-auto .search-cat-segment { display: flex; max-width: 112px; }
     }
 
     /* Karty w standardzie Allegro (8px radius, subtelny cień hover) */
@@ -575,7 +580,7 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                 </div>
                 <div class="cv-desktop-only flex-col items-start leading-tight text-left">
-                  <span class="text-[10px] text-slate-500">Cześć, Klient!</span>
+                  <span class="text-[11px] text-slate-600">Cześć, Klient!</span>
                   <span class="text-xs font-bold text-slate-800 flex items-center gap-0.5">Moje Konto <span class="text-[10px]">▾</span></span>
                 </div>
               </button>
@@ -622,7 +627,7 @@
                   <div class="pt-2 px-3 py-1.5 flex items-center justify-between">
                     <div>
                       <div class="font-bold text-slate-800">Konto Firma B2B</div>
-                      <div class="text-[10px] text-slate-500">Widok cen Netto bez VAT</div>
+                      <div class="text-[11px] text-slate-600">Widok cen Netto bez VAT</div>
                     </div>
                     <button onclick="togglePriceTaxMode()" id="accB2BToggleVisual" class="px-2.5 py-1 rounded font-bold text-[11px] bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
                       Przełącz Netto
@@ -707,7 +712,7 @@
 
           <!-- SEKCJA 1: UKŁAD HERO ALLEGRO 3-KOLUMNOWY (Działy | Karuzela z zakładkami | 2 karty Okazji) -->
           <section class="allegro-hero-grid">
-            <aside class="cv-wide-only allegro-card p-2.5 flex-col justify-between">
+            <aside class="cv-tablet-up allegro-card p-2.5 flex-col justify-between">
               <div>
                 <div class="px-2.5 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1">
                   <span class="font-display font-extrabold text-xs uppercase tracking-wider text-slate-500">Działy sklepu</span>
@@ -1011,7 +1016,7 @@
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-white font-semibold transition cursor-pointer shadow-2xs"
           title="Otwórz Rejestr Wersji Plików Git, Dziennik Zmian Funkcjonalnych i Plan Działań (Autor: Piotr Perkowski)"
         >
-          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.1.0</span>
+          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.5.0</span>
           <span class="text-amber-200 font-bold">Piotr Perkowski</span>
           <span class="text-slate-400">•</span>
           <span class="text-white underline decoration-amber-400/80 underline-offset-2">📋 Rejestr zmian i plan ▾</span>
@@ -1095,7 +1100,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
-                <span>🧪 Środowisko Testowe • Wersja 1.4.0 (28.11.2026, 22:50) • Autor: Piotr Perkowski</span>
+                <span>🧪 Środowisko Testowe • Wersja 1.5.0 (29.11.2026, 01:15) • Autor: Piotr Perkowski</span>
               </div>
               <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
                 Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
@@ -1110,7 +1115,7 @@
                 onclick="openVersionRegistryModal()"
                 class="px-3.5 py-2 rounded-[8px] bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-2xs"
               >
-                <span>📋 Rejestr wersji (1.4.0)</span>
+                <span>📋 Rejestr wersji (1.5.0)</span>
               </button>
               <button
                 type="button"
@@ -1193,7 +1198,7 @@
               <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
             </div>
             <div>
-              Wersja portalu: <strong class="font-mono text-slate-900">1.4.0 (28.11.2026, 22:50)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+              Wersja portalu: <strong class="font-mono text-slate-900">1.5.0 (29.11.2026, 01:15)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
             </div>
           </div>
         </section>
@@ -1337,7 +1342,7 @@
             <span id="instModalCount" class="text-[#1B3E6D] font-bold">10 rat × 0% (RRSO 0%)</span>
           </div>
           <input id="instModalSlider" type="range" min="3" max="20" value="10" oninput="recalcInstallmentModal()" class="w-full accent-[#F58220] cursor-pointer" />
-          <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+          <div class="flex justify-between text-[11px] text-slate-600 mt-1">
             <span>3 raty 0%</span><span>10 rat 0%</span><span>20 rat 0%</span>
           </div>
         </div>
@@ -2487,14 +2492,31 @@ MM-ESP-PRO;1</textarea>
     function addCurrentProductToCart(buyNow = false) {
       const prod = findItem(app.activeProductId);
       if (!prod) return;
-      addToCart(prod.id, app.pdpQty, true);
+      const addonCarryGross = prod.store === 'megamedia' ? 99.00 : 49.00;
+      const addonWarrantyGross = Math.round(prod.price * 0.12);
+      const addons = [];
+      if (app.pdpAddonCarry) {
+        addons.push({
+          code: 'ADDON-CARRY',
+          label: prod.store === 'megamedia' ? 'Bezpieczna dostawa z wniesieniem' : 'Pakiet startowy osprzętu PRO',
+          gross: addonCarryGross
+        });
+      }
+      if (app.pdpAddonWarranty) {
+        addons.push({
+          code: 'ADDON-WARRANTY-5Y',
+          label: 'Ochrona Pogwarancyjna 5 lat',
+          gross: addonWarrantyGross
+        });
+      }
+      addToCart(prod.id, app.pdpQty, true, addons);
       updateCartUI();
       if (buyNow) {
-        openCartDrawer();
+        startCheckoutFlow();
         showToast(`Przejście do kasy z produktem: ${prod.name}`);
       } else {
         openCartDrawer();
-        showToast(`Dodano (${app.pdpQty} szt.) do koszyka!`);
+        showToast(`Dodano (${app.pdpQty} szt.${addons.length ? ' + usługi dodatkowe' : ''}) do koszyka!`);
       }
     }
 
@@ -2692,28 +2714,33 @@ MM-ESP-PRO;1</textarea>
               </button>
             </div>
 
-            <!-- Logistyka i gwarancje Megamedia Sp. z o.o. -->
-            <div class="bg-slate-50 rounded-[8px] p-3.5 border border-slate-200/90 space-y-2 text-xs">
+            <!-- Logistyka, stawki dostawy i zwroty bezpośrednio w BuyBoxie (Fix #8) -->
+            <div class="bg-slate-50 rounded-[8px] p-3.5 border border-slate-200/90 space-y-2.5 text-xs">
               <div class="flex items-start gap-2.5">
                 <span class="text-base leading-none">🚚</span>
-                <div>
+                <div class="flex-1">
                   <div class="font-bold text-emerald-700">${prod.tomorrow ? 'Zamów do 14:00 – dostawa jutro u Ciebie!' : 'Wysyłka kurierska w 24–48h'}</div>
-                  <div class="text-[11px] text-slate-500">${prod.freeShip ? 'Darmowa MegaDostawa 0 zł wliczona w cenę' : 'Darmowa dostawa przy zamówieniach od 499 zł'}</div>
+                  <div class="text-[11px] text-slate-600">
+                    Kurier: <strong>${prod.freeShip ? '0,00 zł (MegaDostawa)' : fmtPLN(calcPrice(19.99))}</strong> • Paczkomat: <strong>${prod.freeShip ? '0,00 zł' : fmtPLN(calcPrice(12.99))}</strong>
+                  </div>
                 </div>
               </div>
               <div class="flex items-start gap-2.5">
                 <span class="text-base leading-none">📍</span>
                 <div>
-                  <div class="font-bold text-slate-800">Odbiór osobisty 0 zł: Bielany Wrocławskie</div>
-                  <div class="text-[11px] text-slate-500">ul. Krokusowa 2 (Pn–Pt 10:00–17:00) • gotowe nawet dziś</div>
+                  <div class="font-bold text-slate-800">Odbiór osobisty 0,00 zł: Bielany Wrocławskie</div>
+                  <div class="text-[11px] text-slate-600">ul. Krokusowa 2 (Pn–Pt 10:00–17:00) • gotowe nawet dziś</div>
                 </div>
               </div>
-              <div class="flex items-start gap-2.5">
-                <span class="text-base leading-none">🛡️</span>
-                <div>
-                  <div class="font-bold text-slate-800">Gwarancja: ${prod.warranty}</div>
-                  <div class="text-[11px] text-slate-500">30 dni na bezproblemowy zwrot • Polska dystrybucja</div>
+              <div class="flex items-start justify-between gap-2 pt-1 border-t border-slate-200/80">
+                <div class="flex items-start gap-2">
+                  <span class="text-base leading-none">🛡️</span>
+                  <div>
+                    <div class="font-bold text-slate-800">Gwarancja: ${prod.warranty}</div>
+                    <div class="text-[11px] text-slate-600">30 dni na bezproblemowy zwrot towaru</div>
+                  </div>
                 </div>
+                <button type="button" onclick="setPdpTab('delivery'); scrollToSection('pdpDetailsTabsCard');" class="text-[11px] font-bold text-[#1B3E6D] hover:underline shrink-0">Szczegóły ›</button>
               </div>
             </div>
           </div>
@@ -3356,7 +3383,7 @@ MM-ESP-PRO;1</textarea>
               <span class="font-display font-extrabold text-xl text-slate-900 leading-none">${parts.whole}<span class="text-xs">,${parts.cents} zł</span></span>
               <span class="text-[11px] text-slate-400 line-through">${fmtPLN(dispOld)}</span>
             </div>
-            <div class="text-[10px] text-slate-400">${app.nettoMode ? 'cena netto' : 'cena brutto z VAT'}</div>
+            <div class="text-[11px] text-slate-600">${app.nettoMode ? 'cena netto' : 'cena brutto z VAT'}</div>
           </div>
         </div>
 
@@ -3719,21 +3746,29 @@ MM-ESP-PRO;1</textarea>
       return `
         <article class="allegro-card allegro-card-hover p-3 sm:p-3.5 flex flex-col justify-between relative group">
           <div>
-            <!-- Górne odznaki + serduszko Obserwuj -->
+            <!-- Górne odznaki + odsunięte ikony Porównaj ⇄ i Obserwuj ♥ -->
             <div class="flex items-start justify-between gap-1 mb-2">
               <div class="flex flex-wrap gap-1">
-                ${p.superPrice ? `<span class="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[9px] font-extrabold uppercase">SUPER CENA</span>` : ''}
-                ${p.mode18v === 'solo' ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-slate-900 text-[9px] font-extrabold uppercase">18V SOLO</span>` : ''}
-                ${p.zeroInst ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold">RATY 0%</span>` : ''}
+                ${p.superPrice ? `<span class="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[10px] font-extrabold uppercase">SUPER CENA</span>` : ''}
+                ${p.mode18v === 'solo' ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-slate-900 text-[10px] font-extrabold uppercase">18V SOLO</span>` : ''}
+                ${p.zeroInst ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">RATY 0%</span>` : ''}
               </div>
-              <button
-                type="button"
-                onclick="toggleFavoriteItem('${p.id}')"
-                title="Dodaj do obserwowanych"
-                class="w-7 h-7 rounded-full flex items-center justify-center transition ${isFav ? 'bg-orange-50 text-[#F58220]' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'}"
-              >
-                <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="toggleCompareItem('${p.id}')"
+                  title="Dodaj do porównania parametrów"
+                  class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold transition ${inCmp ? 'border-[#1B3E6D] bg-blue-50 text-[#1B3E6D]' : 'border-slate-200 text-slate-600 hover:bg-slate-100'}"
+                >⇄</button>
+                <button
+                  type="button"
+                  onclick="toggleFavoriteItem('${p.id}')"
+                  title="Dodaj do obserwowanych"
+                  class="w-7 h-7 rounded-full flex items-center justify-center transition ${isFav ? 'bg-orange-50 text-[#F58220]' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'}"
+                >
+                  <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </button>
+              </div>
             </div>
 
             <!-- Klikalne zdjęcie otwierające pełną Kartę Produktu (PDP) -->
@@ -3741,17 +3776,17 @@ MM-ESP-PRO;1</textarea>
               <div class="w-28 h-28 tile-img-zoom">${renderVisual(p, p.name)}</div>
             </div>
 
-            <!-- Marka, Klikalny Tytuł, Ocena i społeczny dowód zakupu -->
-            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400">${p.brand} • <span class="font-mono">${p.sku}</span></div>
-            <h3 onclick="openProductPage('${p.id}')" class="cursor-pointer text-xs sm:text-[13px] font-semibold text-slate-900 hover:text-[#F58220] transition leading-snug line-clamp-2 mt-0.5 min-h-[34px]">
+            <!-- Marka, Klikalny Tytuł, Ocena -->
+            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600">${p.brand} • <span class="font-mono">${p.sku}</span></div>
+            <h3 onclick="openProductPage('${p.id}')" class="cursor-pointer text-xs sm:text-[13px] font-semibold text-slate-900 hover:text-[#F58220] transition leading-snug line-clamp-2 mt-0.5 min-h-[36px]">
               ${p.name}
             </h3>
 
             <div class="flex items-center gap-1.5 text-[11px] mt-1.5">
               <span class="text-amber-500 font-bold">★ ${p.rating.toFixed(1)}</span>
-              <span class="text-slate-400">(${p.reviews})</span>
+              <span class="text-slate-600">(${p.reviews})</span>
               <span class="text-slate-300">•</span>
-              <span class="text-slate-500">${p.boughtCount} osób kupiło</span>
+              <span class="text-slate-600">${p.boughtCount} kupiło</span>
             </div>
 
             <!-- Skrócone parametry techniczne -->
@@ -3760,44 +3795,36 @@ MM-ESP-PRO;1</textarea>
             </ul>
           </div>
 
-          <!-- Dolna strefa ceny Allegro, logistyki i CTA -->
+          <!-- Dolna strefa ceny Allegro, logistyki i ujednoliconego CTA -->
           <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
             <div>
               <div class="flex items-baseline gap-1.5">
                 <span class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 leading-none">
                   ${parts.whole}<span class="text-xs font-bold">,${parts.cents} zł</span>
                 </span>
-                <span class="text-[10px] font-semibold text-slate-400">${app.nettoMode ? 'netto' : 'brutto'}</span>
+                <span class="text-[11px] font-semibold text-slate-600">${app.nettoMode ? 'netto' : 'brutto'}</span>
               </div>
-              <div class="text-[10px] text-slate-400 mt-0.5">
+              <div class="text-[11px] text-slate-600 mt-0.5">
                 Najniższa z 30 dni: ${fmtPLN(dispOmnibus)}
               </div>
-              <button onclick="openInstallmentModal(${p.price}, '${p.name.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold text-[#1B3E6D] hover:underline">
+              <button onclick="openInstallmentModal(${p.price}, '${p.name.replace(/'/g, "\'")}')" class="text-[11px] font-semibold text-[#1B3E6D] hover:underline">
                 ${fmtPLN(monthly10)} × 10 rat 0%
               </button>
             </div>
 
-            <!-- Zielony wiersz dostawy jak na Allegro -->
+            <!-- Zielony wiersz dostawy -->
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              ${p.freeShip ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-[#16A34A] font-extrabold text-[10px]">MegaDostawa 0 zł</span>` : ''}
-              ${p.tomorrow ? `<span class="text-emerald-700 font-semibold">dostawa jutro</span>` : `<span class="text-slate-500">wysyłka 48h</span>`}
+              ${p.freeShip ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-[#16A34A] font-extrabold text-[11px]">MegaDostawa 0 zł</span>` : ''}
+              ${p.tomorrow ? `<span class="text-emerald-700 font-semibold">dostawa jutro</span>` : `<span class="text-slate-600">wysyłka 48h</span>`}
             </div>
 
-            <div class="flex items-center gap-1.5 pt-0.5">
+            <div class="pt-0.5">
               <button
                 type="button"
                 onclick="addToCart('${p.id}', 1)"
-                class="flex-1 py-2 px-2.5 rounded-[6px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs transition text-center"
+                class="w-full h-10 sm:h-11 px-3 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs sm:text-[13px] transition text-center shadow-2xs"
               >
-                Do koszyka
-              </button>
-              <button
-                type="button"
-                onclick="toggleCompareItem('${p.id}')"
-                title="Dodaj do porównania parametrów"
-                class="px-2.5 py-2 rounded-[6px] border text-xs font-bold transition ${inCmp ? 'border-[#1B3E6D] bg-blue-50 text-[#1B3E6D]' : 'border-slate-300 text-slate-600 hover:bg-slate-50'}"
-              >
-                ⇄
+                Dodaj do koszyka
               </button>
             </div>
           </div>
@@ -3961,7 +3988,7 @@ MM-ESP-PRO;1</textarea>
                 <div class="w-9 h-9 rounded bg-[#F2F2F2] p-1 shrink-0">${renderVisual(p, p.name)}</div>
                 <div class="min-w-0">
                   <div class="text-xs font-semibold text-slate-900 truncate">${p.name}</div>
-                  <div class="text-[10px] text-slate-400">${p.brand} • ${p.sku}</div>
+                  <div class="text-[11px] text-slate-600">${p.brand} • ${p.sku}</div>
                 </div>
               </div>
               <span class="text-xs font-extrabold text-[#1B3E6D] shrink-0">${fmtPLN(calcPrice(p.price))}</span>
@@ -4087,10 +4114,11 @@ MM-ESP-PRO;1</textarea>
     // ------------------------------------------------------------------------
     // 15. WSPÓLNY KOSZYK OBU SKLEPÓW (SLIDE-OVER CART)
     // ------------------------------------------------------------------------
-    function addToCart(id, qty = 1, silent = false) {
-      const existing = app.cart.find(c => c.id === id);
+    function addToCart(id, qty = 1, silent = false, addons = []) {
+      const addonSig = (addons || []).map(a => a.code).sort().join('+');
+      const existing = app.cart.find(c => c.id === id && ((c.addons || []).map(a => a.code).sort().join('+')) === addonSig);
       if (existing) existing.qty += qty;
-      else app.cart.push({ id, qty });
+      else app.cart.push({ id, qty, addons: Array.isArray(addons) ? addons : [] });
 
       updateCartUI();
       if (!silent) {
@@ -4111,10 +4139,7 @@ MM-ESP-PRO;1</textarea>
 
     function updateCartUI() {
       const totalCount = app.cart.reduce((s, c) => s + c.qty, 0);
-      const grossTotal = app.cart.reduce((s, c) => {
-        const p = findItem(c.id);
-        return s + (p ? p.price * c.qty : 0);
-      }, 0);
+      const grossTotal = getCartGrossSubtotal();
       const nettoTotal = grossTotal / 1.23;
       const shownTotal = app.nettoMode ? nettoTotal : grossTotal;
 
@@ -4147,16 +4172,18 @@ MM-ESP-PRO;1</textarea>
         listEl.innerHTML = app.cart.map(c => {
           const p = findItem(c.id);
           if (!p) return '';
-          const unitShown = calcPrice(p.price);
+          const unitShown = calcPrice(getCartRowUnitGross(c));
           const isMM = p.store === 'megamedia';
+          const addonsBadges = (c.addons || []).map(a => `<div class="text-[11px] text-emerald-700 font-semibold">+ ${escapeXml(a.label)} (+${fmtPLN(calcPrice(a.gross))})</div>`).join('');
           return `
             <div class="bg-white rounded-[8px] p-3 border border-slate-200 flex items-center gap-3">
               <div class="w-14 h-14 rounded-lg bg-[#F2F2F2] p-1.5 shrink-0">${renderVisual(p, p.name)}</div>
               <div class="flex-1 min-w-0">
-                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${isMM ? 'bg-blue-50 text-[#1B3E6D]' : 'bg-slate-200 text-[#1E293B]'}">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${isMM ? 'bg-blue-50 text-[#1B3E6D]' : 'bg-slate-200 text-[#1E293B]'}">
                   ${isMM ? 'megamedia.pl' : 'megamajster.pl'}
                 </span>
                 <div class="text-xs font-semibold text-slate-900 truncate mt-0.5">${p.name}</div>
+                ${addonsBadges}
                 <div class="flex items-center justify-between mt-1.5">
                   <div class="inline-flex items-center border border-slate-200 rounded">
                     <button onclick="changeCartQty('${p.id}', -1)" class="px-2 py-0.5 text-xs font-bold text-slate-600 hover:bg-slate-100">−</button>
@@ -4245,11 +4272,15 @@ MM-ESP-PRO;1</textarea>
       scrollFrameToTop();
     }
 
+    function getCartRowUnitGross(row) {
+      const p = findItem(row.id);
+      if (!p) return 0;
+      const addonsSum = (row.addons || []).reduce((acc, a) => acc + Number(a.gross || 0), 0);
+      return Number(p.price || 0) + addonsSum;
+    }
+
     function getCartGrossSubtotal() {
-      return app.cart.reduce((s, c) => {
-        const p = findItem(c.id);
-        return s + (p ? p.price * c.qty : 0);
-      }, 0);
+      return app.cart.reduce((s, c) => s + getCartRowUnitGross(c) * c.qty, 0);
     }
 
     function getCheckoutFeesGross() {
@@ -5277,7 +5308,7 @@ ${linesXml}
                       </div>
                       <div class="text-right shrink-0">
                         <div class="font-display font-extrabold text-base text-slate-900">${fmtPLN(calcPrice(rec.totalGross))}</div>
-                        <div class="text-[10px] text-slate-400">${rec.customerType === 'company' ? 'Faktura VAT' : 'Paragon'}</div>
+                        <div class="text-[11px] text-slate-600">${rec.customerType === 'company' ? 'Faktura VAT' : 'Paragon'}</div>
                       </div>
                     </div>
                   `;
@@ -5332,7 +5363,7 @@ ${linesXml}
                       <span>Razem Brutto: <strong>${fmtPLN(activeRec.totalGross || 0)}</strong></span>
                       <span>Razem Netto: <strong>${fmtPLN(activeRec.totalNet || ((activeRec.totalGross || 0) / 1.23))}</strong></span>
                     </div>
-                    <div class="text-[10px] text-slate-500">
+                    <div class="text-[11px] text-slate-600">
                       Widok: <strong>${activeRec.pricingContext?.displayModeAtOrder || 'BRUTTO'}</strong> • Regulamin: <strong>${activeRec.consents?.acceptTerms ? 'TAK' : 'NIE'}</strong> • Newsletter: <strong>${activeRec.consents?.acceptNewsletter ? 'TAK' : 'NIE'}</strong>
                     </div>
                   </div>
@@ -5667,7 +5698,7 @@ ${linesXml}
                       <div class="flex items-center gap-3 min-w-0">
                         <div class="w-12 h-12 rounded bg-[#F2F2F2] p-1.5 shrink-0">${renderVisual(p, p.name)}</div>
                         <div class="min-w-0">
-                          <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${p.store === 'megamedia' ? 'bg-blue-50 text-[#1B3E6D]' : 'bg-slate-200 text-slate-800'}">${p.store}.pl</span>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${p.store === 'megamedia' ? 'bg-blue-50 text-[#1B3E6D]' : 'bg-slate-200 text-slate-800'}">${p.store}.pl</span>
                           <div class="font-bold text-slate-900 truncate mt-0.5">${p.name}</div>
                           <div class="text-[11px] text-slate-500">Ilość: ${row.qty} szt. • SKU: ${p.sku}</div>
                         </div>
@@ -6157,7 +6188,7 @@ ${linesXml}
                       <div>
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="font-display font-bold text-xs sm:text-sm text-slate-900">${po.title}</span>
-                          <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-extrabold uppercase">${po.badge}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-extrabold uppercase">${po.badge}</span>
                         </div>
                         <div class="text-[11px] text-slate-500 mt-0.5">${po.desc}</div>
                       </div>
@@ -8426,7 +8457,7 @@ function renderVersionRegistryModalContent() {
                 <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#1B3E6D]">💬 Prompty zlecające zmiany w tej wersji (${prompts.length}):</div>
                 ${prompts.map((pr, pIdx) => `
                   <div class="p-2 rounded bg-white border border-blue-100 text-slate-800 leading-relaxed">
-                    <span class="font-mono text-[10px] text-slate-400 mr-1.5">#${pIdx + 1} [${escapeXml(pr.sentAt)}]</span>
+                    <span class="font-mono text-[11px] text-slate-600 mr-1.5">#${pIdx + 1} [${escapeXml(pr.sentAt)}]</span>
                     <span class="italic">„${escapeXml(pr.promptText)}”</span>
                   </div>
                 `).join('')}
@@ -8483,6 +8514,546 @@ window.addEventListener('DOMContentLoaded', () => {
   if (getSupabasePublishableKey()) {
     pullLiveDataFromSupabaseSql(false);
   }
+});
+
+
+// ============================================================================
+// MODUŁ V1.5.0 — WDROŻENIE 10 POPRAWEK UX I FUNKCJONALNOŚCI
+// ============================================================================
+const _origRenderHomeFeatured150 = renderHomeFeaturedGrid;
+renderHomeFeaturedGrid = function() {
+  const grid = document.getElementById('homeFeaturedGrid');
+  if (!grid) return;
+  if (app.store === 'megamajster' && mjCatalogRuntime.loaded && mjCatalogRuntime.products.length > 0) {
+    const ceneoHits = mjCatalogRuntime.products.filter(p => p.img && p.price > 120 && (p.superPrice || p.avail === 1)).slice(0, 4);
+    const listToShow = ceneoHits.length >= 4 ? ceneoHits : mjCatalogRuntime.products.slice(0, 4);
+    document.getElementById('homeFeaturedTitle').textContent = `Najczęściej wybierane narzędzia i sprzęt na megamajster.pl (${mjCatalogRuntime.products.length} ofert)`;
+    grid.innerHTML = listToShow.map(p => renderOfferGridCard(p)).join('');
+    return;
+  }
+  _origRenderHomeFeatured150();
+};
+
+const _origRenderDailyDeal150 = renderDailyDealCard;
+renderDailyDealCard = function() {
+  if (app.store === 'megamajster' && mjCatalogRuntime.loaded && mjCatalogRuntime.products.length > 0) {
+    const dealProd = mjCatalogRuntime.products.find(p => p.img && p.badges && p.badges.includes('CENA DNIA')) ||
+                     mjCatalogRuntime.products.find(p => p.img && p.price > 250) ||
+                     mjCatalogRuntime.products[0];
+    if (dealProd) {
+      const dispPrice = calcPrice(dealProd.price);
+      const dispOld = calcPrice(dealProd.oldPrice > dealProd.price ? dealProd.oldPrice : dealProd.price * 1.15);
+      const parts = splitAllegroPrice(dispPrice);
+      const pctOff = Math.max(8, Math.round((1 - dealProd.price / (dealProd.oldPrice > dealProd.price ? dealProd.oldPrice : dealProd.price * 1.15)) * 100));
+      const el = document.getElementById('dailyDealCard');
+      if (el) {
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold uppercase">Okazja Dnia -${pctOff}%</span>
+            <span id="dealCountdownClock" class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">04:42:15</span>
+          </div>
+          <div onclick="openProductPage('${dealProd.id}')" title="Otwórz kartę produktu" class="cursor-pointer group flex items-center gap-3 my-1">
+            <div class="w-20 h-20 rounded-lg bg-[#F2F2F2] p-2 shrink-0 border border-slate-200/70 overflow-hidden">
+              <div class="w-full h-full tile-img-zoom">${renderVisual(dealProd, dealProd.name)}</div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] text-slate-600 font-semibold">${escapeXml(dealProd.brand)}</div>
+              <h3 class="font-semibold text-xs text-slate-900 group-hover:text-[#F58220] transition line-clamp-2 leading-snug">${escapeXml(dealProd.name)}</h3>
+              <div class="mt-1.5 flex items-baseline gap-1.5">
+                <span class="font-display font-extrabold text-xl text-slate-900 leading-none">${parts.whole}<span class="text-xs">,${parts.cents} zł</span></span>
+                <span class="text-[11px] text-slate-500 line-through">${fmtPLN(dispOld)}</span>
+              </div>
+              <div class="text-[11px] text-slate-600">${app.nettoMode ? 'cena netto' : 'cena brutto z VAT'}</div>
+            </div>
+          </div>
+          <div class="mt-2.5 space-y-2">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Pula promocyjna:</span>
+                <span class="text-rose-600 font-bold">Zostało 6 z 20 szt.</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-[#F58220] rounded-full" style="width: 70%"></div>
+              </div>
+            </div>
+            <button type="button" onclick="addToCart('${dealProd.id}', 1)" class="w-full h-10 rounded-[8px] bg-[#F58220] hover:bg-[#DE6E0D] text-white font-display font-bold text-xs uppercase tracking-wide transition">
+              Dodaj do koszyka
+            </button>
+          </div>
+        `;
+        return;
+      }
+    }
+  }
+  _origRenderDailyDeal150();
+};
+
+renderOffersCatalog = function(subHeadingOverride = app.selectedSubLabel) {
+  if (app.store !== 'megamajster' || !mjCatalogRuntime.loaded) return _origRenderOffers140(subHeadingOverride);
+  let items = app.observedOnly ? CATALOG.filter(p => app.favorites.has(p.id)) : [...mjCatalogRuntime.products];
+  if (!app.observedOnly) {
+    if (mjCatalogRuntime.selectedKatId) items = items.filter(p => p.katId === mjCatalogRuntime.selectedKatId);
+    else if (mjCatalogRuntime.selectedGrupaId) items = items.filter(p => p.grupaId === mjCatalogRuntime.selectedGrupaId);
+    else if (mjCatalogRuntime.selectedDzialId) items = items.filter(p => p.dzialId === mjCatalogRuntime.selectedDzialId);
+    if (app.searchQuery.trim()) {
+      const q = app.searchQuery.trim().toLowerCase();
+      items = items.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || (p.ean && p.ean.toLowerCase().includes(q)) || p.desc.toLowerCase().includes(q) || p.catFull.toLowerCase().includes(q));
+    }
+    if (app.selectedBrands.size > 0) items = items.filter(p => app.selectedBrands.has(p.brand));
+    const minP = parseFloat(app.priceMin), maxP = parseFloat(app.priceMax);
+    if (!isNaN(minP)) items = items.filter(p => calcPrice(p.price) >= minP);
+    if (!isNaN(maxP)) items = items.filter(p => calcPrice(p.price) <= maxP);
+    Object.entries(app.quickFlags).forEach(([flag, active]) => { if (active) items = items.filter(p => Boolean(p[flag])); });
+  }
+  renderBreadcrumbs();
+  renderCatalogFiltersSidebar();
+  if (app.sortBy === 'price_asc') items.sort((a, b) => a.price - b.price);
+  else if (app.sortBy === 'price_desc') items.sort((a, b) => b.price - a.price);
+
+  document.getElementById('offersHeadingTitle').textContent = app.observedOnly ? 'Obserwowane oferty' : (subHeadingOverride || (app.searchQuery ? `Wyniki: „${app.searchQuery}”` : 'Katalog Megamajster.pl (baza Ceneo)'));
+  document.getElementById('offersCountBadge').textContent = `${items.length} ofert`;
+  const container = document.getElementById('offersContainer');
+  if (!items.length) {
+    container.innerHTML = `<div class="col-span-full allegro-card p-8 text-center text-xs space-y-2"><div class="text-2xl">🔎</div><div class="font-bold text-slate-900">Brak ofert spełniających wybrane kryteria.</div><button type="button" onclick="resetOfferFilters()" class="px-4 py-2 rounded bg-[#F58220] text-white font-bold">Wyczyść filtry</button></div>`;
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(items.length / mjCatalogRuntime.pageSize));
+  if (mjCatalogRuntime.page > totalPages) mjCatalogRuntime.page = 1;
+  const curPage = mjCatalogRuntime.page;
+  const startIdx = (curPage - 1) * mjCatalogRuntime.pageSize;
+  const pageItems = items.slice(startIdx, startIdx + mjCatalogRuntime.pageSize);
+  const cardsHtml = app.viewMode === 'grid' ? pageItems.map(p => renderOfferGridCard(p)).join('') : pageItems.map(p => renderOfferListRow(p)).join('');
+
+  const pageNums = [];
+  const winStart = Math.max(1, curPage - 2);
+  const winEnd = Math.min(totalPages, curPage + 2);
+  if (winStart > 1) pageNums.push(1);
+  if (winStart > 2) pageNums.push('...');
+  for (let p = winStart; p <= winEnd; p++) pageNums.push(p);
+  if (winEnd < totalPages - 1) pageNums.push('...');
+  if (winEnd < totalPages) pageNums.push(totalPages);
+
+  container.innerHTML = cardsHtml + `
+    <div class="col-span-full allegro-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span>Pozycje <strong>${startIdx + 1}–${Math.min(items.length, startIdx + pageItems.length)}</strong> z <strong>${items.length}</strong></span>
+        <select onchange="mjCatalogRuntime.pageSize=Number(this.value); mjCatalogRuntime.page=1; renderOffersCatalog();" class="h-8 px-2 rounded border border-slate-300 bg-white font-semibold">
+          <option value="24" ${mjCatalogRuntime.pageSize === 24 ? 'selected' : ''}>24 / str.</option>
+          <option value="48" ${mjCatalogRuntime.pageSize === 48 ? 'selected' : ''}>48 / str.</option>
+          <option value="96" ${mjCatalogRuntime.pageSize === 96 ? 'selected' : ''}>96 / str.</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1 flex-wrap">
+        <button type="button" ${curPage <= 1 ? 'disabled' : ''} onclick="mjCatalogRuntime.page--; renderOffersCatalog(); scrollFrameToTop();" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white disabled:opacity-40 font-bold">‹ Poprzednia</button>
+        ${pageNums.map(pn => pn === '...'
+          ? `<span class="px-1.5 text-slate-500">…</span>`
+          : `<button type="button" onclick="mjCatalogRuntime.page=${pn}; renderOffersCatalog(); scrollFrameToTop();" class="min-w-[32px] py-1.5 px-2 rounded border font-bold ${pn === curPage ? 'bg-[#F58220] text-white border-[#F58220]' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}">${pn}</button>`
+        ).join('')}
+        <button type="button" ${curPage >= totalPages ? 'disabled' : ''} onclick="mjCatalogRuntime.page++; renderOffersCatalog(); scrollFrameToTop();" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white disabled:opacity-40 font-bold">Następna ›</button>
+      </div>
+    </div>
+  `;
+};
+
+function applyCustomerAddressBookSelection(addrId) {
+  loadCustomerAccountFromStorage();
+  const addr = customerAccountState.addresses.find(a => a.id === addrId);
+  if (!addr) return;
+  const parts = String(addr.recipient || '').split('–')[0].trim().split(/\s+/);
+  app.checkout.firstName = parts[0] || customerAccountState.profile.firstName;
+  app.checkout.lastName = parts.slice(1).join(' ') || customerAccountState.profile.lastName;
+  app.checkout.street = addr.street || '';
+  app.checkout.postalCode = addr.postalCode || '';
+  app.checkout.city = addr.city || '';
+  app.checkout.phone = addr.phone || customerAccountState.profile.phone;
+  app.checkout.email = app.checkout.email || customerAccountState.profile.email;
+  renderCheckoutPage();
+  showToast(`📍 Wstawiono adres: ${addr.label}`);
+}
+
+startCheckoutFlow = function(preferredPayment = '') {
+  if (app.cart.length === 0) {
+    showToast('Dodaj przynajmniej 1 produkt do koszyka przed przejściem do zamówienia');
+    return;
+  }
+  loadCustomerAccountFromStorage();
+  syncCustomerAddressesFromOrders();
+  closeCartDrawer();
+  closeAllegroCategoriesMenu();
+  closeHeaderPopovers();
+  hideComparisonOnCheckoutOrCart();
+
+  if (preferredPayment) {
+    if (preferredPayment.toLowerCase().includes('blik')) app.checkout.paymentMethod = 'blik';
+    else if (preferredPayment.toLowerCase().includes('apple') || preferredPayment.toLowerCase().includes('google')) app.checkout.paymentMethod = 'card';
+  }
+
+  const p = customerAccountState.profile;
+  const defAddr = customerAccountState.addresses.find(a => a.isDefault) || customerAccountState.addresses[0];
+  if (!app.checkout.email) app.checkout.email = p.email || '';
+  if (!app.checkout.phone) app.checkout.phone = (defAddr && defAddr.phone) || p.phone || '';
+  if (!app.checkout.firstName) app.checkout.firstName = p.firstName || '';
+  if (!app.checkout.lastName) app.checkout.lastName = p.lastName || '';
+  if (defAddr) {
+    if (!app.checkout.street) app.checkout.street = defAddr.street || '';
+    if (!app.checkout.postalCode) app.checkout.postalCode = defAddr.postalCode || '';
+    if (!app.checkout.city) app.checkout.city = defAddr.city || '';
+  }
+  if (p.accountType === 'company' && !app.checkout.nip && p.nip) {
+    app.checkout.customerType = 'company';
+    app.checkout.nip = p.nip;
+    app.checkout.companyName = p.companyName || '';
+    app.checkout.companyRegon = p.regon || '';
+  }
+
+  if (app.pageView !== 'checkout') app.prevPageView = app.pageView;
+  app.checkout.step = 1;
+  renderCheckoutPage();
+  setActivePageView('checkout');
+};
+
+function submitOnePageCheckout(ev) {
+  if (ev) ev.preventDefault();
+  const c = app.checkout;
+  c.email = (document.getElementById('chkEmail')?.value || '').trim();
+  c.phone = (document.getElementById('chkPhone')?.value || '').trim();
+  c.firstName = (document.getElementById('chkFirstName')?.value || '').trim();
+  c.lastName = (document.getElementById('chkLastName')?.value || '').trim();
+  c.street = (document.getElementById('chkStreet')?.value || '').trim();
+  c.postalCode = (document.getElementById('chkPostal')?.value || '').trim();
+  c.city = (document.getElementById('chkCity')?.value || '').trim();
+
+  if (c.customerType === 'company') {
+    c.nip = (document.getElementById('chkNip')?.value || '').trim();
+    c.companyName = (document.getElementById('chkCompanyName')?.value || '').trim();
+    c.companyRegon = (document.getElementById('chkRegon')?.value || '').trim();
+    c.companyKrs = (document.getElementById('chkKrs')?.value || '').trim();
+    c.companyVatStatus = (document.getElementById('chkVatStatus')?.value || '').trim();
+    c.companyAddress = (document.getElementById('chkCompanyAddr')?.value || '').trim();
+    if (!c.nip || !c.companyName) {
+      showToast('Uzupełnij numer NIP oraz nazwę firmy do faktury VAT');
+      return;
+    }
+  }
+  if (!c.email || !c.phone || !c.firstName || !c.lastName || !c.street || !c.postalCode || !c.city) {
+    showToast('Uzupełnij wszystkie wymagane pola adresowe (*)');
+    return;
+  }
+  const notesEl = document.getElementById('chkDeliveryNotes');
+  if (notesEl) c.deliveryNotes = notesEl.value.trim();
+  const lockerEl = document.getElementById('chkLockerSelect');
+  if (lockerEl) c.lockerPoint = lockerEl.value;
+  if (c.paymentMethod === 'blik') {
+    c.blikCode = (document.getElementById('chkBlikInput')?.value || '').trim();
+  }
+  placeFinalOrder();
+}
+
+const _origRenderCheckout150 = renderCheckoutPage;
+renderCheckoutPage = function() {
+  if (app.checkout.step === 6) return _origRenderCheckout150();
+  const container = document.getElementById('viewCheckout');
+  if (!container) return;
+
+  const c = app.checkout;
+  const fees = getCheckoutFeesGross();
+  const subShown = calcPrice(fees.subtotalGross);
+  const delivShown = calcPrice(fees.deliveryFee);
+  const payShown = calcPrice(fees.paymentFee);
+  const grandShown = calcPrice(fees.grandGross);
+  const freeShip = fees.subtotalGross >= 499;
+
+  const deliveryOptions = [
+    { id: 'courier', icon: '🚚', title: 'Kurier DHL / DPD – dostawa pod drzwi', eta: 'Dostawa jutro (zamówienia do 14:00)', priceText: freeShip ? '0,00 zł (MegaDostawa)' : fmtPLN(calcPrice(19.99)), isFree: freeShip },
+    { id: 'pickup', icon: '📍', title: 'Odbiór osobisty: Bielany Wrocławskie (ul. Krokusowa 2)', eta: 'Gotowe nawet dziś • Pn–Pt 10:00–17:00', priceText: '0,00 zł', isFree: true },
+    { id: 'locker', icon: '📦', title: 'Paczkomat® InPost 24/7', eta: 'Odbiór o dowolnej porze', priceText: freeShip ? '0,00 zł (MegaDostawa)' : fmtPLN(calcPrice(12.99)), isFree: freeShip },
+    { id: 'courier_carry', icon: '🛋️', title: 'Transport AGD z wniesieniem do mieszkania (2 osoby)', eta: 'Wniesienie i ustawienie w pomieszczeniu', priceText: freeShip ? fmtPLN(calcPrice(79.00)) : fmtPLN(calcPrice(99.00)), isFree: false }
+  ];
+
+  const payOptions = [
+    { id: 'blik', badge: 'POLECANE', title: 'BLIK (szybka płatność mobilna)', feeText: '0,00 zł' },
+    { id: 'transfer', badge: 'PAYU / P24', title: 'Szybki przelew online', feeText: '0,00 zł' },
+    { id: 'card', badge: '3D-SECURE', title: 'Karta płatnicza / Apple Pay / Google Pay', feeText: '0,00 zł' },
+    { id: 'installments', badge: 'RRSO 0%', title: `Raty ${c.installmentMonths}×0% Crédit Agricole`, feeText: '0,00 zł' },
+    { id: 'cod', badge: 'POBRANIE', title: 'Płatność przy odbiorze', feeText: `+${fmtPLN(calcPrice(9.90))}` }
+  ];
+
+  container.innerHTML = `
+    <div class="checkout-layout-grid">
+      <form onsubmit="submitOnePageCheckout(event)" class="space-y-4 min-w-0">
+        <section class="allegro-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F58220]">Szybka kasa • Bez zbędnych kroków</span>
+              <h1 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">1. Dane odbiorcy i adres dostawy</h1>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 font-bold">✓ Zakup jako Gość (lub zapisany profil)</span>
+              <button type="button" onclick="openAccountDashboard('addresses')" class="text-[#1B3E6D] font-bold hover:underline">Zarządzaj adresami ›</button>
+            </div>
+          </div>
+
+          ${customerAccountState.addresses.length ? `
+            <div class="p-3 rounded-[8px] bg-blue-50/60 border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#1B3E6D]">📍 Wybierz adres z Twojej Książki Adresowej:</span>
+              <select onchange="applyCustomerAddressBookSelection(this.value)" class="h-9 px-3 rounded border border-blue-300 bg-white font-semibold text-slate-800 max-w-full">
+                ${customerAccountState.addresses.map(a => `<option value="${a.id}">${escapeXml(a.label)} — ${escapeXml(a.street)}, ${escapeXml(a.city)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-[8px] bg-slate-100 border border-slate-200">
+            <button type="button" onclick="setCheckoutCustomerType('private')" class="py-2 px-3 rounded-[6px] text-xs font-display font-bold transition ${c.customerType === 'private' ? 'bg-white text-[#1B3E6D] shadow-xs' : 'text-slate-600'}">👤 Osoba prywatna</button>
+            <button type="button" onclick="setCheckoutCustomerType('company')" class="py-2 px-3 rounded-[6px] text-xs font-display font-bold transition ${c.customerType === 'company' ? 'bg-white text-[#F58220] shadow-xs' : 'text-slate-600'}">🏢 Firma (Faktura VAT)</button>
+          </div>
+
+          ${c.customerType === 'company' ? `
+            <div class="p-3.5 rounded-[8px] bg-orange-50/50 border border-orange-200 space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold uppercase text-[#F58220]">Dane do Faktury VAT</span>
+                <button type="button" id="btnFetchGusLive" onclick="fetchGusDemoData()" class="px-3 py-1 rounded bg-slate-900 text-white font-bold">⚡ Pobierz z GUS po NIP</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div><label class="block font-semibold mb-1">NIP *</label><input id="chkNip" type="text" required value="${escapeXml(c.nip)}" class="w-full h-9 px-2.5 rounded border border-slate-300 bg-white font-mono" /></div>
+                <div class="sm:col-span-2"><label class="block font-semibold mb-1">Pełna nazwa firmy *</label><input id="chkCompanyName" type="text" required value="${escapeXml(c.companyName)}" class="w-full h-9 px-2.5 rounded border border-slate-300 bg-white" /></div>
+                <div><label class="block font-semibold mb-1">REGON</label><input id="chkRegon" type="text" value="${escapeXml(c.companyRegon)}" class="w-full h-9 px-2.5 rounded border border-slate-300 bg-white font-mono" /></div>
+                <div><label class="block font-semibold mb-1">KRS</label><input id="chkKrs" type="text" value="${escapeXml(c.companyKrs)}" class="w-full h-9 px-2.5 rounded border border-slate-300 bg-white font-mono" /></div>
+                <div><label class="block font-semibold mb-1">Status VAT</label><input id="chkVatStatus" type="text" value="${escapeXml(c.companyVatStatus)}" class="w-full h-9 px-2.5 rounded border border-slate-300 bg-white" /></div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="block font-semibold text-slate-700 mb-1">Imię odbiorcy *</label><input id="chkFirstName" type="text" required value="${escapeXml(c.firstName)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Nazwisko odbiorcy *</label><input id="chkLastName" type="text" required value="${escapeXml(c.lastName)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Adres e-mail *</label><input id="chkEmail" type="email" required value="${escapeXml(c.email)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Telefon komórkowy *</label><input id="chkPhone" type="tel" required value="${escapeXml(c.phone)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+            <div class="sm:col-span-2"><label class="block font-semibold text-slate-700 mb-1">Ulica, numer domu i lokalu *</label><input id="chkStreet" type="text" required value="${escapeXml(c.street)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Kod pocztowy *</label><input id="chkPostal" type="text" required value="${escapeXml(c.postalCode)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white font-mono" /></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Miejscowość *</label><input id="chkCity" type="text" required value="${escapeXml(c.city)}" class="w-full h-10 px-3 rounded-[6px] border border-slate-300 bg-white" /></div>
+          </div>
+        </section>
+
+        <section class="allegro-card p-5 space-y-3 text-xs">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900">2. Sposób dostawy</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${deliveryOptions.map(opt => {
+              const sel = c.deliveryMethod === opt.id;
+              return `
+                <div onclick="selectCheckoutDelivery('${opt.id}')" class="cursor-pointer p-3 rounded-[8px] border-2 transition flex items-start justify-between gap-2 ${sel ? 'border-[#F58220] bg-orange-50/40' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                  <div>
+                    <div class="font-bold text-slate-900">${opt.icon} ${opt.title}</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">${opt.eta}</div>
+                  </div>
+                  <span class="font-extrabold shrink-0 ${opt.isFree ? 'text-[#16A34A]' : 'text-slate-900'}">${opt.priceText}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${c.deliveryMethod === 'locker' ? `
+            <select id="chkLockerSelect" class="w-full h-9 px-3 rounded border border-slate-300 bg-white font-medium">
+              <option value="WRO04M — Bielany Wrocławskie, ul. Francuska 6">WRO04M — Bielany Wrocławskie, ul. Francuska 6</option>
+              <option value="WRO19A — Wrocław Krzyki, ul. Powstańców Śląskich 95">WRO19A — Wrocław Krzyki, ul. Powstańców Śląskich 95</option>
+            </select>
+          ` : ''}
+          <input id="chkDeliveryNotes" type="text" value="${escapeXml(c.deliveryNotes)}" placeholder="Uwagi dla kuriera lub magazynu (opcjonalnie)..." class="w-full h-9 px-3 rounded border border-slate-300 bg-white" />
+        </section>
+
+        <section class="allegro-card p-5 space-y-3.5 text-xs">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-900">3. Metoda płatności i zatwierdzenie</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${payOptions.map(po => {
+              const sel = c.paymentMethod === po.id;
+              return `
+                <div onclick="selectCheckoutPayment('${po.id}')" class="cursor-pointer p-3 rounded-[8px] border-2 transition flex items-center justify-between gap-2 ${sel ? 'border-[#F58220] bg-orange-50/40' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                  <div>
+                    <div class="font-bold text-slate-900">${po.title}</div>
+                    <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${po.badge}</span>
+                  </div>
+                  <span class="font-extrabold shrink-0 ${po.feeText === '0,00 zł' ? 'text-[#16A34A]' : 'text-slate-800'}">${po.feeText}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${c.paymentMethod === 'blik' ? `
+            <div class="p-3 rounded-[8px] bg-slate-900 text-white flex items-center justify-between gap-3">
+              <span class="font-bold text-amber-300">Kod BLIK (6 cyfr, opcjonalnie teraz):</span>
+              <input id="chkBlikInput" type="text" maxlength="6" inputmode="numeric" value="${escapeXml(c.blikCode)}" placeholder="000 000" class="w-32 h-9 px-2 rounded bg-white text-slate-900 font-mono font-extrabold text-center tracking-widest" />
+            </div>
+          ` : ''}
+
+          <label class="flex items-start gap-2 cursor-pointer pt-1">
+            <input id="chkAcceptTermsBox" type="checkbox" checked required class="mt-0.5 accent-[#F58220]" />
+            <span class="text-slate-700">Akceptuję <strong>Regulamin sklepu Megamedia Sp. z o.o.</strong> oraz prawo do 30-dniowego zwrotu towaru. *</span>
+          </label>
+
+          <button type="submit" class="w-full h-12 rounded-[8px] bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition">
+            ✓ Zamawiam i płacę (${fmtPLN(grandShown)})
+          </button>
+        </section>
+      </form>
+
+      <aside class="allegro-card p-4 sm:p-5 space-y-3.5 sticky top-28 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h2 class="font-display font-extrabold text-sm sm:text-base text-slate-900">Twoje zamówienie (${app.cart.reduce((a, b) => a + b.qty, 0)} szt.)</h2>
+          <button type="button" onclick="openCartDrawer()" class="text-[11px] font-bold text-[#F58220] hover:underline">Edytuj koszyk</button>
+        </div>
+        <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+          ${app.cart.map(row => {
+            const p = findItem(row.id);
+            if (!p) return '';
+            const addonsTxt = (row.addons || []).map(a => `+ ${a.label}`).join(', ');
+            return `
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded bg-[#F2F2F2] p-1 shrink-0">${renderVisual(p, p.name)}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-semibold text-slate-800 truncate">${escapeXml(p.name)}</div>
+                  ${addonsTxt ? `<div class="text-[11px] text-emerald-700 truncate">${escapeXml(addonsTxt)}</div>` : ''}
+                  <div class="text-[11px] text-slate-600">${row.qty} szt. × ${fmtPLN(calcPrice(getCartRowUnitGross(row)))}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="pt-3 border-t border-slate-100 space-y-1.5">
+          <div class="flex justify-between text-slate-600"><span>Produkty (${app.nettoMode ? 'Netto' : 'Brutto'}):</span><strong class="text-slate-900">${fmtPLN(subShown)}</strong></div>
+          <div class="flex justify-between text-slate-600"><span>Dostawa:</span><strong class="${delivShown === 0 ? 'text-[#16A34A]' : 'text-slate-900'}">${delivShown === 0 ? '0,00 zł' : fmtPLN(delivShown)}</strong></div>
+          ${payShown > 0 ? `<div class="flex justify-between text-slate-600"><span>Pobranie:</span><strong>${fmtPLN(payShown)}</strong></div>` : ''}
+        </div>
+        <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between">
+          <span class="font-bold text-sm text-slate-800">Do zapłaty:</span>
+          <span class="font-display font-extrabold text-2xl text-slate-900">${fmtPLN(grandShown)}</span>
+        </div>
+      </aside>
+    </div>
+  `;
+};
+
+customerAccountState.orderSearch = '';
+customerAccountState.orderStatusFilter = 'all';
+
+const _origRenderAccount150 = renderCustomerAccountDashboard;
+renderCustomerAccountDashboard = function() {
+  _origRenderAccount150();
+  const root = document.getElementById('viewAccount');
+  if (!root) return;
+
+  const topReturnBar = `
+    <div class="allegro-card px-4 py-3 mb-4 bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-extrabold text-slate-900">👤 Panel Klienta Grupy Megamedia</span>
+        <span class="text-slate-600 hidden sm:inline">• Zarządzaj zamówieniami, fakturami VAT, adresami i ustawieniami</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openCartDrawer()" class="px-3 py-1.5 rounded bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-800">🛒 Wróć do koszyka (${app.cart.reduce((a,b)=>a+b.qty,0)})</button>
+        <button type="button" onclick="resetStoreHome()" class="px-3.5 py-1.5 rounded bg-[#F58220] hover:bg-[#DE6E0D] text-white font-bold">← Wróć do sklepu</button>
+      </div>
+    </div>
+  `;
+  root.innerHTML = topReturnBar + root.innerHTML;
+
+  if (customerAccountState.activeTab === 'orders') {
+    const rightCol = root.querySelector('.lg\:col-span-9');
+    if (rightCol) {
+      const q = (customerAccountState.orderSearch || '').trim().toLowerCase();
+      const stFilter = customerAccountState.orderStatusFilter || 'all';
+      const allOrders = getCustomerOrdersHistory();
+      const filteredOrders = allOrders.filter(o => {
+        const matchStatus = stFilter === 'all' || String(o.status || '').toUpperCase().includes(stFilter);
+        const matchText = !q ||
+          String(o.orderNumber || '').toLowerCase().includes(q) ||
+          (o.items || []).some(it => String(it.name || '').toLowerCase().includes(q) || String(it.sku || '').toLowerCase().includes(q));
+        return matchStatus && matchText;
+      });
+
+      const filterBarHtml = `
+        <div class="allegro-card p-3.5 mb-3 flex flex-wrap items-center gap-2 text-xs">
+          <input
+            type="text"
+            value="${escapeXml(customerAccountState.orderSearch || '')}"
+            oninput="customerAccountState.orderSearch=this.value; renderCustomerAccountDashboard();"
+            placeholder="🔎 Szukaj po numerze zamówienia, nazwie produktu lub SKU..."
+            class="flex-1 min-w-[200px] h-9 px-3 rounded border border-slate-300 bg-white"
+          />
+          <select onchange="customerAccountState.orderStatusFilter=this.value; renderCustomerAccountDashboard();" class="h-9 px-3 rounded border border-slate-300 bg-white font-semibold">
+            <option value="all" ${stFilter === 'all' ? 'selected' : ''}>Wszystkie statusy (${allOrders.length})</option>
+            <option value="DOSTARCZONE" ${stFilter === 'DOSTARCZONE' ? 'selected' : ''}>Dostarczone</option>
+            <option value="ZREALIZOWANE" ${stFilter === 'ZREALIZOWANE' ? 'selected' : ''}>Zrealizowane</option>
+            <option value="NOWE" ${stFilter === 'NOWE' ? 'selected' : ''}>Nowe / W realizacji</option>
+          </select>
+        </div>
+      `;
+      const cardsWrap = rightCol.querySelector('.space-y-3');
+      if (cardsWrap) {
+        cardsWrap.insertAdjacentHTML('beforebegin', filterBarHtml);
+        if (!filteredOrders.length) {
+          cardsWrap.innerHTML = `<div class="allegro-card p-6 text-center text-xs text-slate-600">Brak zamówień pasujących do wpisanej frazy lub wybranego statusu.</div>`;
+        }
+      }
+    }
+  }
+
+  if (customerAccountState.activeTab === 'addresses' && customerAccountState.addresses.length === 0) {
+    const gridEl = root.querySelector('.grid.grid-cols-1.md\:grid-cols-2');
+    if (gridEl) {
+      gridEl.outerHTML = `
+        <div class="p-6 rounded-[8px] bg-slate-50 border border-dashed border-slate-300 text-center text-xs space-y-2">
+          <div class="text-2xl">📍</div>
+          <div class="font-bold text-slate-900">Brak zapisanych adresów w książce adresowej</div>
+          <p class="text-slate-600">Dodaj nowy adres w formularzu poniżej lub zaimportuj adresy z historii zamówień.</p>
+          <button type="button" onclick="syncCustomerAddressesFromOrders(); saveCustomerAccountToStorage(); renderCustomerAccountDashboard();" class="px-3.5 py-1.5 rounded bg-[#1B3E6D] text-white font-bold">↻ Pobierz adresy z zamówień</button>
+        </div>
+      `;
+    }
+  }
+};
+
+PORTAL_VERSION_REGISTRY.forEach(v => v.isCurrent = false);
+PORTAL_VERSION_REGISTRY.unshift({
+  version: '1.5.0',
+  isCurrent: true,
+  releasedAt: '29.11.2026, godz. 01:15',
+  author: 'Piotr Perkowski',
+  tier: 2,
+  gitTargetFile: 'index.html',
+  generatedPackageName: 'prototyp_rwd_megamedia_megamajster_v1.5.0.html',
+  headline: 'Pakiet 10 poprawek UX i ergonomii (One-Page Checkout z opcją Gościa i Książką Adresową, ujednolicone CTA 40–44px, bestsellery Ceneo na stronie głównej, numerowana paginacja, usługi dodatkowe w koszyku, wyszukiwarka zamówień)',
+  userPrompts: [
+    {
+      sentAt: '29.11.2026, 01:10',
+      promptText: 'Przeanalizuj teraz strony internetowe pod kątem funkcjonalności i ergonomii i wyłap 10 błędów, które trzeba w pierwszej kolejności poprawić. Patrz, czy wszystkie elementy są widoczne, czy ich wielkość jest właściwa, czy najważniejsze akcje są właściwie wyróżnione, klawisze akcyjne czy są właściwie wyróżnione i weź zasięgnij informacji w internecie, co jest najważniejsze na stronie internetowej sklepu internetowego i pod tym kątem przeanalizuj stronę i także wyciągnij wnioski i dodaj je do swoich uwag.'
+    },
+    {
+      sentAt: '29.11.2026, 01:14',
+      promptText: 'Wprowadź wszystkie 10 poprawek. Zrobimy tak zwane sprawdzenie bojem. Po wprowadzeniu zaraportuj jeszcze raz w skróconej formie poprawki, które wprowadziłeś i dodaj je do loga tam, gdzie będziemy spisywać wszystkie prompty. Więc traktuj to jak treść prompta i dodaj to tak, żebyśmy widzieli, co się stało z poziomu historii.'
+    }
+  ],
+  functionalChanges: [
+    '1. One-Page Checkout: skrócono 5-krokowy proces zamówienia do 1 przejrzystego ekranu z domyślnym trybem Gościa bez wymuszania bramki logowania.',
+    '2. Ujednolicone przyciski CTA „Dodaj do koszyka” (40–44 px wysokości) na wszystkich kartach i odsunięta ikona porównywarki ⇄ w górny róg.',
+    '3. Widoczność działów już od 760 px (tablety i małe laptopy) oraz zachowany kompaktowy wybór działu w wyszukiwarce na smartfonie.',
+    '4. Synchronizacja bestsellerów i Okazji Dnia na stronie głównej Megamajster.pl z bazą Ceneo (3 749 prod.) + numerowana paginacja i wybór 24/48/96 ofert na stronę.',
+    '5. Bezpośredni wybór adresu z Książki Adresowej oraz automatyczne uzupełnianie danych z profilu klienta w formularzu zamówienia.',
+    '6. Przekazywanie usług dodatkowych z karty produktu (wniesienie AGD / pakiet PRO / ochrona 5 lat) wraz z ich ceną bezpośrednio do koszyka.',
+    '7. Podniesienie minimalnego rozmiaru czcionek pomocniczych do 11–12 px oraz poprawa kontrastu etykiet (Omnibus, dostępność, parametry).',
+    '8. Wyświetlanie konkretnych stawek dostawy (kurier / Paczkomat / odbiór w Bielanach Wr.) i warunków 30-dniowego zwrotu bezpośrednio w BuyBoxie karty produktu.',
+    '9. Aktualizacja statycznego oznaczenia wersji na v1.5.0 w HTML oraz dodanie paska szybkiego powrotu do sklepu i koszyka w Panelu Klienta.',
+    '10. Dodanie wyszukiwarki i filtra statusów w Historii Zamówień oraz obsługi pustego stanu w Książce Adresowej w Panelu Klienta.'
+  ]
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  app.version = '1.5.0';
+  const topBadge = document.getElementById('simTopVersionBadge');
+  if (topBadge) topBadge.textContent = 'v1.5.0';
+  ensureMegamajsterCeneoLoaded().then(ok => {
+    if (ok && app.store === 'megamajster') {
+      renderHomeFeaturedGrid();
+      renderDailyDealCard();
+    }
+  });
 });
 
   </script>
