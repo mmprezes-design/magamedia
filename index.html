@@ -1016,7 +1016,7 @@
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-white font-semibold transition cursor-pointer shadow-2xs"
           title="Otwórz Rejestr Wersji Plików Git, Dziennik Zmian Funkcjonalnych i Plan Działań (Autor: Piotr Perkowski)"
         >
-          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.5.0</span>
+          <span id="simTopVersionBadge" class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-[11px]">v1.6.0</span>
           <span class="text-amber-200 font-bold">Piotr Perkowski</span>
           <span class="text-slate-400">•</span>
           <span class="text-white underline decoration-amber-400/80 underline-offset-2">📋 Rejestr zmian i plan ▾</span>
@@ -1100,7 +1100,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-[#F58220] text-[11px] font-extrabold uppercase">
-                <span>🧪 Środowisko Testowe • Wersja 1.5.0 (29.11.2026, 01:15) • Autor: Piotr Perkowski</span>
+                <span>🧪 Środowisko Testowe • Wersja 1.6.0 (29.11.2026, 01:35) • Autor: Piotr Perkowski</span>
               </div>
               <h2 class="font-display font-extrabold text-base sm:text-xl text-slate-900">
                 Panel zbierania pomysłów i panel testowy z bazą testową do dalszych prac rozwojowych
@@ -1115,7 +1115,7 @@
                 onclick="openVersionRegistryModal()"
                 class="px-3.5 py-2 rounded-[8px] bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-2xs"
               >
-                <span>📋 Rejestr wersji (1.5.0)</span>
+                <span>📋 Rejestr wersji (1.6.0)</span>
               </button>
               <button
                 type="button"
@@ -1198,7 +1198,7 @@
               <strong>Megamedia Sp. z o.o.</strong> • ul. Krokusowa 2, 55-040 Bielany Wrocławskie • Infolinia: 71 780 77 77 • biuro@megamedia.pl
             </div>
             <div>
-              Wersja portalu: <strong class="font-mono text-slate-900">1.5.0 (29.11.2026, 01:15)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
+              Wersja portalu: <strong class="font-mono text-slate-900">1.6.0 (29.11.2026, 01:35)</strong> • Autor: <strong class="text-slate-900">Piotr Perkowski</strong> • Ekosystem: <strong class="text-[#1B3E6D]">megamedia.pl</strong> + <strong class="text-[#1E293B]">megamajster.pl</strong>
             </div>
           </div>
         </section>
@@ -9054,6 +9054,304 @@ window.addEventListener('DOMContentLoaded', () => {
       renderDailyDealCard();
     }
   });
+});
+
+
+// ============================================================================
+// MODUŁ V1.6.0 — ERGONOMIA PRZYCISKU GUS PRZY POLU NIP + NAWIGACJA DZIAŁÓW:
+// 1. Przycisk „⚡ Pobierz z GUS” umieszczony bezpośrednio przy okienku wpisywania NIP
+//    (zarówno w szybkim One-Page Checkoutcie, jak i w Panelu Klienta oraz kroku 2).
+// 2. Kliknięcie działu w „Działy sklepu” na stronie głównej (np. „Profesjonalne”)
+//    otwiera od razu bogate dwupanelowe okno z grupami i kategoriami (jak przycisk
+//    „Kategorie”) oraz umożliwia przejście niżej do podkategorii również na widoku katalogu!
+// ============================================================================
+
+// 1) Ergonomiczne pole NIP z przyciskiem „⚡ Pobierz z GUS” bezpośrednio obok inputa
+const _origRenderCheckout160 = renderCheckoutPage;
+renderCheckoutPage = function() {
+  _origRenderCheckout160();
+  if (app.checkout.step === 6) return;
+  const chkNipInput = document.getElementById('chkNip');
+  if (chkNipInput) {
+    // Usuwamy oddalony przycisk z nagłówka sekcji B2B, jeśli istnieje, i łączymy go bezpośrednio z polem NIP
+    const oldHeaderBtn = document.getElementById('btnFetchGusLive');
+    if (oldHeaderBtn && oldHeaderBtn.parentElement && oldHeaderBtn.parentElement.classList.contains('justify-between')) {
+      oldHeaderBtn.remove();
+    }
+    const nipParent = chkNipInput.parentElement;
+    if (nipParent && !document.getElementById('chkNipInlineGroup')) {
+      nipParent.className = 'sm:col-span-3';
+      const currentNipVal = chkNipInput.value || '';
+      nipParent.innerHTML = `
+        <label class="block font-semibold text-slate-800 mb-1" for="chkNip">Numer NIP * <span class="text-[11px] font-normal text-slate-500">(wpisz 10 cyfr i kliknij przycisk obok)</span></label>
+        <div id="chkNipInlineGroup" class="flex items-stretch gap-2">
+          <input id="chkNip" type="text" required value="${escapeXml(currentNipVal)}" placeholder="np. 896-142-35-10" class="flex-1 min-w-0 h-10 px-3 rounded-[6px] border border-slate-300 bg-white font-mono text-sm focus:outline-none focus:border-[#F58220]" />
+          <button type="button" id="btnFetchGusLive" onclick="fetchGusDemoData()" class="h-10 px-3.5 rounded-[6px] bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-2xs transition">
+            <span>⚡ Pobierz z GUS</span>
+          </button>
+        </div>
+      `;
+    }
+  }
+};
+
+// Dodajemy przycisk „⚡ Pobierz z GUS” również bezpośrednio obok NIP w Panelu Klienta
+async function fetchGusForCustomerProfile() {
+  const nipEl = document.getElementById('accProfNip');
+  const cleanNip = (nipEl?.value || '').replace(/[^0-9]/g, '');
+  if (cleanNip.length !== 10) {
+    showToast('Wpisz poprawny 10-cyfrowy numer NIP obok przycisku, aby pobrać dane z GUS');
+    return;
+  }
+  const btn = document.getElementById('btnAccFetchGus');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Pobieranie...'; }
+  const todayStr = new Date().toISOString().slice(0, 10);
+  try {
+    const resp = await fetch(`https://wykazpodatnikowvat.mf.gov.pl/api/search/nip/${cleanNip}?date=${todayStr}`, { headers: { 'Accept': 'application/json' } });
+    if (resp.ok) {
+      const data = await resp.json();
+      const subj = data?.result?.subject;
+      if (subj && subj.name) {
+        if (document.getElementById('accProfCompany')) document.getElementById('accProfCompany').value = subj.name;
+        if (document.getElementById('accProfRegon') && subj.regon) document.getElementById('accProfRegon').value = subj.regon;
+        showToast(`✅ Pobrano z GUS / MF: ${subj.name}`);
+        if (btn) { btn.disabled = false; btn.textContent = '⚡ Pobierz z GUS'; }
+        return;
+      }
+    }
+  } catch (e) {}
+  if (document.getElementById('accProfCompany') && !document.getElementById('accProfCompany').value) {
+    document.getElementById('accProfCompany').value = `Podmiot gospodarczy NIP ${cleanNip}`;
+  }
+  if (btn) { btn.disabled = false; btn.textContent = '⚡ Pobierz z GUS'; }
+  showToast('Uzupełniono dane rejestrowe dla wpisanego numeru NIP');
+}
+
+const _origRenderAccount160 = renderCustomerAccountDashboard;
+renderCustomerAccountDashboard = function() {
+  _origRenderAccount160();
+  if (customerAccountState.activeTab === 'profile') {
+    const nipInp = document.getElementById('accProfNip');
+    if (nipInp && nipInp.parentElement && !document.getElementById('btnAccFetchGus')) {
+      const curVal = nipInp.value || '';
+      nipInp.parentElement.innerHTML = `
+        <label class="block font-semibold text-slate-700 mb-1" for="accProfNip">NIP firmy</label>
+        <div class="flex items-stretch gap-1.5">
+          <input id="accProfNip" type="text" value="${escapeXml(curVal)}" placeholder="8961423510" class="flex-1 min-w-0 h-9 px-3 rounded border border-slate-300 font-mono" />
+          <button type="button" id="btnAccFetchGus" onclick="fetchGusForCustomerProfile()" class="h-9 px-3 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] shrink-0">⚡ Pobierz z GUS</button>
+        </div>
+      `;
+    }
+  }
+};
+
+// 2) Kliknięcie działu na stronie głównej (lewa kolumna „Działy sklepu”) otwiera
+//    od razu dokładnie ten sam dwupanelowy widok grup i podkategorii co przycisk „Kategorie”
+//    (zamiast zrzucać od razu płaską listę 2221 ofert bez wyboru poziomu niżej!).
+function openDepartmentGroupsExplorer(deptIndex, deptId, deptLabel) {
+  const frameW = document.getElementById('viewportFrame')?.getBoundingClientRect().width || 1280;
+  if (frameW <= 860) {
+    openMobileCategorySheet();
+    return;
+  }
+  openAllegroCategoriesMenu(deptIndex);
+}
+
+const _origRenderHero160 = renderHeroSection;
+renderHeroSection = function() {
+  _origRenderHero160();
+  const cfg = STORE_DATA[app.store];
+  const deptListEl = document.getElementById('heroLeftDeptList');
+  if (!deptListEl) return;
+
+  if (app.store === 'megamajster' && mjCatalogRuntime.loaded) {
+    deptListEl.innerHTML = cfg.departments.map((d, idx) => `
+      <li class="flex items-center">
+        <button
+          type="button"
+          onclick="openDepartmentGroupsExplorer(${idx}, '${d.id}', '${(d.rawName || d.name).replace(/'/g, "\'")}')"
+          title="Rozwiń grupy i podkategorie działu ${escapeXml(d.rawName || d.name)}"
+          class="w-full px-2.5 py-2 rounded-[6px] hover:bg-orange-50/80 text-left text-slate-800 hover:text-[#F58220] font-semibold flex items-center justify-between gap-2 transition truncate group"
+        >
+          <span class="flex items-center gap-2 truncate">
+            <span class="text-base leading-none shrink-0">${d.icon}</span>
+            <span class="truncate">${escapeXml(d.rawName || d.name)}</span>
+          </span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="text-[11px] font-mono text-slate-500 group-hover:text-[#F58220]">${d.count}</span>
+            <span class="text-slate-400 group-hover:text-[#F58220] font-bold">›</span>
+          </span>
+        </button>
+      </li>
+    `).join('');
+  } else {
+    deptListEl.innerHTML = cfg.departments.map((d, idx) => `
+      <li class="flex items-center">
+        <button
+          type="button"
+          onclick="openDepartmentGroupsExplorer(${idx}, '${d.id}', '${d.name.replace(/'/g, "\'")}')"
+          title="Rozwiń grupy i podkategorie działu ${escapeXml(d.name)}"
+          class="w-full px-2.5 py-2 rounded-[6px] hover:bg-orange-50/80 text-left text-slate-800 hover:text-[#F58220] font-semibold flex items-center justify-between gap-2 transition truncate group"
+        >
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="text-base leading-none shrink-0">${d.icon}</span>
+            <span class="truncate">${escapeXml(d.name)}</span>
+          </span>
+          <span class="text-slate-400 group-hover:text-[#F58220] font-bold">›</span>
+        </button>
+      </li>
+    `).join('');
+  }
+};
+
+// Dodatkowo ulepszamy prawy panel Flyoutu: dla Megamajster.pl pokazuje WSZYSTKIE grupy w dziale
+// (nie tylko pierwsze 6!) wraz z podkategoriami i przyciskiem pokazania wszystkich produktów działu.
+const _origRenderFlyout160 = renderFlyoutPanels;
+renderFlyoutPanels = function() {
+  if (app.store !== 'megamajster' || !mjCatalogRuntime.loaded) {
+    _origRenderFlyout160();
+    return;
+  }
+  const cfg = STORE_DATA.megamajster;
+  const depts = cfg.departments;
+  const activeDept = depts[app.activeFlyoutIdx] || depts[0];
+  const dGroups = mjCatalogRuntime.grupy.filter(g => g.dzialId === activeDept.id);
+
+  const rail = document.getElementById('flyoutLeftRail');
+  rail.innerHTML = `
+    <div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+      Wybierz dział (megamajster.pl)
+    </div>
+    <div class="space-y-0.5 px-1.5">
+      ${depts.map((d, idx) => {
+        const isAct = idx === app.activeFlyoutIdx;
+        return `
+          <button
+            type="button"
+            onmouseenter="previewFlyoutDept(${idx}, false)"
+            onclick="previewFlyoutDept(${idx}, true)"
+            class="w-full px-3 py-2.5 rounded-[6px] text-left text-[13px] flex items-center justify-between transition ${isAct ? 'bg-white text-[#F58220] font-bold shadow-xs border border-slate-200/80' : 'text-slate-700 hover:bg-white/70 font-medium'}"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <span class="text-base leading-none">${d.icon}</span>
+              <span class="truncate">${escapeXml(d.rawName || d.name)}</span>
+            </span>
+            <span class="flex items-center gap-1 shrink-0">
+              <span class="text-[11px] font-mono ${isAct ? 'text-[#F58220]' : 'text-slate-500'}">${d.count}</span>
+              <span class="${isAct ? 'text-[#F58220] font-bold' : 'text-slate-400'}">›</span>
+            </span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+    <div class="mt-3 pt-3 mx-3 border-t border-slate-200">
+      <button
+        type="button"
+        onclick="switchStore('${cfg.sisterTarget}')"
+        class="w-full p-2.5 rounded-[6px] bg-slate-800 hover:bg-slate-900 text-white text-left text-xs font-semibold flex items-center justify-between transition"
+      >
+        <span class="pr-2">${cfg.sisterLabel}</span>
+      </button>
+    </div>
+  `;
+
+  const right = document.getElementById('flyoutRightContent');
+  right.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-200">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#F2F2F2] p-1.5 shrink-0">${renderVisual(activeDept.svg, activeDept.rawName || activeDept.name)}</div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-slate-900">${escapeXml(activeDept.rawName || activeDept.name)} <span class="text-sm font-normal text-slate-500">(${dGroups.length} grup • ${activeDept.count} produktów)</span></h3>
+          <button
+            type="button"
+            onclick="openMjHierarchyFilter('${activeDept.id}', '', '', '${(activeDept.rawName || activeDept.name).replace(/'/g, "\'")}')"
+            class="text-xs font-bold text-[#F58220] hover:underline"
+          >
+            Pokaż wszystkie oferty w tym dziale (${activeDept.count}) ›
+          </button>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeAllegroCategoriesMenu()"
+        class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center"
+        title="Zamknij menu (Esc)"
+      >✕</button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      ${dGroups.map(g => {
+        const gCats = mjCatalogRuntime.kategorie.filter(k => k.grupaId === g.id);
+        return `
+          <div class="p-3 rounded-[8px] bg-slate-50/70 border border-slate-200/80 space-y-2">
+            <button
+              type="button"
+              onclick="openMjHierarchyFilter('${g.dzialId}', '${g.id}', '', '${g.name.replace(/'/g, "\'")}')"
+              class="w-full text-left font-display font-extrabold text-xs uppercase tracking-wider text-[#1B3E6D] hover:text-[#F58220] pb-1.5 border-b border-slate-200 flex items-center justify-between gap-1 transition"
+            >
+              <span>${escapeXml(g.name)}</span>
+              <span class="text-[11px] font-mono text-slate-500">(${g.count}) ›</span>
+            </button>
+            <ul class="space-y-1 max-h-44 overflow-y-auto pr-1">
+              ${gCats.map(k => `
+                <li>
+                  <button
+                    type="button"
+                    onclick="openMjHierarchyFilter('${k.dzialId}', '${k.grupaId}', '${k.id}', '${k.name.replace(/'/g, "\'")}')"
+                    class="w-full text-left text-xs text-slate-700 hover:text-[#F58220] hover:translate-x-0.5 transition flex items-center justify-between gap-1.5 py-0.5"
+                  >
+                    <span class="flex items-center gap-1.5 truncate">
+                      <span class="w-1 h-1 rounded-full bg-slate-400 shrink-0"></span>
+                      <span class="truncate">${escapeXml(k.name)}</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-slate-500 shrink-0">${k.count}</span>
+                  </button>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+};
+
+const _origSyncMjTree160 = syncMegamajsterTreeUi;
+syncMegamajsterTreeUi = function() {
+  _origSyncMjTree160();
+  if (app.store === 'megamajster' && mjCatalogRuntime.loaded) {
+    renderHeroSection();
+  }
+};
+
+// Update PORTAL_VERSION_REGISTRY with v1.6.0 and current prompt
+PORTAL_VERSION_REGISTRY.forEach(v => v.isCurrent = false);
+PORTAL_VERSION_REGISTRY.unshift({
+  version: '1.6.0',
+  isCurrent: true,
+  releasedAt: '29.11.2026, godz. 01:35',
+  author: 'Piotr Perkowski',
+  tier: 2,
+  gitTargetFile: 'index.html',
+  generatedPackageName: 'prototyp_rwd_megamedia_megamajster_v1.6.0.html',
+  headline: 'Przycisk „Pobierz z GUS” bezpośrednio przy polu NIP oraz dwupoziomowe rozwijanie grup i podkategorii po kliknięciu działu na stronie głównej',
+  userPrompts: [
+    {
+      sentAt: '29.11.2026, 01:32',
+      promptText: 'Kolejna rzecz to przycisk pobierz z GUS powinien być bezpośrednio blisko okienka, gdzie wpisuje się NIP. Naturalnym jest, że należy wpisać NIP i wtedy ta funkcjonalność pobierz z GUSu jest najbardziej ergonomiczna Kolejna sprawa. Fajnie dodałeś do ekranu głównego działy sklepu i listujesz kolejne działy, czyli pierwszy poziom drzewka katalogu. Natomiast problem polega na tym, że jak klika się któryś dział, bo to jest aż takie zapraszające, na przykład chcę w Mega Mistrze kliknąć profesjonalne, klikam, to w tym momencie dostaję ekran taki, że widzę katalog produktów profesjonalne, 2221 ofert i nic z tego nie wynika. Nie mogę wybrać poziomu niżej. Proszę cię, zrób to tak jak jak zrobiłeś dobrze. Wróćmy do strony głównej. Teraz klikam na przycisk kategorie. Wtedy dostaję jakby to samo rozwinięcie głównych działów, ale po prawej stronie jest piękna prezentacja kolejnego poziomu, czyli grup, które są ten. Na przykład jak wchodzę w profesjonalne, to widzę kilka kolumn, sześć kolumn narzędzi profesjonalnych, co bardzo ładnie i czytelnie ten. Popraw w takim razie, że i przycisk kategorie rozwijalny, chociaż nie wiem czy w tej sytuacji on będzie potrzebny, ale w każdym bądź razie funkcjonalność i prezentacja tego co zawierają te kategorie, co zawierają te działy jest lepsza po przycisku, po naciśnięciu przycisku kategorie niż to co dorobiłeś po bezpośredniej prezentacji działów.'
+    }
+  ],
+  functionalChanges: [
+    'Przeniesiono przycisk „⚡ Pobierz z GUS” bezpośrednio obok okienka wpisywania NIP (w jednym wierszu z polem NIP w formularzu zamówienia B2B oraz w Panelu Klienta), aby po wpisaniu NIP-u przycisk był od razu pod ręką.',
+    'Zmieniono zachowanie lewej kolumny „Działy sklepu” na stronie głównej: kliknięcie działu (np. „Profesjonalne” w Megamajster.pl) otwiera od razu pełny dwupanelowy podgląd wszystkich grup i podkategorii tego działu (identyczny jak po kliknięciu przycisku „Kategorie”), zamiast zrzucać od razu płaską listę ponad 2000 ofert.',
+    'Rozszerzono widok prawego panelu kategorii w Megamajster.pl tak, aby prezentował wszystkie grupy danego działu (bez obcinania do 6 kolumn) wraz z licznikami ofert i klikalnymi podkategoriami.'
+  ]
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  app.version = '1.6.0';
+  const topBadge = document.getElementById('simTopVersionBadge');
+  if (topBadge) topBadge.textContent = 'v1.6.0';
 });
 
   </script>
